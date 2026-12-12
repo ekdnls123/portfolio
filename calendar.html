@@ -164,6 +164,26 @@ section{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 .ag-item{padding:11px 12px;border-radius:12px;cursor:pointer;background:var(--bg1);margin-bottom:8px;border-left:4px solid var(--c)}
 .ag-item small{color:var(--sub);display:block;font-size:12px;margin-top:2px}
 .ag-empty{color:var(--sub);font-size:13px;padding:6px 0 2px}
+.ag-b{display:flex;gap:6px}
+a.pill{display:inline-flex;align-items:center;color:var(--text);text-decoration:none}
+/* 날짜 숫자 → 하루 메모 이동 */
+.cell .num{cursor:pointer;transition:box-shadow .15s}
+.cell .num:hover{box-shadow:inset 0 0 0 1.5px var(--acc)}
+/* 하루 메모 할 일 배지 (완료/전체) */
+.cell{position:relative}
+.mbadge{position:absolute;top:8px;right:6px;font-size:10.5px;font-weight:700;line-height:16px;padding:0 6px;border-radius:8px;background:var(--acc-soft);color:var(--acc);cursor:pointer;white-space:nowrap}
+.mbadge.all{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+/* 하루 메모 할 일 내용 (보기 전용, 누르면 메모로 이동) */
+.mo{font-size:12px;height:20px;line-height:20px;padding:0 6px;margin-top:2px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg1);box-shadow:inset 0 0 0 1px var(--line);color:var(--text);transition:box-shadow .15s}
+.mo:hover{box-shadow:inset 0 0 0 1px var(--acc)}
+.mo.done{color:var(--sub);text-decoration:line-through}
+.ag-sub{font-size:12px;font-weight:700;color:var(--sub);margin:12px 0 6px}
+.ag-memo{display:block;padding:9px 12px;border-radius:12px;background:var(--bg1);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:6px;color:var(--text);text-decoration:none;font-size:14px;word-break:break-all}
+.ag-memo.done{color:var(--sub);text-decoration:line-through}
+@media (max-width:720px){
+  .mo{display:none}
+  .mbadge{position:static;display:block;width:fit-content;margin:2px auto 0;font-size:9.5px;line-height:14px;padding:0 4px}
+}
 
 .fab{display:none;position:fixed;right:18px;bottom:22px;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:28px;box-shadow:0 10px 24px rgba(99,102,241,.45);z-index:5;place-items:center}
 
@@ -251,6 +271,42 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0
   .cell,.mb{break-inside:avoid}
   .year{overflow:visible;height:auto}
 }
+/* ===== 래번클로 테마 (index · memo 와 통일): 남색 + 청동, 나눔고딕 =====
+   화면에만 적용(인쇄는 기존 흰 바탕 유지). 이 블록만 지우면 원래 디자인으로 돌아감 */
+@media screen{
+:root{
+  --acc:#222f5b;--acc2:#2f4580;--acc-soft:rgba(47,69,128,.14);
+  --bg:#e4d6b4;--bg0:#fffaf0;--bg1:#f3e9d2;--line:#c4ad7f;--text:#10163a;--sub:#4e4535;--dim:#a8946a;
+  --red:#b4233c;--blue:#2f4580;--bronze:#b08d57;
+  --shadow:0 1px 2px rgba(60,40,10,.08),0 10px 26px rgba(60,40,10,.12);
+}
+[data-theme=dark]{
+  --acc:#3d5aa8;--acc2:#5a76c4;--acc-soft:rgba(214,183,126,.18);
+  --bg:#050816;--bg0:#0f1838;--bg1:#1a2652;--line:#3b4a85;--text:#f7f0dc;--sub:#c4b99c;--dim:#56628f;
+  --red:#f0788c;--blue:#8fa8e8;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.45);
+}
+body{font-family:"NanumGothic","나눔고딕","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.brand{background:linear-gradient(135deg,#6b4a1c,#a57a3a 55%,#6b4a1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=dark] .brand{background:linear-gradient(135deg,#b08d57,#f1d9a4 50%,#b08d57);-webkit-background-clip:text;background-clip:text}
+.write,.fab,.foot .ok,.pill.acc{background:linear-gradient(135deg,#0e1a40,#2f4580);color:#f3e3c0;border:1px solid var(--bronze);box-shadow:0 6px 16px rgba(14,26,64,.3)}
+header{border-bottom-color:var(--bronze)}
+}
+/* ===== 래번클로 포인트 색: 항목 구분 + 밝은→어두운 그라데이션 (이 블록만 지우면 이전 디자인) ===== */
+@media screen{
+:root{--c-sapphire:#2f4a8a;--c-sky:#3d7ea6;--c-bronze:#946b2d;--c-silver:#6b7489}
+[data-theme=dark]{--c-sapphire:#7b9be0;--c-sky:#82c0e4;--c-bronze:#e0b36a;--c-silver:#b8c1d6}
+header{background:linear-gradient(90deg,var(--bg0) 0%,color-mix(in srgb,var(--c-sapphire) 14%,var(--bg0)) 100%);border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--c-sapphire),var(--c-sky),var(--c-bronze),var(--c-silver)) 1}
+section{background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--c-sapphire) 12%,var(--bg)) 100%)}
+aside{background:linear-gradient(180deg,var(--bg0) 0%,color-mix(in srgb,var(--c-bronze) 10%,var(--bg0)) 100%)}
+aside .card-s{box-shadow:inset 0 3px 0 var(--c-sapphire)}
+aside .card-s.mp{box-shadow:inset 0 3px 0 var(--c-bronze)}
+.dows{background:linear-gradient(90deg,color-mix(in srgb,var(--c-sapphire) 14%,var(--bg0)),color-mix(in srgb,var(--c-sky) 14%,var(--bg0)))}
+:where(.cell.sun),:where(.cell.hol){background:color-mix(in srgb,var(--red) 4%,transparent)}
+:where(.cell.sat){background:color-mix(in srgb,var(--c-sky) 7%,transparent)}
+:where(.cell.today){background:linear-gradient(180deg,color-mix(in srgb,var(--c-bronze) 16%,transparent),transparent 70%)}
+.agenda,.mp.in-sec{box-shadow:inset 0 3px 0 var(--c-sky),var(--shadow)}
+}
 </style>
 </head>
 <body>
@@ -337,6 +393,21 @@ const HOLY={
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+// 하루 메모(memo.html)와 같은 localStorage 키 memo:YYYY-MM-DD 에서 완료/전체 개수 읽기
+// 할 일 목록: 안 한 일 먼저, 완료한 일은 뒤로 (memo.html 화면과 같은 순서)
+const memoItems=k=>{
+  try{
+    const v=JSON.parse(localStorage.getItem('memo:'+k));
+    if(!Array.isArray(v))return [];
+    const t=v.filter(x=>x&&typeof x.text==='string');
+    return t.filter(x=>!x.done).concat(t.filter(x=>x.done));
+  }catch(e){return []}
+};
+const memoCount=k=>{
+  const t=memoItems(k);
+  return t.length?{d:t.filter(x=>x.done).length,n:t.length}:null;
+};
+const memoLine=t=>`${t.done?'☑':'☐'} ${t.img?'📷 ':''}${esc(t.text)}`;
 const holiday=d=>{const k=key(d).slice(5);return (HOLY[d.getFullYear()]||{})[k]||HOL[k]||''};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const calOf=id=>CALS.find(c=>c.id===id)||CALS[0];
@@ -516,10 +587,18 @@ function renderMonth(){
     const k=key(d),h=holiday(d),evs=eventsOn(k),dow=d.getDay();
     const c=document.createElement('div');
     c.className='cell'+(d.getMonth()!==m?' other':'')+(dow===0?' sun':dow===6?' sat':'')+(h?' hol':'')+(k===key(today)?' today':'')+(k===key(sel)?' sel':'');
-    c.innerHTML=`<span class="num">${d.getDate()}</span>${h?`<span class="hn">${esc(h)}</span>`:''}`+
-      `<div class="evs">`+evs.slice(0,max).map(e=>`<div class="ev" data-id="${e.id}" style="--c:${calOf(e.cal).c}">${e.time?`<b>${e.time}</b>`:''}<span class="tx">${e.img?'🖼 ':''}${esc(e.title)}</span></div>`).join('')+`</div>`+
-      (evs.length>max?`<div class="more">+${evs.length-max}개 더보기</div>`:'');
+    const mc=memoCount(k);
+    // 일정을 먼저 보여 주고, 남는 줄(최대 max)에 할 일을 보여 줌
+    const ms=mc?memoItems(k):[], room=Math.max(0,max-evs.length), msShow=ms.slice(0,room);
+    const hidden=Math.max(0,evs.length-max)+(ms.length-msShow.length);
+    c.innerHTML=`<span class="num" title="${d.getMonth()+1}월 ${d.getDate()}일 메모 열기">${d.getDate()}</span>`+
+      (mc?`<span class="mbadge${mc.d===mc.n?' all':''}" title="할 일 ${mc.n}개 중 ${mc.d}개 완료 · 메모 열기">${mc.d}/${mc.n}</span>`:'')+
+      `${h?`<span class="hn">${esc(h)}</span>`:''}`+
+      `<div class="evs">`+evs.slice(0,max).map(e=>`<div class="ev" data-id="${e.id}" style="--c:${calOf(e.cal).c}">${e.time?`<b>${e.time}</b>`:''}<span class="tx">${e.img?'🖼 ':''}${esc(e.title)}</span></div>`).join('')+
+      msShow.map(t=>`<div class="mo${t.done?' done':''}" title="할 일: ${esc(t.text)} · 메모 열기">${memoLine(t)}</div>`).join('')+`</div>`+
+      (hidden?`<div class="more">+${hidden}개 더보기</div>`:'');
     c.onclick=ev=>{
+      if(ev.target.closest('.num,.mbadge,.mo')){location.href='memo.html?date='+k;return}
       const el=ev.target.closest('.ev');
       if(el){openModal(events.find(e=>e.id==el.dataset.id));return}
       sel=new Date(d);
@@ -554,8 +633,14 @@ function renderAgenda(){
   el.hidden=view!=='month';
   if(el.hidden)return;
   const evs=eventsOn(key(sel));
-  el.innerHTML=`<h3>${sel.getMonth()+1}월 ${sel.getDate()}일 (${'일월화수목금토'[sel.getDay()]})<button class="pill" id="agAdd">+ 추가</button></h3>`+
-    (evs.length?evs.map(e=>`<div class="ag-item" data-id="${e.id}" style="--c:${calOf(e.cal).c}"><b>${e.time||'종일'}</b> ${esc(e.title)}<small>${esc(calOf(e.cal).name)}${e.memo?' · '+esc(e.memo.slice(0,40)):''}</small></div>`).join(''):`<div class="ag-empty">일정이 없어요</div>`);
+  el.innerHTML=`<h3>${sel.getMonth()+1}월 ${sel.getDate()}일 (${'일월화수목금토'[sel.getDay()]})<span class="ag-b"><a class="pill" href="memo.html?date=${key(sel)}">📝 메모</a><button class="pill" id="agAdd">+ 추가</button></span></h3>`+
+    (evs.length?evs.map(e=>`<div class="ag-item" data-id="${e.id}" style="--c:${calOf(e.cal).c}"><b>${e.time||'종일'}</b> ${esc(e.title)}<small>${esc(calOf(e.cal).name)}${e.memo?' · '+esc(e.memo.slice(0,40)):''}</small></div>`).join(''):`<div class="ag-empty">일정이 없어요</div>`)+
+    (()=>{ // 그날 하루 메모 할 일 (보기 전용, 누르면 메모로 이동)
+      const k=key(sel),ms=memoItems(k);
+      if(!ms.length)return '';
+      return `<div class="ag-sub">📝 할 일 ${ms.filter(t=>t.done).length}/${ms.length}</div>`+
+        ms.map(t=>`<a class="ag-memo${t.done?' done':''}" href="memo.html?date=${k}">${memoLine(t)}</a>`).join('');
+    })();
 }
 $('agenda').onclick=ev=>{
   if(ev.target.closest('#agAdd')){openModal(null,key(sel));return}
@@ -656,6 +741,9 @@ const setTheme=t=>{
   $('theme').textContent=t==='dark'?'☀️':'🌙';
   store.set('ncal-theme',t);
 };
+// 메모가 바뀌면 배지 다시 그리기: 다른 탭에서 수정 / 메모 화면에서 '뒤로' 돌아왔을 때
+window.addEventListener('storage',e=>{if(e.key&&e.key.startsWith('memo:')&&view==='month')render()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&view==='month')render()});
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 setTheme(store.get('ncal-theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 

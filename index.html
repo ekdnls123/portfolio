@@ -7,50 +7,71 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!t) t = 'dark';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
   <title>박재호 | 국립순천대학교 청년도약부트캠프</title>
   <style>
+    /* ---------- 테마: 래번클로 (네이비 · 브론즈) ---------- */
     :root {
-      --bg: #ffffff;
-      --bg-alt: #f5f5f7;
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --line: #d2d2d7;
-      --card: #ffffff;
-      --radius: 22px;
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
-      --shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.10);
-      --header-bg: rgba(251, 251, 253, 0.8);
-      --menu-bg: rgba(251, 251, 253, 0.97);
-      --input-bg: #ffffff;
-      --on-text: #ffffff;
-      --glass: rgba(255, 255, 255, 0.85);
-      --border-soft: rgba(0, 0, 0, 0.08);
-      --thumb1: linear-gradient(180deg, #fbfbfd, #ececf0);
-      --thumb2: linear-gradient(180deg, #2c2c2e, #1d1d1f);
-      --thumb3: linear-gradient(180deg, #f5f5f7, #e3e3e8);
+      --bg: #e4d6b4;
+      --bg-alt: #efe3c6;
+      --card: #fffaf0;
+      --text: #10163a;
+      --muted: #4e4535;
+      --title: #0e1a40;
+      --line: #c4ad7f;
+      --accent: #0e1a40;
+      --accent2: #946b2d;
+      --accent-text: #d9b77a;
+      --header-bg: rgba(14, 26, 64, 0.96);
+      --menu-bg: rgba(14, 26, 64, 0.98);
+      --input-bg: #f4ecd8;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(60, 40, 10, 0.08), 0 10px 26px rgba(60, 40, 10, 0.12);
+      --shadow-hover: 0 14px 32px rgba(60, 40, 10, 0.2);
+      --glass: rgba(251, 246, 233, 0.92);
+      --thumb1: linear-gradient(135deg, #efe3c6, #c4ad7f);
+      --thumb2: linear-gradient(135deg, #2f4a8a, #0e1a40);
+      --thumb3: linear-gradient(135deg, #b8875a, #6b4a22);
+      --hero: linear-gradient(180deg, #f8f1df, #ebe0c6);
+      --page: radial-gradient(ellipse at 50% 0%, #f8f1df 0%, #ebe0c6 55%, #dccda8 100%);
+      --frame: rgba(148, 107, 45, 0.55);
     }
     [data-theme="dark"] {
-      --bg: #000000;
-      --bg-alt: #161617;
-      --text: #f5f5f7;
-      --muted: #a1a1a6;
-      --line: #424245;
-      --card: #1d1d1f;
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
-      --shadow-hover: 0 12px 36px rgba(0, 0, 0, 0.7);
-      --header-bg: rgba(22, 22, 23, 0.8);
-      --menu-bg: rgba(22, 22, 23, 0.97);
-      --input-bg: #2c2c2e;
-      --on-text: #1d1d1f;
-      --glass: rgba(44, 44, 46, 0.85);
-      --border-soft: rgba(255, 255, 255, 0.12);
-      --thumb1: linear-gradient(180deg, #3a3a3c, #2c2c2e);
-      --thumb2: linear-gradient(180deg, #f5f5f7, #d2d2d7);
-      --thumb3: linear-gradient(180deg, #2c2c2e, #1d1d1f);
+      --bg: #050816;
+      --bg-alt: #1a2652;
+      --card: #0f1838;
+      --text: #f7f0dc;
+      --muted: #c4b99c;
+      --title: #e8c88c;
+      --line: #3b4a85;
+      --accent: #e8c88c;
+      --accent2: #946b2d;
+      --accent-text: #e8c88c;
+      --header-bg: rgba(10, 15, 34, 0.92);
+      --menu-bg: rgba(10, 15, 34, 0.98);
+      --input-bg: #151f42;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.6);
+      --glass: rgba(16, 24, 54, 0.92);
+      --thumb1: linear-gradient(135deg, #1c2a5e, #101836);
+      --thumb2: linear-gradient(135deg, #2f4a8a, #17244d);
+      --thumb3: linear-gradient(135deg, #6b4a22, #3a2812);
+      --hero: radial-gradient(ellipse at top, #1c2a5e 0%, #070b1c 70%);
+      --page:
+        radial-gradient(1.5px 1.5px at 12% 18%, #fff9 50%, transparent 52%),
+        radial-gradient(1px 1px at 78% 12%, #fffa 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 62% 34%, #f6e3b4aa 50%, transparent 52%),
+        radial-gradient(1px 1px at 28% 52%, #fff8 50%, transparent 52%),
+        radial-gradient(1px 1px at 88% 58%, #fff9 50%, transparent 52%),
+        radial-gradient(1.5px 1.5px at 44% 76%, #fff7 50%, transparent 52%),
+        radial-gradient(1px 1px at 8% 86%, #f6e3b4aa 50%, transparent 52%),
+        radial-gradient(1px 1px at 92% 90%, #fff8 50%, transparent 52%),
+        radial-gradient(ellipse at 50% -10%, #1c2a5e 0%, #0b1230 50%, #060918 100%);
+      --frame: rgba(214, 183, 126, 0.45);
+      color-scheme: dark;
     }
     body, header, .card, .hero, input, textarea, .icon-box, .tag, .copy-btn, .top-btn {
       transition: background-color .4s ease, color .4s ease, border-color .4s ease;
@@ -58,116 +79,144 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-                   "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      font-family: "NanumGothic", "나눔고딕", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
       color: var(--text);
-      background: var(--bg-alt);
-      line-height: 1.6;
-      letter-spacing: -0.01em;
+      background: var(--bg);
+      background-image: var(--page);
+      background-attachment: fixed;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+    .ico {
+      width: 24px; height: 24px; fill: none; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
 
-    /* ---------- 상단 내비게이션 (반투명 유리 효과) ---------- */
+    /* ---------- 상단 내비게이션 ---------- */
     header {
       position: sticky; top: 0; z-index: 10;
       background: var(--header-bg);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--accent2);
     }
     .nav {
       max-width: 1000px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 22px; height: 52px;
+      padding: 0 22px; height: 56px;
     }
-    .logo { font-weight: 600; font-size: 1.05rem; }
+    .logo { font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; color: var(--accent-text); }
     .menu { display: flex; gap: 28px; list-style: none; }
-    .menu a {
-      color: var(--muted); font-size: 0.85rem; font-weight: 400;
-      transition: color .2s;
+    .menu a { color: #dfe4f3; font-size: 0.88rem; transition: color .2s; }
+    .menu a:hover, .menu a.active { color: var(--accent-text); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: 28px; }
+    .pill-btn {
+      height: 32px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid rgba(217, 183, 122, .6); background: rgba(255, 255, 255, .06);
+      color: #e4e8f5; font: inherit; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: background-color .2s;
     }
-    .menu a:hover, .menu a.active { color: var(--text); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; margin-left: 28px; }
-    .theme-btn {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid var(--border-soft); background: var(--bg-alt);
-      color: var(--text); font-size: 1rem; cursor: pointer;
+    .pill-btn:hover { background: rgba(255, 255, 255, .15); }
+    .icon-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(217, 183, 122, .6); background: rgba(255, 255, 255, .06);
+      color: #e4e8f5; font-size: 1rem; cursor: pointer;
       display: grid; place-items: center;
-      transition: transform .3s ease, background-color .4s ease;
     }
-    .theme-btn:hover { transform: rotate(20deg) scale(1.08); }
+    .icon-btn:hover { background: rgba(255, 255, 255, .15); }
     .menu-btn {
       display: none; background: none; border: 0;
-      font-size: 1.3rem; color: var(--text); cursor: pointer;
+      font-size: 1.3rem; color: #e4e8f5; cursor: pointer;
     }
 
     /* ---------- 히어로 ---------- */
     .hero {
-      background: var(--bg);
       text-align: center;
       padding: 96px 22px 88px;
+      background: var(--hero);
+      border-bottom: 1px solid var(--line);
     }
     .avatar {
       width: 112px; height: 112px; margin: 0 auto 28px;
       border-radius: 50%;
-      background: var(--bg-alt);
+      background: var(--accent);
+      border: 2px solid var(--accent2);
+      box-shadow: 0 0 0 6px rgba(148, 107, 45, .12);
       display: grid; place-items: center;
-      font-size: 3.2rem;
+      color: var(--accent-text);
+      font-size: 2rem; font-weight: 700; letter-spacing: .06em;
     }
     .badge {
       display: inline-block; margin-bottom: 14px;
-      font-size: 0.95rem; font-weight: 600; color: var(--muted);
+      font-size: 0.92rem; font-weight: 600; color: var(--muted); letter-spacing: .02em;
     }
     .hero h1 {
-      font-size: clamp(2.2rem, 6vw, 3.8rem);
-      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
-      margin-bottom: 14px;
+      font-size: clamp(2rem, 5.6vw, 3.2rem);
+      font-weight: 700; letter-spacing: -.01em; line-height: 1.25;
+      margin-bottom: 14px; color: var(--title);
     }
-    .hero p { color: var(--muted); font-size: clamp(1.05rem, 2.4vw, 1.4rem); }
-    .typing { font-weight: 600; color: var(--text); border-right: 2px solid var(--text); padding-right: 4px; }
+    .hero p { color: var(--muted); font-size: clamp(1.02rem, 2.2vw, 1.2rem); }
+    .typing { font-weight: 700; color: var(--text); border-right: 2px solid var(--accent2); padding-right: 4px; }
 
     /* ---------- 공통 섹션/카드 ---------- */
     main { max-width: 1000px; margin: 0 auto; padding: 72px 22px 40px; }
     section { margin-bottom: 88px; scroll-margin-top: 72px; }
     .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 700; letter-spacing: -0.025em;
-      margin-bottom: 28px;
+      font-size: clamp(1.5rem, 3.6vw, 2rem);
+      font-weight: 700; letter-spacing: -.01em;
+      margin-bottom: 28px; color: var(--title);
+    }
+    .section-title::after {
+      content: ''; display: block; width: 48px; height: 3px;
+      background: var(--accent2); margin-top: 10px; border-radius: 2px;
     }
     .card {
       background: var(--card); border-radius: var(--radius);
-      box-shadow: var(--shadow); padding: 32px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      position: relative;
+    }
+    /* 래번클로: 메모 화면과 같은 청동 이중 테두리 */
+    .card::before {
+      content: ''; position: absolute; inset: 6px; pointer-events: none;
+      border: 1px solid var(--frame); border-radius: calc(var(--radius) - 5px);
     }
     .grid { display: grid; gap: 20px; }
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
 
     /* 스크롤 등장 효과 */
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
-    .reveal.show { opacity: 1; transform: none; }
+    /* JS(스크롤 감지)가 실패해도 카드가 투명하게 남지 않도록 CSS 애니메이션으로 항상 나타나게 함 */
+    .reveal { animation: reveal-in .7s cubic-bezier(.2,.8,.2,1) .05s backwards; }
+    .reveal.show { opacity: 1; }
+    @keyframes reveal-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
 
     /* ---------- 소개 ---------- */
     .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
-    .about p { font-size: 1.05rem; }
+    .about p { font-size: 1rem; }
     .about p + p { margin-top: 12px; }
     .info-list { list-style: none; }
     .info-list li {
-      display: flex; gap: 12px; padding: 12px 0;
-      border-bottom: 1px solid var(--bg-alt); font-size: 0.95rem;
+      display: flex; gap: 14px; padding: 12px 0;
+      border-bottom: 1px solid var(--line); font-size: 0.95rem;
     }
     .info-list li:last-child { border-bottom: 0; }
-    .info-list b { color: var(--muted); font-weight: 500; min-width: 64px; }
+    .info-list b { color: var(--muted); font-weight: 600; min-width: 72px; }
 
     /* ---------- 관심분야 ---------- */
     .interest { text-align: center; transition: transform .3s ease, box-shadow .3s ease; }
-    .interest:hover { transform: scale(1.02); box-shadow: var(--shadow-hover); }
+    .interest:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
     .icon-box {
-      width: 60px; height: 60px; margin: 0 auto 16px;
-      border-radius: 16px; display: grid; place-items: center;
-      font-size: 1.9rem; background: var(--bg-alt);
+      width: 52px; height: 52px; margin: 0 auto 16px;
+      border-radius: 14px; display: grid; place-items: center;
+      background: var(--bg-alt); color: var(--accent);
     }
-    .interest h3 { margin-bottom: 6px; font-size: 1.1rem; font-weight: 600; }
+    [data-theme="dark"] .icon-box { color: var(--accent-text); }
+    .icon-box { border: 1px solid var(--frame); }  /* 아이콘 상자를 카드와 구분 */
+    .interest h3 { margin-bottom: 6px; font-size: 1.05rem; font-weight: 700; color: var(--title); }
     .interest p { color: var(--muted); font-size: 0.9rem; }
     .interest.wide {
       grid-column: span 2; text-align: left;
@@ -178,25 +227,28 @@
 
     /* ---------- 프로젝트 ---------- */
     .project { padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s ease; }
-    .project:hover { transform: scale(1.015); box-shadow: var(--shadow-hover); }
+    .project:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
     .thumb {
-      height: 180px; display: grid; place-items: center; font-size: 3.6rem;
+      height: 150px; display: grid; place-items: center;
+      font-size: 2rem; font-weight: 700; letter-spacing: .08em;
+      color: #ffffff;
     }
-    .thumb.c1 { background: var(--thumb1); }
-    .thumb.c2 { background: var(--thumb2); }
-    .thumb.c3 { background: var(--thumb3); }
-    .project-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
-    .project h3 { margin-bottom: 8px; font-size: 1.2rem; font-weight: 600; }
-    .project p { color: var(--muted); font-size: 0.93rem; flex: 1; }
+    .thumb.c1 { background: var(--thumb1); color: var(--title); }
+    .thumb.c2 { background: var(--thumb2); color: var(--accent-text); }
+    .thumb.c3 { background: var(--thumb3); color: #fff6e0; }
+    .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .project h3 { margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; color: var(--title); }
+    .project p { color: var(--muted); font-size: 0.92rem; flex: 1; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
     .tag {
-      font-size: 0.78rem; font-weight: 500; color: var(--muted);
-      background: var(--bg-alt); padding: 4px 12px; border-radius: 999px;
+      font-size: 0.76rem; font-weight: 600; color: var(--title);
+      background: var(--bg-alt); border: 1px solid var(--line);
+      padding: 3px 11px; border-radius: 999px;
     }
     .more-btn {
-      align-self: flex-start; background: none; color: var(--text);
-      border: 0; padding: 0; font-size: 0.95rem;
-      font-weight: 500; cursor: pointer;
+      align-self: flex-start; background: none; color: var(--accent2);
+      border: 0; padding: 0; font: inherit; font-size: 0.92rem;
+      font-weight: 700; cursor: pointer;
     }
     .more-btn:hover { text-decoration: underline; }
     .detail {
@@ -209,34 +261,34 @@
     .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .contact-item {
       display: flex; align-items: center; gap: 14px;
-      padding: 14px 0; border-bottom: 1px solid var(--bg-alt);
+      padding: 14px 0; border-bottom: 1px solid var(--line);
     }
     .contact-item:last-child { border-bottom: 0; }
-    .contact-item .icon-box { width: 44px; height: 44px; margin: 0; font-size: 1.3rem; border-radius: 12px; }
+    .contact-item .icon-box { width: 44px; height: 44px; margin: 0; border-radius: 12px; }
     .contact-item small { color: var(--muted); display: block; font-size: 0.8rem; }
     .copy-btn {
-      margin-left: auto; border: 0; background: var(--bg-alt);
-      color: var(--text); border-radius: 999px; padding: 6px 14px;
-      font-size: 0.8rem; cursor: pointer; transition: background .2s;
+      margin-left: auto; border: 1px solid var(--line); background: var(--bg-alt);
+      color: var(--title); border-radius: 999px; padding: 6px 14px;
+      font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background .2s;
     }
     .copy-btn:hover { background: var(--line); }
     form { display: flex; flex-direction: column; gap: 12px; }
     input, textarea {
-      width: 100%; padding: 14px 16px; font: inherit; font-size: 0.95rem;
-      border: 1px solid var(--line); border-radius: 12px; background: var(--input-bg); color: var(--text);
+      width: 100%; padding: 13px 16px; font: inherit; font-size: 0.95rem;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--text);
       transition: border-color .2s, box-shadow .2s;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 3px rgba(0,0,0,0.06); }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(148, 107, 45, 0.2); }
     textarea { min-height: 120px; resize: vertical; }
     .submit {
-      background: var(--text); color: var(--on-text); border: 0; border-radius: 999px;
-      padding: 14px; font-weight: 500; font-size: 0.95rem; cursor: pointer;
+      background: var(--accent); color: var(--accent-text); border: 0; border-radius: 10px;
+      padding: 14px; font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
       transition: opacity .2s;
     }
-    .submit:hover { opacity: 0.85; }
+    .submit:hover { opacity: 0.88; }
 
     footer {
-      text-align: center; color: var(--muted); font-size: 0.78rem;
+      text-align: center; color: var(--muted); font-size: 0.82rem;
       padding: 24px 22px 40px; border-top: 1px solid var(--line);
       max-width: 1000px; margin: 0 auto;
     }
@@ -244,8 +296,7 @@
     /* 알림 토스트 */
     .toast {
       position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 80px);
-      background: rgba(29, 29, 31, 0.92); color: #fff; padding: 12px 22px; border-radius: 14px;
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: var(--accent); color: var(--accent-text); padding: 12px 22px; border-radius: 12px;
       opacity: 0; transition: all .35s cubic-bezier(.2,.8,.2,1); font-size: 0.9rem; z-index: 20;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -253,13 +304,21 @@
     /* 맨 위로 버튼 */
     .top-btn {
       position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px;
-      border-radius: 50%; border: 1px solid var(--border-soft);
-      background: var(--glass); color: var(--text);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-radius: 50%; border: 1px solid var(--line);
+      background: var(--glass); color: var(--title);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow);
       opacity: 0; pointer-events: none; transition: opacity .3s;
     }
     .top-btn.show { opacity: 1; pointer-events: auto; }
+
+    /* ---------- 지출 확대 창 ---------- */
+    .spend-modal { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .spend-modal[hidden] { display: none; }
+    .spend-box { width: min(1200px, 100%); height: min(92vh, 940px); background: var(--card); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--accent2); }
+    .spend-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--title); background: var(--card); }
+    .spend-head button { font-size: 18px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-alt); color: var(--text); cursor: pointer; }
+    #spendFrame { flex: 1; width: 100%; border: 0; }
 
     /* ---------- 반응형 ---------- */
     @media (max-width: 900px) {
@@ -273,11 +332,11 @@
         position: absolute; top: 100%; left: 0; right: 0;
         flex-direction: column; gap: 0;
         background: var(--menu-bg);
-        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-        padding: 8px 22px 16px; border-bottom: 1px solid var(--border-soft);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        padding: 8px 22px 16px; border-bottom: 1px solid var(--accent2);
         display: none;
       }
-      .menu a { display: block; padding: 12px 0; font-size: 1rem; border-bottom: 1px solid var(--bg-alt); }
+      .menu a { display: block; padding: 12px 0; font-size: 1rem; border-bottom: 1px solid rgba(217,183,122,.2); }
       .menu.open { display: flex; }
       .about, .contact, .grid-3 { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -286,8 +345,53 @@
       .hero { padding: 72px 22px 64px; }
       main { padding-top: 56px; }
       section { margin-bottom: 64px; }
+      .spend-modal { padding: 0; }
+      .spend-box { height: 100vh; border-radius: 0; }
     }
-  </style>
+      /* ===== 래번클로 포인트 색: 구역·항목마다 다른 색 + 밝은→어두운 그라데이션 =====
+       이 블록만 지우면 이전 디자인으로 돌아감 */
+    :root { --c-sapphire: #2f4a8a; --c-sky: #3d7ea6; --c-bronze: #946b2d; --c-silver: #6b7489;
+            --hero: linear-gradient(180deg, #fffaf0 0%, #efe3c6 45%, #d9c297 100%);
+          }
+    :root:not([data-theme="dark"]) { --page: linear-gradient(180deg, #fbf5e6 0%, #e9dcbc 45%, #cdb487 100%); }
+    [data-theme="dark"] { --c-sapphire: #7b9be0; --c-sky: #82c0e4; --c-bronze: #e0b36a; --c-silver: #b8c1d6;
+            --hero: linear-gradient(180deg, #1c2a5e 0%, #0f1838 55%, #050816 100%); }
+    header { border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--c-sapphire), var(--c-sky), var(--c-bronze), var(--c-silver)) 1; }
+    /* 구역마다 대표 색 */
+    #about { --sec: var(--c-sapphire); }
+    #interests { --sec: var(--c-sky); }
+    #projects { --sec: var(--c-bronze); }
+    #contact { --sec: var(--c-silver); }
+    main section {
+      padding: 28px 26px 32px; border-radius: 24px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--sec) 3%, transparent) 0%, color-mix(in srgb, var(--sec) 15%, transparent) 100%);
+      border: 1px solid color-mix(in srgb, var(--sec) 28%, transparent);
+    }
+    main .section-title::after { width: 72px; height: 4px; background: linear-gradient(90deg, var(--sec), var(--c-bronze)); }
+    /* 카드: 위쪽 색 띠 + 아래로 갈수록 그 색이 짙어지는 바탕 */
+    main .card { --item: var(--sec);
+      background: linear-gradient(180deg, var(--card) 0%, var(--card) 45%, color-mix(in srgb, var(--item) 11%, var(--card)) 100%);
+      box-shadow: inset 0 4px 0 var(--item), var(--shadow); }
+    main .grid > .card:nth-child(4n+1) { --item: var(--c-sapphire); }
+    main .grid > .card:nth-child(4n+2) { --item: var(--c-sky); }
+    main .grid > .card:nth-child(4n+3) { --item: var(--c-bronze); }
+    main .grid > .card:nth-child(4n+4) { --item: var(--c-silver); }
+    main .interest:hover, main .project:hover { box-shadow: inset 0 4px 0 var(--item), var(--shadow-hover); }
+    /* 아이콘 상자: 항목 색 그라데이션 */
+    main .card .icon-box {
+      color: var(--item);
+      background: linear-gradient(145deg, color-mix(in srgb, var(--item) 12%, var(--card)), color-mix(in srgb, var(--item) 32%, var(--card)));
+      border-color: color-mix(in srgb, var(--item) 55%, transparent);
+    }
+    main .contact-item:nth-child(3n+1) .icon-box { --item: var(--c-sapphire); }
+    main .contact-item:nth-child(3n+2) .icon-box { --item: var(--c-bronze); }
+    main .contact-item:nth-child(3n+3) .icon-box { --item: var(--c-sky); }
+    main .card .tag { background: color-mix(in srgb, var(--item) 10%, var(--card)); border-color: color-mix(in srgb, var(--item) 45%, transparent); }
+    .thumb.c1 { background: linear-gradient(135deg, #e3edf7 0%, #a9c3e4 100%); }
+    [data-theme="dark"] .thumb.c1 { background: linear-gradient(135deg, #2b4a7a 0%, #101836 100%); }
+    footer { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c-sapphire) 16%, transparent)); }
+    @media (max-width: 680px) { main section { padding: 20px 14px 24px; border-radius: 18px; } }
+</style>
 </head>
 <body>
 
@@ -301,35 +405,36 @@
         <li><a href="#contact">연락처</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="theme-btn" id="themeBtn" aria-label="다크 모드로 전환" title="다크 모드 전환">🌙</button>
+        <button class="pill-btn" id="spendBtn" aria-label="지출 캘린더 열기" title="지출 캘린더">지출</button>
+        <button class="icon-btn" id="themeBtn" aria-label="라이트 모드로 전환" title="테마 전환">☀</button>
         <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
       </div>
     </nav>
   </header>
 
   <div class="hero">
-    <div class="avatar">👨‍💻</div>
+    <div class="avatar">JH</div>
     <span class="badge">국립순천대학교 청년도약부트캠프</span>
     <h1>안녕하세요, 박재호입니다</h1>
-    <p>저는 <span class="typing" id="typing"></span> 개발자를 꿈꿉니다.</p>
+    <p>저는 <span class="typing" id="typing"></span> 전문가를 꿈꿉니다.</p>
   </div>
 
   <main>
     <!-- 소개 -->
     <section id="about">
-      <h2 class="section-title">🙋 소개</h2>
+      <h2 class="section-title">소개</h2>
       <div class="about">
         <div class="card reveal">
-          <p>국립순천대학교 <b>청년도약부트캠프</b>에서 AI와 웹 개발을 공부하고 있는 박재호입니다.</p>
-          <p>문제를 끝까지 파고드는 것을 좋아하고, 배운 것을 직접 만들어 보며 성장합니다. 지금은 <b>Agentic AI</b>와 클라우드 서버 운영에 특히 관심을 두고 있으며, 제품을 기획하고 이끄는 <b>PM</b>, 사람과 조직을 다루는 <b>인적자원관리(HRM)</b>에도 관심이 많습니다. 실제로 쓰이는 서비스를 만드는 것이 목표입니다.</p>
-          <p>함께 배우고 나누는 개발자가 되겠습니다. 😊</p>
+          <p>국립순천대학교 <b>청년도약부트캠프</b>에서 AI와 데이터를 배우며, 기술을 사람과 서비스로 연결하는 일을 준비하고 있는 박재호입니다.</p>
+          <p>문제를 정확히 정의하고 팀이 같은 방향으로 움직이도록 이끄는 <b>PM(프로덕트 매니저)</b>, 사람이 성장하고 조직이 함께 일하는 환경을 설계하는 <b>HRM(인적자원관리)</b>을 목표로 합니다. 이를 위해 AI, 데이터 분석, 클라우드를 직접 다뤄 보며 기술을 이해하는 기획자, 사람을 이해하는 HR 전문가가 되고자 합니다.</p>
+          <p>함께 성장하는 조직을 만드는 사람이 되겠습니다.</p>
         </div>
         <div class="card reveal">
           <ul class="info-list">
             <li><b>이름</b> 박재호</li>
             <li><b>소속</b> 국립순천대학교 청년도약부트캠프</li>
-            <li><b>과정</b> AI · 웹 개발</li>
-            <li><b>관심 직무</b> 개발자 · PM · HRM</li>
+            <li><b>과정</b> AI · 데이터 · 클라우드</li>
+            <li><b>관심 직무</b> PM · HRM</li>
             <li><b>지역</b> 전라남도 순천시</li>
             <li><b>MBTI</b> INTJ</li>
           </ul>
@@ -339,84 +444,53 @@
 
     <!-- 관심분야 -->
     <section id="interests">
-      <h2 class="section-title">💡 관심분야</h2>
+      <h2 class="section-title">관심분야</h2>
       <div class="grid grid-4">
-        <div class="card interest reveal">
-          <div class="icon-box">🤖</div>
-          <h3>Agentic AI</h3>
-          <p>스스로 계획하고 도구를 사용하는 AI 에이전트</p>
-        </div>
-        <div class="card interest reveal">
-          <div class="icon-box">🌐</div>
-          <h3>웹 개발</h3>
-          <p>HTML · CSS · JavaScript로 만드는 반응형 웹</p>
-        </div>
-        <div class="card interest reveal">
-          <div class="icon-box">☁️</div>
-          <h3>클라우드 · 서버</h3>
-          <p>Linux, Nginx로 서비스를 배포하고 운영하기</p>
-        </div>
-        <div class="card interest reveal">
-          <div class="icon-box">📊</div>
-          <h3>데이터 분석</h3>
-          <p>Python으로 데이터를 다루고 인사이트 찾기</p>
-        </div>
         <div class="card interest wide reveal">
-          <div class="icon-box">🧭</div>
+          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div>
           <div>
             <h3>프로덕트 매니지먼트 (PM)</h3>
-            <p>사용자의 문제를 찾고, 무엇을 만들지 정해 팀과 함께 서비스를 완성하는 일에 관심이 있습니다. 개발을 이해하는 PM이 되고 싶습니다.</p>
+            <p>사용자의 문제를 찾고, 무엇을 만들지 정해 팀과 함께 서비스를 완성하는 일에 관심이 있습니다. 기술을 이해하는 PM이 되고 싶습니다.</p>
             <div class="tags"><span class="tag">문제 정의</span><span class="tag">서비스 기획</span><span class="tag">로드맵</span><span class="tag">협업</span></div>
           </div>
         </div>
         <div class="card interest wide reveal">
-          <div class="icon-box">🤝</div>
+          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.2-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.6 0 4.5 1.5 5 4.5"/></svg></div>
           <div>
             <h3>인적자원관리 (HRM)</h3>
             <p>사람이 성장하고 조직이 함께 일하는 방식에 관심이 있습니다. 채용 · 교육 · 성과관리 등 HR 업무에 AI와 데이터를 접목해 더 나은 조직 문화를 만들고 싶습니다.</p>
             <div class="tags"><span class="tag">채용</span><span class="tag">인재 육성</span><span class="tag">성과관리</span><span class="tag">HR 데이터 · HR Tech</span></div>
           </div>
         </div>
+        <div class="card interest reveal">
+          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+          <h3>Agentic AI</h3>
+          <p>스스로 계획하고 도구를 사용하는 AI 에이전트</p>
+        </div>
+        <div class="card interest reveal">
+          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M6 17V11M11 17V6M16 17V9"/></svg></div>
+          <h3>데이터 분석</h3>
+          <p>Python으로 데이터를 다루고 인사이트 찾기</p>
+        </div>
+        <div class="card interest reveal">
+          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></div>
+          <h3>클라우드 · 서버</h3>
+          <p>Linux, Nginx로 서비스를 배포하고 운영하기</p>
+        </div>
+        <div class="card interest reveal">
+          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+          <h3>웹 기획 · 개발 이해</h3>
+          <p>HTML · CSS · JavaScript로 만든 서비스의 구조 이해하기</p>
+        </div>
       </div>
     </section>
 
     <!-- 프로젝트 -->
     <section id="projects">
-      <h2 class="section-title">🚀 프로젝트</h2>
+      <h2 class="section-title">프로젝트</h2>
       <div class="grid grid-3">
         <article class="card project reveal">
-          <div class="thumb c1">🤖</div>
-          <div class="project-body">
-            <h3>AI 학습 도우미 챗봇</h3>
-            <p>부트캠프 강의 자료를 바탕으로 질문에 답해 주는 Agentic AI 챗봇입니다.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">RAG</span></div>
-            <div class="detail">
-              <ul>
-                <li>강의 자료 검색 후 답변 생성</li>
-                <li>질문 기록 저장 및 복습 기능</li>
-              </ul>
-            </div>
-            <button class="more-btn">자세히 보기 ▾</button>
-          </div>
-        </article>
-
-        <article class="card project reveal">
-          <div class="thumb c2">🖥️</div>
-          <div class="project-body">
-            <h3>Nginx 웹 서버 자동 구축</h3>
-            <p>Ubuntu 서버에 Nginx를 설치하고 IPv6 오류까지 자동으로 복구하는 셸 스크립트입니다.</p>
-            <div class="tags"><span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">Nginx</span></div>
-            <div class="detail">
-              <ul>
-                <li>설치 · 설정 검사 · 서비스 시작 자동화</li>
-                <li>설정 파일 자동 백업</li>
-              </ul>
-            </div>
-            <button class="more-btn">자세히 보기 ▾</button>
-          </div>
-        </article>
-        <article class="card project reveal">
-          <div class="thumb c3">🧑‍💼</div>
+          <div class="thumb c3">HR</div>
           <div class="project-body">
             <h3>AI 채용 매칭 도우미</h3>
             <p>채용 공고와 지원자의 이력서를 AI가 비교해 직무 적합도를 알려 주고, 맞춤 면접 질문을 만들어 주는 HR 서비스입니다.</p>
@@ -432,26 +506,57 @@
           </div>
         </article>
 
+        <article class="card project reveal">
+          <div class="thumb c1">AI</div>
+          <div class="project-body">
+            <h3>AI 학습 도우미 챗봇</h3>
+            <p>부트캠프 강의 자료를 바탕으로 질문에 답해 주는 Agentic AI 챗봇입니다.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">RAG</span></div>
+            <div class="detail">
+              <ul>
+                <li>강의 자료 검색 후 답변 생성</li>
+                <li>질문 기록 저장 및 복습 기능</li>
+              </ul>
+            </div>
+            <button class="more-btn">자세히 보기 ▾</button>
+          </div>
+        </article>
+
+        <article class="card project reveal">
+          <div class="thumb c2">NG</div>
+          <div class="project-body">
+            <h3>Nginx 웹 서버 자동 구축</h3>
+            <p>Ubuntu 서버에 Nginx를 설치하고 IPv6 오류까지 자동으로 복구하는 셸 스크립트입니다.</p>
+            <div class="tags"><span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">Nginx</span></div>
+            <div class="detail">
+              <ul>
+                <li>설치 · 설정 검사 · 서비스 시작 자동화</li>
+                <li>설정 파일 자동 백업</li>
+              </ul>
+            </div>
+            <button class="more-btn">자세히 보기 ▾</button>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- 연락처 -->
     <section id="contact">
-      <h2 class="section-title">📮 연락처</h2>
+      <h2 class="section-title">연락처</h2>
       <div class="contact">
         <div class="card reveal">
           <div class="contact-item">
-            <div class="icon-box">✉️</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
             <div><small>이메일</small><span id="email">ekdnls1234@naver.com</span></div>
             <button class="copy-btn" data-copy="email">복사</button>
           </div>
           <div class="contact-item">
-            <div class="icon-box">📱</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
             <div><small>전화</small><span id="phone">010-7204-9207</span></div>
             <button class="copy-btn" data-copy="phone">복사</button>
           </div>
           <div class="contact-item">
-            <div class="icon-box">💻</div>
+            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
             <div><small>GitHub</small><span>github.com/ekdnls123</span></div>
           </div>
         </div>
@@ -460,12 +565,19 @@
             <input type="text" id="name" placeholder="이름" required>
             <input type="email" placeholder="이메일" required>
             <textarea placeholder="메시지를 남겨 주세요" required></textarea>
-            <button type="submit" class="submit">메시지 보내기 ✈️</button>
+            <button type="submit" class="submit">메시지 보내기</button>
           </form>
         </div>
       </div>
     </section>
   </main>
+
+  <div class="spend-modal" id="spendModal" hidden>
+    <div class="spend-box" role="dialog" aria-modal="true" aria-label="지출 캘린더">
+      <div class="spend-head"><b>지출 캘린더</b><button id="spendClose" aria-label="닫기">✕</button></div>
+      <iframe id="spendFrame" title="지출 캘린더" data-src="calendar-spend.html?v=20261211d"></iframe>
+    </div>
+  </div>
 
   <footer>© <span id="year"></span> 박재호 · 국립순천대학교 청년도약부트캠프</footer>
 
@@ -473,17 +585,34 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // 지출 캘린더 창 열기/닫기 (처음 열 때만 불러옴)
+    const spendModal = document.getElementById('spendModal');
+    const spendFrame = document.getElementById('spendFrame');
+    const openSpend = () => {
+      if (!spendFrame.getAttribute('src')) spendFrame.src = spendFrame.dataset.src;
+      spendModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+    const closeSpend = () => {
+      spendModal.hidden = true;
+      document.body.style.overflow = '';
+    };
+    document.getElementById('spendBtn').addEventListener('click', openSpend);
+    document.getElementById('spendClose').addEventListener('click', closeSpend);
+    spendModal.addEventListener('click', e => { if (e.target === spendModal) closeSpend(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSpend(); });
+
     // 모바일 메뉴 열기/닫기
     const menu = document.getElementById('menu');
     document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('open'));
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 
-    // 다크 모드 전환
+    // 라이트/다크 전환
     const root = document.documentElement;
     const themeBtn = document.getElementById('themeBtn');
     function applyThemeIcon() {
       const dark = root.getAttribute('data-theme') === 'dark';
-      themeBtn.textContent = dark ? '☀️' : '🌙';
+      themeBtn.textContent = dark ? '☀' : '☾';
       themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
     }
     applyThemeIcon();
@@ -495,7 +624,7 @@
     });
 
     // 타이핑 효과
-    const words = ['Agentic AI', '웹', '클라우드', '데이터'];
+    const words = ['PM', 'HRM', '사람과 조직', '서비스 기획'];
     const typing = document.getElementById('typing');
     let w = 0, c = 0, deleting = false;
     (function type() {
@@ -548,7 +677,7 @@
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const text = document.getElementById(btn.dataset.copy).textContent;
-        const done = () => showToast('📋 복사했습니다: ' + text);
+        const done = () => showToast('복사했습니다: ' + text);
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
         } else {
@@ -567,7 +696,7 @@
     document.getElementById('contactForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
-      showToast('✅ ' + name + '님, 메시지 감사합니다!');
+      showToast(name + '님, 메시지 감사합니다!');
       e.target.reset();
     });
 
