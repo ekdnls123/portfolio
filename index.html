@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <meta name="theme-color" content="#0e1a40">
+  <meta name="description" content="국립순천대학교 청년도약부트캠프 박재호의 포트폴리오 · 하루 메모 · 캘린더">
   <title>박재호 | 국립순천대학교 청년도약부트캠프</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/common.js?v=20261215"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
   <style>
     /* ---------- 테마: 래번클로 (네이비 · 브론즈) ---------- */
     :root {
@@ -73,13 +72,13 @@
       --frame: rgba(214, 183, 126, 0.45);
       color-scheme: dark;
     }
-    body, header, .card, .hero, input, textarea, .icon-box, .tag, .copy-btn, .top-btn {
+    body, .card, .hero, input, textarea, .icon-box, .tag, .copy-btn, .top-btn {
       transition: background-color .4s ease, color .4s ease, border-color .4s ease;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "NanumGothic", "나눔고딕", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+      font-family: var(--rc-font);
       color: var(--text);
       background: var(--bg);
       background-image: var(--page);
@@ -93,42 +92,38 @@
       stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
     }
 
-    /* ---------- 상단 내비게이션 ---------- */
-    header {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--header-bg);
-      backdrop-filter: saturate(160%) blur(12px);
-      -webkit-backdrop-filter: saturate(160%) blur(12px);
-      border-bottom: 1px solid var(--accent2);
+    /* ---------- 페이지 안 섹션 메뉴 (공통 메뉴 바로 아래에 붙어 따라옴) ---------- */
+    .subnav {
+      position: sticky; top: 58px; z-index: 9;
+      background: var(--glass);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
-    .nav {
-      max-width: 1000px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 22px; height: 56px;
+    .subnav ul {
+      max-width: 1000px; margin: 0 auto; padding: 0 22px; height: 46px;
+      display: flex; align-items: center; gap: 6px; list-style: none; overflow-x: auto; scrollbar-width: none;
     }
-    .logo { font-weight: 700; font-size: 1.05rem; letter-spacing: .04em; color: var(--accent-text); }
-    .menu { display: flex; gap: 28px; list-style: none; }
-    .menu a { color: #dfe4f3; font-size: 0.88rem; transition: color .2s; }
-    .menu a:hover, .menu a.active { color: var(--accent-text); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: 28px; }
-    .pill-btn {
-      height: 32px; padding: 0 14px; border-radius: 999px;
-      border: 1px solid rgba(217, 183, 122, .6); background: rgba(255, 255, 255, .06);
-      color: #e4e8f5; font: inherit; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; transition: background-color .2s;
+    .subnav ul::-webkit-scrollbar { display: none; }
+    .subnav a {
+      display: block; padding: 6px 14px; border-radius: 999px; white-space: nowrap;
+      font-size: 0.88rem; font-weight: 700; color: var(--muted); transition: background-color .2s, color .2s;
     }
-    .pill-btn:hover { background: rgba(255, 255, 255, .15); }
-    .icon-btn {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid rgba(217, 183, 122, .6); background: rgba(255, 255, 255, .06);
-      color: #e4e8f5; font-size: 1rem; cursor: pointer;
-      display: grid; place-items: center;
+    .subnav a:hover { color: var(--title); background: color-mix(in srgb, var(--accent2) 12%, transparent); }
+    .subnav a.active { color: var(--title); background: color-mix(in srgb, var(--accent2) 20%, transparent); box-shadow: inset 0 0 0 1px var(--frame); }
+
+    /* ---------- 히어로 바로가기 버튼 ---------- */
+    .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px;
+      border-radius: 999px; font-weight: 700; font-size: 0.98rem;
+      border: 1px solid var(--accent2); transition: transform .15s, filter .2s, background-color .2s;
     }
-    .icon-btn:hover { background: rgba(255, 255, 255, .15); }
-    .menu-btn {
-      display: none; background: none; border: 0;
-      font-size: 1.3rem; color: #e4e8f5; cursor: pointer;
-    }
+    .cta:hover { transform: translateY(-2px); }
+    .cta.primary { background: linear-gradient(135deg, #0e1a40, #2f4580); color: #f3e3c0; box-shadow: 0 8px 20px rgba(14, 26, 64, .3); }
+    .cta.primary:hover { filter: brightness(1.12); }
+    .cta.ghost { background: var(--glass); color: var(--title); }
+    /* 다크 모드에서 동그라미 안 'JH' 글자가 배경색과 같아 안 보이던 문제 */
+    [data-theme="dark"] .avatar { background: linear-gradient(135deg, #1c2a5e, #0e1a40); color: var(--accent-text); border-color: var(--accent); }
 
     /* ---------- 히어로 ---------- */
     .hero {
@@ -161,7 +156,7 @@
 
     /* ---------- 공통 섹션/카드 ---------- */
     main { max-width: 1000px; margin: 0 auto; padding: 72px 22px 40px; }
-    section { margin-bottom: 88px; scroll-margin-top: 72px; }
+    section { margin-bottom: 88px; scroll-margin-top: 120px; }
     .section-title {
       font-size: clamp(1.5rem, 3.6vw, 2rem);
       font-weight: 700; letter-spacing: -.01em;
@@ -184,6 +179,7 @@
       border: 1px solid var(--frame); border-radius: calc(var(--radius) - 5px);
     }
     .grid { display: grid; gap: 20px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
     .grid-4 { grid-template-columns: repeat(4, 1fr); }
 
@@ -236,6 +232,15 @@
     .thumb.c1 { background: var(--thumb1); color: var(--title); }
     .thumb.c2 { background: var(--thumb2); color: var(--accent-text); }
     .thumb.c3 { background: var(--thumb3); color: #fff6e0; }
+    .thumb.c4 { background: linear-gradient(135deg, #3d7ea6, #0e1a40); color: #f3e3c0; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .project-links a {
+      font-size: 0.85rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--accent2); color: var(--title); background: var(--bg-alt);
+    }
+    .project-links a:hover { background: color-mix(in srgb, var(--accent2) 20%, var(--bg-alt)); }
+    .contact-item a { text-decoration: underline; text-decoration-color: var(--accent2); text-underline-offset: 3px; }
+    .form-note { font-size: 0.8rem; color: var(--muted); }
     .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
     .project h3 { margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; color: var(--title); }
     .project p { color: var(--muted); font-size: 0.92rem; flex: 1; }
@@ -312,41 +317,23 @@
     }
     .top-btn.show { opacity: 1; pointer-events: auto; }
 
-    /* ---------- 지출 확대 창 ---------- */
-    .spend-modal { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
-    .spend-modal[hidden] { display: none; }
-    .spend-box { width: min(1200px, 100%); height: min(92vh, 940px); background: var(--card); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--accent2); }
-    .spend-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--title); background: var(--card); }
-    .spend-head button { font-size: 18px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg-alt); color: var(--text); cursor: pointer; }
-    #spendFrame { flex: 1; width: 100%; border: 0; }
-
     /* ---------- 반응형 ---------- */
     @media (max-width: 900px) {
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .grid-3 { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 680px) {
-      .menu-btn { display: block; }
-      .nav-actions { margin-left: auto; }
-      .menu {
-        position: absolute; top: 100%; left: 0; right: 0;
-        flex-direction: column; gap: 0;
-        background: var(--menu-bg);
-        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-        padding: 8px 22px 16px; border-bottom: 1px solid var(--accent2);
-        display: none;
-      }
-      .menu a { display: block; padding: 12px 0; font-size: 1rem; border-bottom: 1px solid rgba(217,183,122,.2); }
-      .menu.open { display: flex; }
-      .about, .contact, .grid-3 { grid-template-columns: 1fr; }
+      .subnav { top: 54px; }
+      .hero-cta { gap: 8px; }
+      .cta { height: 42px; padding: 0 13px; font-size: 0.86rem; gap: 5px; }
+      .subnav ul { padding: 0 12px; }
+      .about, .contact, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
       .card { padding: 24px; }
       .interest.wide { flex-direction: column; align-items: flex-start; gap: 14px; }
       .hero { padding: 72px 22px 64px; }
       main { padding-top: 56px; }
       section { margin-bottom: 64px; }
-      .spend-modal { padding: 0; }
-      .spend-box { height: 100vh; border-radius: 0; }
     }
       /* ===== 래번클로 포인트 색: 구역·항목마다 다른 색 + 밝은→어두운 그라데이션 =====
        이 블록만 지우면 이전 디자인으로 돌아감 */
@@ -356,7 +343,6 @@
     :root:not([data-theme="dark"]) { --page: linear-gradient(180deg, #fbf5e6 0%, #e9dcbc 45%, #cdb487 100%); }
     [data-theme="dark"] { --c-sapphire: #7b9be0; --c-sky: #82c0e4; --c-bronze: #e0b36a; --c-silver: #b8c1d6;
             --hero: linear-gradient(180deg, #1c2a5e 0%, #0f1838 55%, #050816 100%); }
-    header { border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--c-sapphire), var(--c-sky), var(--c-bronze), var(--c-silver)) 1; }
     /* 구역마다 대표 색 */
     #about { --sec: var(--c-sapphire); }
     #interests { --sec: var(--c-sky); }
@@ -392,32 +378,42 @@
     footer { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c-sapphire) 16%, transparent)); }
     @media (max-width: 680px) { main section { padding: 20px 14px 24px; border-radius: 18px; } }
 </style>
+  <link rel="stylesheet" href="assets/common.css?v=20261215">
 </head>
 <body>
 
-  <header>
-    <nav class="nav">
-      <a href="#about" class="logo">박재호</a>
-      <ul class="menu" id="menu">
-        <li><a href="#about">소개</a></li>
-        <li><a href="#interests">관심분야</a></li>
-        <li><a href="#projects">프로젝트</a></li>
-        <li><a href="#contact">연락처</a></li>
+  <div class="gnb" role="navigation" aria-label="사이트 메뉴">
+    <div class="gnb-in">
+      <a class="gnb-logo" href="index.html"><i>JH</i><span>박재호</span></a>
+      <ul class="gnb-links">
+        <li><a href="index.html" aria-current="page">홈</a></li>
+        <li><a href="memo.html"><span class="gnb-ico">📝</span>하루 메모</a></li>
+        <li><a href="calendar.html"><span class="gnb-ico">📅</span>캘린더</a></li>
       </ul>
-      <div class="nav-actions">
-        <button class="pill-btn" id="spendBtn" aria-label="지출 캘린더 열기" title="지출 캘린더">지출</button>
-        <button class="icon-btn" id="themeBtn" aria-label="라이트 모드로 전환" title="테마 전환">☀</button>
-        <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
-      </div>
-    </nav>
-  </header>
+      <button class="gnb-theme" id="gnbTheme" type="button" aria-label="테마 전환">☀</button>
+    </div>
+  </div>
 
   <div class="hero">
     <div class="avatar">JH</div>
     <span class="badge">국립순천대학교 청년도약부트캠프</span>
     <h1>안녕하세요, 박재호입니다</h1>
     <p>저는 <span class="typing" id="typing"></span> 전문가를 꿈꿉니다.</p>
+    <div class="hero-cta">
+      <a class="cta primary" href="memo.html">📝 오늘의 할 일</a>
+      <a class="cta ghost" href="calendar.html">📅 캘린더</a>
+      <a class="cta ghost" href="calendar.html?view=exp">💰 지출 기록</a>
+    </div>
   </div>
+
+  <nav class="subnav" aria-label="이 페이지 목차">
+    <ul class="menu" id="menu">
+      <li><a href="#about">소개</a></li>
+      <li><a href="#interests">관심분야</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </nav>
 
   <main>
     <!-- 소개 -->
@@ -488,7 +484,7 @@
     <!-- 프로젝트 -->
     <section id="projects">
       <h2 class="section-title">프로젝트</h2>
-      <div class="grid grid-3">
+      <div class="grid grid-2">
         <article class="card project reveal">
           <div class="thumb c3">HR</div>
           <div class="project-body">
@@ -537,6 +533,29 @@
             <button class="more-btn">자세히 보기 ▾</button>
           </div>
         </article>
+
+        <article class="card project reveal">
+          <div class="thumb c4">📅</div>
+          <div class="project-body">
+            <h3>하루 메모 · 캘린더 · 지출 (이 사이트)</h3>
+            <p>할 일 메모, 일정 캘린더, 지출 기록을 한곳에서 쓰는 웹 도구입니다. 서버 없이 브라우저에 저장하고, 파일로 백업할 수 있습니다.</p>
+            <div class="tags"><span class="tag">HTML · CSS · JS</span><span class="tag">localStorage</span><span class="tag">GitHub Pages</span></div>
+            <div class="project-links">
+              <a href="memo.html">📝 하루 메모</a>
+              <a href="calendar.html">📅 캘린더</a>
+              <a href="calendar.html?view=exp">💰 지출</a>
+            </div>
+            <div class="detail">
+              <ul>
+                <li>날짜별 할 일 · 사진 첨부 · 못 한 일 다음 날로 옮기기</li>
+                <li>달력에서 일정 · 할 일 · 지출을 함께 보기</li>
+                <li>분류별 · 주별 · 일별 지출 그래프</li>
+                <li>JSON 파일로 백업 · 복원</li>
+              </ul>
+            </div>
+            <button class="more-btn">자세히 보기 ▾</button>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -557,27 +576,21 @@
           </div>
           <div class="contact-item">
             <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
-            <div><small>GitHub</small><span>github.com/ekdnls123</span></div>
+            <div><small>GitHub</small><a href="https://github.com/ekdnls123" target="_blank" rel="noopener">github.com/ekdnls123</a></div>
           </div>
         </div>
         <div class="card reveal">
           <form id="contactForm">
-            <input type="text" id="name" placeholder="이름" required>
-            <input type="email" placeholder="이메일" required>
-            <textarea placeholder="메시지를 남겨 주세요" required></textarea>
-            <button type="submit" class="submit">메시지 보내기</button>
+            <input type="text" id="name" placeholder="이름" maxlength="40" required>
+            <input type="email" id="fromEmail" placeholder="이메일" required>
+            <textarea id="message" placeholder="메시지를 남겨 주세요" maxlength="2000" required></textarea>
+            <button type="submit" class="submit">메일로 보내기</button>
+            <p class="form-note">보내기를 누르면 메일 앱이 열리고, 적은 내용이 채워집니다.</p>
           </form>
         </div>
       </div>
     </section>
   </main>
-
-  <div class="spend-modal" id="spendModal" hidden>
-    <div class="spend-box" role="dialog" aria-modal="true" aria-label="지출 캘린더">
-      <div class="spend-head"><b>지출 캘린더</b><button id="spendClose" aria-label="닫기">✕</button></div>
-      <iframe id="spendFrame" title="지출 캘린더" data-src="calendar-spend.html?v=20261211d"></iframe>
-    </div>
-  </div>
 
   <footer>© <span id="year"></span> 박재호 · 국립순천대학교 청년도약부트캠프</footer>
 
@@ -585,43 +598,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // 지출 캘린더 창 열기/닫기 (처음 열 때만 불러옴)
-    const spendModal = document.getElementById('spendModal');
-    const spendFrame = document.getElementById('spendFrame');
-    const openSpend = () => {
-      if (!spendFrame.getAttribute('src')) spendFrame.src = spendFrame.dataset.src;
-      spendModal.hidden = false;
-      document.body.style.overflow = 'hidden';
-    };
-    const closeSpend = () => {
-      spendModal.hidden = true;
-      document.body.style.overflow = '';
-    };
-    document.getElementById('spendBtn').addEventListener('click', openSpend);
-    document.getElementById('spendClose').addEventListener('click', closeSpend);
-    spendModal.addEventListener('click', e => { if (e.target === spendModal) closeSpend(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSpend(); });
-
-    // 모바일 메뉴 열기/닫기
-    const menu = document.getElementById('menu');
-    document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('open'));
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
-
-    // 라이트/다크 전환
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeBtn');
-    function applyThemeIcon() {
-      const dark = root.getAttribute('data-theme') === 'dark';
-      themeBtn.textContent = dark ? '☀' : '☾';
-      themeBtn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
-    }
-    applyThemeIcon();
-    themeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      applyThemeIcon();
-    });
+    // 라이트/다크 전환은 공통 메뉴 버튼이 담당 (assets/common.js)
 
     // 타이핑 효과
     const words = ['PM', 'HRM', '사람과 조직', '서비스 기획'];
@@ -649,7 +626,9 @@
     const topBtn = document.getElementById('topBtn');
     window.addEventListener('scroll', () => {
       let current = '';
-      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) current = s.id; });
+      // 맨 아래까지 내리면 마지막 구역(연락처)을 강조
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1].id;
       links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
       topBtn.classList.toggle('show', window.scrollY > 400);
     });
@@ -670,7 +649,8 @@
     function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2000);
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
     // 연락처 복사
@@ -692,12 +672,17 @@
       ta.remove();
     }
 
-    // 메시지 폼 (데모: 실제 전송 없음)
+    // 메시지 폼: 메일 앱을 열어 받는 사람 · 제목 · 내용을 채움 (서버 없이 실제로 전달됨)
     document.getElementById('contactForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
-      showToast(name + '님, 메시지 감사합니다!');
-      e.target.reset();
+      const from = document.getElementById('fromEmail').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const to = document.getElementById('email').textContent.trim();
+      const subject = `[포트폴리오 문의] ${name}님의 메시지`;
+      const body = `${msg}\n\n---\n보낸 사람: ${name}\n회신 이메일: ${from}`;
+      location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast('메일 앱을 여는 중이에요. 열리지 않으면 위 이메일 주소를 복사해 주세요.');
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();

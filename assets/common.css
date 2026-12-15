@@ -1,0 +1,69 @@
+/* =====================================================================
+   공통 디자인 (index · memo · calendar 모두 사용)
+   - 글꼴: 나눔고딕 (웹폰트, 기기마다 같은 글꼴로 보이게)
+   - 상단 공통 메뉴(.gnb): 남색 바탕 + 청동 글자, 아래쪽 래번클로 4색 줄
+   - 클래스 이름은 모두 gnb- 로 시작 → 각 페이지 CSS 와 겹치지 않음
+   ===================================================================== */
+:root{
+  --rc-navy:#0e1a40;
+  --rc-bronze:#946b2d;
+  --rc-gold:#e8c88c;
+  --rc-ink:#dfe4f3;
+  --rc-sapphire:#2f4a8a;
+  --rc-sky:#3d7ea6;
+  --rc-silver:#6b7489;
+  --rc-font:"Nanum Gothic","NanumGothic","나눔고딕","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+body{font-family:var(--rc-font)}
+
+.gnb{
+  position:sticky;top:0;z-index:40;flex-shrink:0;
+  background:rgba(10,15,34,.95);
+  -webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:2px solid transparent;
+  border-image:linear-gradient(90deg,var(--rc-sapphire),var(--rc-sky),var(--rc-bronze),var(--rc-silver)) 1;
+  padding-top:env(safe-area-inset-top);
+  font-family:var(--rc-font);
+}
+.gnb-in{
+  max-width:1100px;margin:0 auto;height:56px;padding:0 20px;
+  display:flex;align-items:center;gap:20px;
+}
+.gnb-logo{
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+  color:var(--rc-gold);font-weight:800;font-size:17px;letter-spacing:.04em;text-decoration:none;
+}
+.gnb-logo i{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-style:normal;font-size:12px;letter-spacing:0;
+  background:linear-gradient(135deg,#1c2a5e,var(--rc-navy));border:1px solid var(--rc-bronze);
+}
+.gnb-links{display:flex;gap:4px;margin:0 auto 0 8px;list-style:none;padding:0}
+.gnb-links a{
+  display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;
+  color:var(--rc-ink);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;
+  transition:background-color .2s,color .2s;
+}
+.gnb-links a:hover{background:rgba(255,255,255,.08);color:var(--rc-gold)}
+.gnb-links a[aria-current=page]{
+  color:var(--rc-gold);background:rgba(232,200,140,.12);
+  box-shadow:inset 0 0 0 1px rgba(232,200,140,.45);
+}
+.gnb-theme{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;cursor:pointer;
+  border:1px solid rgba(217,183,122,.6);background:rgba(255,255,255,.06);
+  color:#f3e3c0;font:inherit;font-size:16px;display:grid;place-items:center;
+  transition:background-color .2s,transform .15s;
+}
+.gnb-theme:hover{background:rgba(255,255,255,.15)}
+.gnb-theme:active{transform:scale(.94)}
+.gnb a:focus-visible,.gnb button:focus-visible{outline:2px solid var(--rc-gold);outline-offset:2px}
+
+@media (max-width:560px){
+  .gnb-in{height:52px;padding:0 12px;gap:8px}
+  .gnb-logo span{display:none}
+  .gnb-links{margin-left:0;flex:1;justify-content:center;gap:2px}
+  .gnb-links a{padding:0 11px;font-size:13.5px;height:34px}
+  .gnb-links .gnb-ico{display:none}
+}
+@media print{.gnb{display:none!important}}
