@@ -22,11 +22,24 @@
   $('#reduceMotion').addEventListener('change', e => { if (Settings.set({ reduceMotion: e.target.checked })) saved(e.target.checked ? '움직임을 줄였어요' : '애니메이션을 다시 켰어요'); });
   $('#backupReminder').addEventListener('change', e => { if (Settings.set({ backupReminder: e.target.checked })) saved(e.target.checked ? '백업 알림을 켰어요' : '백업 알림을 껐어요'); });
   $('#noteCategory').addEventListener('change', e => { if (Settings.set({ noteCategory: e.target.value })) saved(); });
+  // 일정 알림
+  const perm = () => ('Notification' in window ? Notification.permission : 'unsupported');
+  $('#notify').checked = !!s.notify && perm() === 'granted';
+  $('#notifyLead').value = String(s.notifyLead);
+  const syncLead = () => { $('#notifyLead').disabled = !$('#notify').checked; };
+  syncLead();
+  $('#notify').addEventListener('change', async e => { const on = await App.setNotify(e.target.checked); e.target.checked = !!on; syncLead(); });
+  $('#notifyLead').addEventListener('change', e => { if (Settings.set({ notifyLead: +e.target.value })) saved(`일정 ${+e.target.value ? e.target.value + '분 전' : '정각'}에 알려 드릴게요`); });
+  // 날씨 지역
+  const W = App.Weather;
+  $('#weatherRegion').innerHTML = (s.weatherRegion === 'here' ? '<option value="here">현재 위치</option>' : '') + W.REGIONS.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+  $('#weatherRegion').value = W.region().id;
+  $('#weatherRegion').addEventListener('change', e => { W.setRegion(e.target.value).then(() => saved('날씨 지역을 바꿨어요')).catch(() => toast('지역은 저장했지만 날씨를 받지 못했어요', 'error')); });
 
   /* 단축키 */
   $('#keyTable').innerHTML = [
     ['명령 팔레트 (페이지 이동 · 메모/일정 검색 · 명령)', [MOD, 'K']], ['새 메모 작성', [MOD, 'M']], ['단축키 안내', [MOD, '/']],
-    ['다크 모드 전환', [MOD, 'D']], ['창 · 팝업 닫기', ['Esc']], ['메모 바로 저장 (메모 화면)', [MOD, 'S']], ['캘린더 날짜 이동 (달력에 초점이 있을 때)', ['←', '→', '↑', '↓']]
+    ['다크 모드 전환', [MOD, 'D']], ['창 · 팝업 닫기', ['Esc']], ['메모 바로 저장 (메모 화면)', [MOD, 'S']], ['메모 굵게 · 기울임', [MOD, 'B / I']], ['메모 미리보기 전환', [MOD, 'E']], ['캘린더 날짜 이동 (달력에 초점이 있을 때)', ['←', '→', '↑', '↓']]
   ].map(([l, k]) => `<tr><td>${esc(l)}</td><td>${k.map(x => `<kbd>${x}</kbd>`).join('')}</td></tr>`).join('');
 
   /* 데이터 현황 */

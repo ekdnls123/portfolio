@@ -1,7 +1,7 @@
 /* 경력: 요약 수치 · 직무 영역 필터 · 타임라인(담당 업무 · 주요 성과) · 교육/프로젝트 */
 (function () {
   'use strict';
-  const { $, $$, esc, icon } = App;
+  const { $, $$, esc, icon, toast } = App;
   const P = window.PROFILE;
 
   $('#cSummary').innerHTML = [
@@ -83,13 +83,10 @@
       <div class="chips">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
     </article>`).join('');
 
-  /* 인쇄: 접힌 항목까지 모두 펼쳐서 */
-  $('#printBtn').addEventListener('click', () => {
-    const collapsed = $$('.tl-item.collapsed');
-    collapsed.forEach(el => el.classList.remove('collapsed'));
-    $$('[data-reveal]').forEach(el => el.classList.add('in'));
-    window.print();
-    collapsed.forEach(el => el.classList.add('collapsed'));
-  });
+  /* 브라우저 인쇄(Ctrl+P) 때는 접힌 항목까지 모두 펼쳐서 */
+  let collapsed = [];
+  window.addEventListener('beforeprint', () => { collapsed = $$('.tl-item.collapsed'); collapsed.forEach(el => el.classList.remove('collapsed')); $$('[data-reveal]').forEach(el => el.classList.add('in')); });
+  window.addEventListener('afterprint', () => collapsed.forEach(el => el.classList.add('collapsed')));
+  $('#pdfBtn').addEventListener('click', () => toast('PDF 이력서를 내려받아요', 'success', 1600));
   App.reveal();
 })();

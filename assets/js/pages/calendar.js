@@ -41,7 +41,13 @@
   const cleanEv = e => {
     if (!e || typeof e !== 'object' || typeof e.title !== 'string' || !reDate.test(e.start || '')) return null;
     const end = reDate.test(e.end || '') && e.end >= e.start ? e.end : e.start;
-    return { id: e.id ?? Date.now() + Math.random(), title: e.title.slice(0, 200), start: e.start, end, time: /^\d{2}:\d{2}$/.test(e.time || '') ? e.time : '', cal: CALS.some(c => c.id === e.cal) ? e.cal : 'my', memo: typeof e.memo === 'string' ? e.memo : '', img: typeof e.img === 'string' && /^data:image\//.test(e.img) ? e.img : '' };
+    const o = { id: e.id ?? Date.now() + Math.random(), title: e.title.slice(0, 200), start: e.start, end, time: /^\d{2}:\d{2}$/.test(e.time || '') ? e.time : '', cal: CALS.some(c => c.id === e.cal) ? e.cal : 'my', memo: typeof e.memo === 'string' ? e.memo : '', img: typeof e.img === 'string' && /^data:image\//.test(e.img) ? e.img : '' };
+    if (Events.REPEATS.some(r => r.id && r.id === e.repeat)) {
+      o.repeat = e.repeat;
+      if (reDate.test(e.until || '') && e.until >= e.start) o.until = e.until;
+      if (Array.isArray(e.skip)) { const sk = e.skip.filter(x => reDate.test(x)); if (sk.length) o.skip = sk; }
+    }
+    return o;
   };
 
   // 샘플 지출 (예전 지출 캘린더와 같은 방식: 저장된 기록이 없을 때만, 한 번에 지울 수 있음)
@@ -99,7 +105,7 @@
 
   function eventsOn(k) {
     const q = query.toLowerCase();
-    return events.filter(e => !hidden.includes(e.cal) && e.start <= k && k <= e.end && (!q || e.title.toLowerCase().includes(q) || (e.memo || '').toLowerCase().includes(q)))
+    return events.filter(e => !hidden.includes(e.cal) && Events.occurs(e, k) && (!q || e.title.toLowerCase().includes(q) || (e.memo || '').toLowerCase().includes(q)))
       .sort((a, b) => (a.time || '').localeCompare(b.time || ''));
   }
   const memoItems = k => { const t = Tasks.read(k); return t.filter(x => !x.done).concat(t.filter(x => x.done)); };
@@ -138,15 +144,15 @@
       const nCount = allNotes.filter(n => n.date === k).length;
       const done = ms.filter(t => t.done).length;
       const room = Math.max(0, MAX - evs.length), msShow = ms.slice(0, room);
-      const more = Math.max(0, evs.length - MAX) + (ms.length - msShow.length);
+      const more = Math.max(0, evs.length - MAX);
       const xs = xpenses.filter(x => x.date === k).reduce((s, x) => s + x.amount, 0);
       const cls = ['cell', d.getMonth() !== m ? 'other' : '', dow === 0 ? 'sun' : dow === 6 ? 'sat' : '', h ? 'hol' : '', k === todayK ? 'today' : '', k === ymd(sel) ? 'sel' : ''].filter(Boolean).join(' ');
       const aria = `${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[dow]}요일${h ? ', ' + h : ''}${evs.length ? `, 일정 ${evs.length}개` : ''}${ms.length ? `, 할 일 ${ms.length}개` : ''}`;
       html += `<div class="${cls}" data-k="${k}" role="gridcell" tabindex="${k === ymd(sel) ? 0 : -1}" aria-label="${esc(aria)}" aria-selected="${k === ymd(sel)}">
         <div class="c-top"><span class="num">${d.getDate()}</span>${h ? `<span class="hn">${esc(h)}</span>` : ''}
           <span class="c-badges">${ms.length ? `<span class="mbadge${done === ms.length ? ' all' : ''}" title="할 일 ${ms.length}개 중 ${done}개 완료">${done}/${ms.length}</span>` : ''}${nCount ? `<span class="mbadge" title="연결된 메모 ${nCount}개">✎${nCount}</span>` : ''}</span></div>
-        <div class="evs">${evs.slice(0, MAX).map(e => `<div class="ev" data-id="${esc(e.id)}" style="--c:${calOf(e.cal).c}" title="${esc(e.title)}">${e.time ? `<b>${e.time}</b>` : ''}<span class="tx">${e.img ? '🖼 ' : ''}${esc(e.title)}</span></div>`).join('')}${msShow.map(t => `<div class="mo${t.done ? ' done' : ''}">${t.done ? '✓' : '·'} ${esc(t.text)}</div>`).join('')}</div>
-        ${more ? `<div class="more">+${more}개</div>` : ''}${xs ? `<span class="dsum">${xs.toLocaleString('ko-KR')}</span>` : ''}
+        <div class="evs">${evs.slice(0, MAX).map(e => `<div class="ev" data-id="${esc(e.id)}" style="--c:${calOf(e.cal).c}" title="${esc(e.title)}">${e.time ? `<b>${e.time}</b>` : ''}<span class="tx">${e.repeat ? '↻ ' : ''}${e.img ? '🖼 ' : ''}${esc(e.title)}</span></div>`).join('')}${msShow.map(t => `<div class="mo${t.done ? ' done' : ''}">${t.done ? '✓' : '·'} ${esc(t.text)}</div>`).join('')}</div>
+        ${more ? `<div class="more">일정 +${more}</div>` : ''}${xs ? `<span class="dsum">${xs.toLocaleString('ko-KR')}</span>` : ''}
       </div>`;
     }
     $('#weeks').innerHTML = html;
@@ -181,7 +187,7 @@
     $('#daySub').textContent = [k === todayK ? '오늘' : '', h, sel.getFullYear() !== today.getFullYear() ? sel.getFullYear() + '년' : ''].filter(Boolean).join(' · ') || ' ';
     const evs = eventsOn(k);
     $('#dayEvents').innerHTML = evs.length
-      ? evs.map(e => `<button class="ag-item" type="button" data-id="${esc(e.id)}" style="--c:${calOf(e.cal).c}"><i class="bar"></i><span style="min-width:0;flex:1"><b>${esc(e.title)}</b><small>${e.time || '종일'}${e.end !== e.start ? ` · ~${+e.end.slice(5, 7)}/${+e.end.slice(8)}` : ''} · ${esc(calOf(e.cal).name)}${e.memo ? ' · ' + esc(e.memo.slice(0, 40)) : ''}</small></span>${e.img ? `<span class="img-ic">${icon('image', 'ico-sm')}</span>` : ''}</button>`).join('')
+      ? evs.map(e => `<button class="ag-item" type="button" data-id="${esc(e.id)}" style="--c:${calOf(e.cal).c}"><i class="bar"></i><span style="min-width:0;flex:1"><b>${esc(e.title)}</b><small>${e.time || '종일'}${e.end !== e.start && !e.repeat ? ` · ~${+e.end.slice(5, 7)}/${+e.end.slice(8)}` : ''}${e.repeat ? ' · ↻ ' + Events.repeatName(e.repeat) : ''} · ${esc(calOf(e.cal).name)}${e.memo ? ' · ' + esc(e.memo.slice(0, 40)) : ''}</small></span>${e.img ? `<span class="img-ic">${icon('image', 'ico-sm')}</span>` : ''}</button>`).join('')
       : `<p class="ag-empty">${query ? '검색어에 맞는 일정이 없어요.' : '일정이 없어요. + 를 눌러 추가하세요.'}</p>`;
 
     // 할 일
@@ -330,8 +336,12 @@
 
   /* ---------- 일정 모달 ---------- */
   $('#fCal').innerHTML = CALS.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $('#fRepeat').innerHTML = Events.REPEATS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+  $('#fRepeat').addEventListener('change', () => { $('#fUntilWrap').hidden = !$('#fRepeat').value; });
+  let editingOcc = null;
   function openEv(e, date) {
     editing = e || null;
+    editingOcc = e && e.repeat ? Events.occStart(e, date || ymd(sel)) : null;
     $('#evH').textContent = e ? '일정 수정' : '일정 추가';
     $('#fTitle').value = e ? e.title : '';
     $('#fStart').value = e ? e.start : (date || ymd(sel));
@@ -339,6 +349,9 @@
     $('#fTime').value = e ? e.time || '' : '';
     $('#fCal').value = e ? e.cal : 'my';
     $('#fMemo').value = e ? e.memo || '' : '';
+    $('#fRepeat').value = e ? e.repeat || '' : '';
+    $('#fUntil').value = e ? e.until || '' : '';
+    $('#fUntilWrap').hidden = !$('#fRepeat').value;
     pendingImg = e ? e.img || '' : '';
     $('#fImgBox').hidden = !pendingImg;
     pendingImg ? ($('#fImgPrev').src = pendingImg) : $('#fImgPrev').removeAttribute('src');
@@ -354,16 +367,34 @@
     let en = parseYmd($('#fEnd').value) ? $('#fEnd').value : s;
     if (en < s) en = s;
     const o = { title: title.slice(0, 200), start: s, end: en, time: $('#fTime').value, cal: $('#fCal').value, memo: $('#fMemo').value, img: pendingImg || '' };
+    const rep = $('#fRepeat').value, until = $('#fUntil').value;
     const wasEdit = !!editing;
-    if (editing) Object.assign(editing, o); else events.push({ id: Date.now(), ...o });
+    const target = editing || { id: Date.now() };
+    Object.assign(target, o);
+    if (rep) { target.repeat = rep; if (parseYmd(until) && until >= s) target.until = until; else delete target.until; }
+    else { delete target.repeat; delete target.until; delete target.skip; }
+    if (!editing) events.push(target);
     if (!saveEvents()) return;
-    sel = parseYmd(s);
+    if (!(wasEdit && target.repeat)) sel = parseYmd(s);
     if (view === 'month' && (sel.getMonth() !== cur.getMonth() || sel.getFullYear() !== cur.getFullYear())) cur = new Date(sel.getFullYear(), sel.getMonth(), 1);
-    App.closeModal($('#evModal')); render(); toast(wasEdit ? '일정을 수정했어요' : '일정을 추가했어요', 'success', 1600);
+    App.closeModal($('#evModal')); render(); App.refreshBell(); toast(wasEdit ? '일정을 수정했어요' : '일정을 추가했어요', 'success', 1600);
   });
   $('#fDel').addEventListener('click', async () => {
-    if (!editing || !(await App.confirm({ title: '일정을 삭제할까요?', message: `"${editing.title.slice(0, 40)}"\n삭제한 일정은 되돌릴 수 없어요.`, ok: '삭제', danger: true }))) return;
-    events = events.filter(e => e !== editing); saveEvents(); App.closeModal($('#evModal')); render(); toast('일정을 삭제했어요', 'success', 1400);
+    if (!editing) return;
+    if (editing.repeat && editingOcc) {
+      const d = parseYmd(editingOcc);
+      const pick = await App.choose({ title: '반복 일정을 삭제할까요?', message: `"${editing.title.slice(0, 40)}" · ${Events.repeatName(editing.repeat)}\n${d.getMonth() + 1}월 ${d.getDate()}일 회차만 지우거나, 이후 회차 또는 전체를 지울 수 있어요.`,
+        options: [{ id: 'one', label: '이 날짜만' }, { id: 'after', label: '이후 모두' }, { id: 'all', label: '전체 삭제', danger: true }] });
+      if (!pick) return;
+      if (pick === 'one') editing.skip = [...new Set([...(editing.skip || []), editingOcc])];
+      else if (pick === 'after' && editingOcc > editing.start) editing.until = ymd(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
+      else events = events.filter(e => e !== editing);
+      saveEvents(); App.closeModal($('#evModal')); render(); App.refreshBell();
+      toast(pick === 'one' ? '이 날짜의 일정만 지웠어요' : pick === 'after' ? '이후 반복 일정을 지웠어요' : '반복 일정을 모두 지웠어요', 'success', 1600);
+      return;
+    }
+    if (!(await App.confirm({ title: '일정을 삭제할까요?', message: `"${editing.title.slice(0, 40)}"\n삭제한 일정은 되돌릴 수 없어요.`, ok: '삭제', danger: true }))) return;
+    events = events.filter(e => e !== editing); saveEvents(); App.closeModal($('#evModal')); render(); App.refreshBell(); toast('일정을 삭제했어요', 'success', 1400);
   });
   function compress(file) {
     return new Promise((res, rej) => {
@@ -406,7 +437,7 @@
   }
   $('#weeks').addEventListener('click', e => {
     const ev = e.target.closest('.ev');
-    if (ev && !narrow()) { const x = events.find(v => String(v.id) === ev.dataset.id); if (x) { openEv(x); return; } }
+    if (ev && !narrow()) { const x = events.find(v => String(v.id) === ev.dataset.id); if (x) { openEv(x, ev.closest('.cell').dataset.k); return; } }
     const c = e.target.closest('.cell');
     if (c) selectDay(c.dataset.k, !narrow());
   });
@@ -420,7 +451,7 @@
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEv(null, c.dataset.k); }
   });
   $('#yearView').addEventListener('click', e => { const b = e.target.closest('.mb'); if (!b) return; cur = new Date(cur.getFullYear(), +b.dataset.m, 1); setView('month'); });
-  $('#dayEvents').addEventListener('click', e => { const b = e.target.closest('.ag-item'); if (b) openEv(events.find(v => String(v.id) === b.dataset.id)); });
+  $('#dayEvents').addEventListener('click', e => { const b = e.target.closest('.ag-item'); if (b) openEv(events.find(v => String(v.id) === b.dataset.id), ymd(sel)); });
   $('#dayAdd').addEventListener('click', () => openEv(null, ymd(sel)));
   $('#addBtn').addEventListener('click', () => view === 'exp' ? openX(null) : openEv(null, ymd(sel)));
   $('#toExp').addEventListener('click', () => setView('exp'));

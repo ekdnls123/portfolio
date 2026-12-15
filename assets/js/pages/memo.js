@@ -113,10 +113,11 @@
       $('#pinBtn').setAttribute('aria-pressed', n.pinned);
       $('#pinBtn').title = n.pinned ? '고정 해제' : '상단에 고정';
       renderMeta(n);
+      setMode(n.body.trim() ? viewPref : 'edit', false);
       setState('saved');
       const ed = $('#editor');
       ed.classList.remove('swap'); void ed.offsetWidth; ed.classList.add('swap');
-      if (focus) setTimeout(() => (n.title ? $('#edBody') : $('#edTitle')).focus(), mobile() ? 260 : 0);
+      if (focus) { setMode('edit', false); setTimeout(() => (n.title ? $('#edBody') : $('#edTitle')).focus(), mobile() ? 260 : 0); }
     }
     const u = new URL(location.href);
     u.search = n ? '?id=' + encodeURIComponent(n.id) : '';
@@ -159,6 +160,108 @@
     renderMeta(n);
     scheduleSave();
   }
+
+  /* ---------- 서식 · 미리보기 ---------- */
+  const ta = $('#edBody');
+  let mode = 'edit', viewPref = App.Store.get('notes-view', 'edit');
+  function setMode(m, remember = true) {
+    mode = m;
+    $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+    $$('#fmtBar [data-fmt]').forEach(b => { b.disabled = m === 'view'; });
+    ta.hidden = m === 'view';
+    $('#edPreview').hidden = m !== 'view';
+    if (m === 'view') { const n = cur(); $('#edPreview').innerHTML = n && n.body.trim() ? App.md(n.body) : '<p class="muted">내용이 없어요. 편집을 눌러 작성해 보세요.</p>'; }
+    if (remember) { viewPref = m; App.Store.set('notes-view', m); }
+  }
+  // 선택 영역 바꾸기 (가능하면 execCommand 로 실행 취소(Ctrl+Z) 기록 유지)
+  function replace(start, end, text, selA, selB) {
+    ta.focus();
+    ta.setSelectionRange(start, end);
+    let ok = false;
+    try { ok = document.execCommand('insertText', false, text); } catch (e) {}
+    if (!ok || ta.value.slice(start, start + text.length) !== text) ta.setRangeText(text, start, end, 'end');
+    ta.setSelectionRange(selA ?? start + text.length, selB ?? selA ?? start + text.length);
+    touch({ body: ta.value });
+  }
+  function wrap(before, after, ph) {
+    const a = ta.selectionStart, b = ta.selectionEnd, sel = ta.value.slice(a, b);
+    if (sel && sel.startsWith(before) && sel.endsWith(after) && sel.length >= before.length + after.length) {
+      const inner = sel.slice(before.length, sel.length - after.length); replace(a, b, inner, a, a + inner.length); return;
+    }
+    const t = sel || ph;
+    replace(a, b, before + t + after, a + before.length, a + before.length + t.length);
+  }
+  const PREFIX = { h: '## ', ul: '- ', task: '- [ ] ', quote: '> ' };
+  const STRIP = /^(\s*)(#{1,3} |[-*] \[[ xX]\] |[-*•] |\d+[.)] |> )/;
+  function linePrefix(kind) {
+    const v = ta.value;
+    const a = v.lastIndexOf('\n', ta.selectionStart - 1) + 1;
+    let b = v.indexOf('\n', ta.selectionEnd - (ta.selectionEnd > ta.selectionStart && v[ta.selectionEnd - 1] === '\n' ? 1 : 0));
+    if (b < 0) b = v.length;
+    const lines = v.slice(a, b).split('\n');
+    const has = l => kind === 'ol' ? /^\s*\d+[.)] /.test(l) : kind === 'h' ? /^#{1,3} /.test(l) : l.startsWith(PREFIX[kind]);
+    const filled = lines.filter(l => l.trim()), allHave = filled.length > 0 && filled.every(has);
+    let n = 0;
+    const out = lines.map(l => {
+      if (!l.trim() && lines.length > 1) return l;
+      const bare = l.replace(STRIP, '$1');
+      if (allHave) return bare;
+      return (kind === 'ol' ? `${++n}. ` : PREFIX[kind]) + bare;
+    }).join('\n');
+    replace(a, b, out, a + out.length);
+  }
+  function fmt(k) {
+    if (mode === 'view' || !cur()) return;
+    if (k === 'bold') wrap('**', '**', '굵은 글씨');
+    else if (k === 'italic') wrap('*', '*', '기울인 글씨');
+    else if (k === 'strike') wrap('~~', '~~', '취소선');
+    else if (k === 'mark') wrap('==', '==', '강조');
+    else if (k === 'code') {
+      const sel = ta.value.slice(ta.selectionStart, ta.selectionEnd);
+      if (sel.includes('\n')) wrap('```\n', '\n```', ''); else wrap('`', '`', '코드');
+    }
+    else if (k === 'link') {
+      const a = ta.selectionStart, b = ta.selectionEnd, t = ta.value.slice(a, b) || '링크 글자', ins = `[${t}](https://)`;
+      replace(a, b, ins, a + t.length + 3, a + ins.length - 1);
+    }
+    else if (k === 'hr') { const a = ta.selectionStart, pre = a && ta.value[a - 1] !== '\n' ? '\n' : ''; replace(a, ta.selectionEnd, `${pre}\n---\n`); }
+    else linePrefix(k);
+  }
+  $('#fmtBar').addEventListener('mousedown', e => { if (e.target.closest('[data-fmt]')) e.preventDefault(); });   // 선택 영역 유지
+  $('#fmtBar').addEventListener('click', e => {
+    const b = e.target.closest('[data-fmt]'); if (b) { fmt(b.dataset.fmt); return; }
+    const m = e.target.closest('[data-mode]'); if (m) { setMode(m.dataset.mode); if (m.dataset.mode === 'edit') ta.focus(); }
+  });
+  ta.addEventListener('keydown', e => {
+    if (e.isComposing || e.keyCode === 229) return;
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && !e.shiftKey && e.key.toLowerCase() === 'b') { e.preventDefault(); fmt('bold'); return; }
+    if (mod && !e.shiftKey && e.key.toLowerCase() === 'i') { e.preventDefault(); fmt('italic'); return; }
+    // Enter: 목록 이어 쓰기 / 빈 항목이면 목록 끝내기
+    if (e.key === 'Enter' && !e.shiftKey && !mod && ta.selectionStart === ta.selectionEnd) {
+      const v = ta.value, pos = ta.selectionStart, ls = v.lastIndexOf('\n', pos - 1) + 1, line = v.slice(ls, pos);
+      const m = /^(\s*)([-*] \[[ xX]\] |[-*•] |(\d+)([.)]) |> )(.*)$/.exec(line);
+      if (!m) return;
+      e.preventDefault();
+      if (!m[5].trim() && pos === (v.indexOf('\n', pos) < 0 ? v.length : v.indexOf('\n', pos))) { replace(ls, pos, ''); return; }
+      const next = m[3] ? `${+m[3] + 1}${m[4]} ` : /\[[ xX]\]/.test(m[2]) ? '- [ ] ' : m[2];
+      replace(pos, pos, '\n' + m[1] + next);
+    }
+  });
+  // 미리보기에서 체크리스트 바로 체크
+  $('#edPreview').addEventListener('change', e => {
+    const box = e.target.closest('input[data-line]'), n = cur();
+    if (!box || !n) return;
+    const lines = n.body.split('\n'), i = +box.dataset.line;
+    if (lines[i] == null) return;
+    lines[i] = lines[i].replace(/\[( |x|X)\]/, box.checked ? '[x]' : '[ ]');
+    ta.value = lines.join('\n');
+    touch({ body: ta.value });
+    box.closest('li').classList.toggle('done', box.checked);
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'e' && cur()) { e.preventDefault(); setMode(mode === 'view' ? 'edit' : 'view'); if (mode === 'edit') ta.focus(); }
+  });
 
   /* ---------- 이벤트 ---------- */
   $('#edTitle').addEventListener('input', e => touch({ title: e.target.value.slice(0, 200) }));

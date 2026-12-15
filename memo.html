@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>메모 · 박재호</title>
-<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F6FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1021" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>
   /* 예전 '하루 메모' 주소(memo.html?date=… / ?view=week)는 할 일 화면으로 */
@@ -14,10 +14,10 @@
     if (p.has('view') || (p.has('date') && !p.has('new'))) location.replace('tasks.html' + location.search + location.hash);
   })();
 </script>
-<script src="assets/js/theme.js?v=3"></script>
+<script src="assets/js/theme.js?v=4"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/app.css?v=3">
-<link rel="stylesheet" href="assets/css/memo.css?v=3">
+<link rel="stylesheet" href="assets/css/app.css?v=4">
+<link rel="stylesheet" href="assets/css/memo.css?v=4">
 </head>
 <body data-page="memo">
 <main class="main" id="main">
@@ -68,18 +68,40 @@
           <button class="btn btn-ghost btn-icon btn-sm pin-btn" type="button" id="pinBtn" aria-pressed="false" aria-label="상단에 고정" title="상단에 고정"><svg class="ico" viewBox="0 0 24 24"><path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"/></svg></button>
           <button class="btn btn-ghost btn-icon btn-sm btn-danger" type="button" id="delBtn" aria-label="메모 삭제" title="삭제"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
         </div>
+        <div class="n-fmt" id="fmtBar" role="toolbar" aria-label="서식">
+          <button type="button" data-fmt="bold" title="굵게 (Ctrl/⌘+B)" aria-label="굵게"><svg class="ico" viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></button>
+          <button type="button" data-fmt="italic" title="기울임 (Ctrl/⌘+I)" aria-label="기울임"><svg class="ico" viewBox="0 0 24 24"><path d="M19 4h-9M14 20H5M15 4 9 20"/></svg></button>
+          <button type="button" data-fmt="strike" title="취소선" aria-label="취소선"><svg class="ico" viewBox="0 0 24 24"><path d="M16 5H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7M4 12h16"/></svg></button>
+          <button type="button" data-fmt="mark" title="형광펜" aria-label="형광펜"><svg class="ico" viewBox="0 0 24 24"><path d="m9 11-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></button>
+          <i class="sep"></i>
+          <button type="button" data-fmt="h" title="제목" aria-label="제목"><svg class="ico" viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 12h12"/></svg></button>
+          <button type="button" data-fmt="ul" title="글머리 목록" aria-label="글머리 목록"><svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+          <button type="button" data-fmt="ol" title="번호 목록" aria-label="번호 목록"><svg class="ico" viewBox="0 0 24 24"><path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></button>
+          <button type="button" data-fmt="task" title="체크리스트" aria-label="체크리스트"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg></button>
+          <button type="button" data-fmt="quote" title="인용" aria-label="인용"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5H3v7h4M14 21c3 0 7-1 7-8V5h-7v7h4"/></svg></button>
+          <i class="sep hide-sm"></i>
+          <button type="button" data-fmt="code" title="코드" aria-label="코드" class="hide-sm"><svg class="ico" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></button>
+          <button type="button" data-fmt="link" title="링크 (Ctrl/⌘+K 아님: 선택 후 클릭)" aria-label="링크"><svg class="ico" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <button type="button" data-fmt="hr" title="구분선" aria-label="구분선" class="hide-sm"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <span class="spacer"></span>
+          <div class="seg seg-sm" role="group" aria-label="보기 방식">
+            <button type="button" data-mode="edit" aria-pressed="true">편집</button>
+            <button type="button" data-mode="view" aria-pressed="false" title="미리보기 (Ctrl/⌘+E)">미리보기</button>
+          </div>
+        </div>
         <div class="n-body">
           <div class="n-body-in">
             <input class="n-title" id="edTitle" maxlength="200" placeholder="제목" aria-label="제목" autocomplete="off">
             <div class="n-meta" id="edMeta"></div>
-            <textarea class="n-text" id="edBody" placeholder="내용을 적어 보세요. 자동으로 저장돼요." aria-label="내용"></textarea>
+            <textarea class="n-text" id="edBody" placeholder="내용을 적어 보세요. 자동으로 저장돼요.&#10;&#10;서식: **굵게**  *기울임*  # 제목  - 목록  - [ ] 체크리스트  > 인용" aria-label="내용"></textarea>
+            <div class="md n-preview" id="edPreview" hidden></div>
           </div>
         </div>
       </div>
     </section>
   </div>
 </main>
-<script src="assets/js/app.js?v=3"></script>
-<script src="assets/js/pages/memo.js?v=3"></script>
+<script src="assets/js/app.js?v=4"></script>
+<script src="assets/js/pages/memo.js?v=4"></script>
 </body>
 </html>

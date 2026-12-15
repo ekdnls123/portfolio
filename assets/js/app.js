@@ -64,7 +64,32 @@
     target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     arrowRight: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-    repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'
+    repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+    bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+    bold: '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',
+    italic: '<path d="M19 4h-9M14 20H5M15 4 9 20"/>',
+    heading: '<path d="M6 4v16M18 4v16M6 12h12"/>',
+    quote: '<path d="M3 21c3 0 7-1 7-8V5H3v7h4M14 21c3 0 7-1 7-8V5h-7v7h4"/>',
+    code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+    listOl: '<path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+    checkSq: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+    minus: '<path d="M5 12h14"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    fileText: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/>',
+    refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+    locate: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/>',
+    droplet: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/>',
+    thermo: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>',
+    wSun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    wMoon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    wCloudSun: '<path d="M12 2v2M5.2 5.2l1.4 1.4M2 12h2M17.4 6.6l1.4-1.4"/><path d="M15.9 9.6A4.5 4.5 0 0 0 7.6 11"/><path d="M17 20H8a4 4 0 1 1 .8-7.9A5 5 0 0 1 18.5 14 3 3 0 0 1 17 20z"/>',
+    wCloud: '<path d="M17.5 19H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.6 12 3.5 3.5 0 0 1 17.5 19z"/>',
+    wFog: '<path d="M4 9h16M3 13h18M5 17h14M8 21h8"/>',
+    wDrizzle: '<path d="M17.5 15H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.6 8 3.5 3.5 0 0 1 17.5 15z"/><path d="M8 19v1M12 18v1M16 19v1"/>',
+    wRain: '<path d="M17.5 14H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.6 7 3.5 3.5 0 0 1 17.5 14z"/><path d="m8 17-1 3M12 17l-1 4M16 17l-1 3"/>',
+    wSnow: '<path d="M17.5 14H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.6 7 3.5 3.5 0 0 1 17.5 14z"/><path d="M8 18h.01M12 20h.01M16 18h.01M10 22h.01M14 22h.01"/>',
+    wStorm: '<path d="M17.5 14H8a5 5 0 1 1 1-9.9A6 6 0 0 1 20.6 7 3.5 3.5 0 0 1 17.5 14z"/><path d="m13 14-3 4h4l-3 4"/>'
   };
   const icon = (name, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 
@@ -122,7 +147,7 @@
 
   /* ---------- 설정 ---------- */
   const SETTINGS_KEY = 'app-settings';
-  const DEFAULT_SETTINGS = { reduceMotion: false, noteCategory: 'work', backupReminder: true, weekStart: 0 };
+  const DEFAULT_SETTINGS = { reduceMotion: false, noteCategory: 'work', backupReminder: true, weekStart: 0, notify: false, notifyLead: 10, weatherRegion: 'suncheon' };
   const Settings = {
     get() { const v = Store.get(SETTINGS_KEY, {}); return Object.assign({}, DEFAULT_SETTINGS, v && typeof v === 'object' ? v : {}); },
     set(patch) {
@@ -133,13 +158,67 @@
     }
   };
 
+  /* ---------- 메모 서식 (마크다운 일부: 제목 · 굵게 · 기울임 · 취소선 · 목록 · 체크리스트 · 인용 · 코드 · 구분선 · 링크) ---------- */
+  function mdInline(raw) {
+    const codes = [];
+    let t = raw.replace(/`([^`\n]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+    t = esc(t)
+      .replace(/\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g, (_, a, u) => `<a href="${u.replace(/"/g, '%22')}" target="_blank" rel="noopener noreferrer">${a}</a>`)
+      .replace(/(^|[\s(])((?:https?:\/\/)[^\s<)]+)/g, (_, p, u) => `${p}<a href="${u.replace(/"/g, '%22')}" target="_blank" rel="noopener noreferrer">${u}</a>`)
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+      .replace(/~~([^~\n]+)~~/g, '<del>$1</del>')
+      .replace(/==([^=\n]+)==/g, '<mark>$1</mark>');
+    return t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[+i])}</code>`);
+  }
+  function md(src) {
+    const lines = String(src || '').replace(/\r/g, '').split('\n');
+    let html = '', list = null, para = [], quote = [];
+    const flushPara = () => { if (para.length) { html += `<p>${para.map(mdInline).join('<br>')}</p>`; para = []; } };
+    const flushList = () => { if (list) { html += `</${list}>`; list = null; } };
+    const flushQuote = () => { if (quote.length) { html += `<blockquote>${quote.map(mdInline).join('<br>')}</blockquote>`; quote = []; } };
+    const flush = () => { flushPara(); flushList(); flushQuote(); };
+    for (let i = 0; i < lines.length; i++) {
+      const L = lines[i];
+      let m;
+      if (/^```/.test(L)) {
+        flush();
+        const buf = [];
+        while (++i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i]);
+        html += `<pre><code>${esc(buf.join('\n'))}</code></pre>`;
+        continue;
+      }
+      if ((m = /^(#{1,3})\s+(.*)$/.exec(L))) { flush(); html += `<h${m[1].length + 2}>${mdInline(m[2])}</h${m[1].length + 2}>`; continue; }
+      if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(L)) { flush(); html += '<hr>'; continue; }
+      if ((m = /^>\s?(.*)$/.exec(L))) { flushPara(); flushList(); quote.push(m[1]); continue; }
+      flushQuote();
+      if ((m = /^\s*[-*]\s\[( |x|X)\]\s?(.*)$/.exec(L))) {
+        flushPara(); if (list !== 'ul class="tasks"') { flushList(); html += '<ul class="tasks">'; list = 'ul class="tasks"'; }
+        const on = m[1] !== ' ';
+        html += `<li class="${on ? 'done' : ''}"><label><input type="checkbox" data-line="${i}" ${on ? 'checked' : ''}><span>${mdInline(m[2]) || '&nbsp;'}</span></label></li>`;
+        continue;
+      }
+      if ((m = /^\s*[-*•]\s+(.*)$/.exec(L))) { flushPara(); if (list !== 'ul') { flushList(); html += '<ul>'; list = 'ul'; } html += `<li>${mdInline(m[1])}</li>`; continue; }
+      if ((m = /^\s*(\d+)[.)]\s+(.*)$/.exec(L))) { flushPara(); if (list !== 'ol') { flushList(); html += `<ol start="${+m[1]}">`; list = 'ol'; } html += `<li>${mdInline(m[2])}</li>`; continue; }
+      if (!L.trim()) { flush(); continue; }
+      flushList();
+      para.push(L);
+    }
+    flush();
+    return html.replace(/<\/ul class="tasks">/g, '</ul>');
+  }
+  const mdStrip = s => String(s || '').replace(/^```.*$/gm, '').replace(/^#{1,3}\s+/gm, '').replace(/^\s*[-*]\s\[( |x|X)\]\s?/gm, '')
+    .replace(/^\s*[-*•]\s+/gm, '· ').replace(/^>\s?/gm, '').replace(/^\s*(-{3,}|\*{3,})\s*$/gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1$2').replace(/~~([^~]+)~~/g, '$1').replace(/==([^=]+)==/g, '$1')
+    .replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
   /* ---------- 메모(노트) 데이터 ---------- */
   const NOTE_CATS = [
-    { id: 'work', name: '업무', c: '#334B70' },
-    { id: 'meeting', name: '회의', c: '#2F6F8F' },
-    { id: 'idea', name: '아이디어', c: '#B7791F' },
-    { id: 'study', name: '학습', c: '#2F855A' },
-    { id: 'personal', name: '개인', c: '#64748B' }
+    { id: 'work', name: '업무', c: '#5B5FEF' },
+    { id: 'meeting', name: '회의', c: '#2E90FA' },
+    { id: 'idea', name: '아이디어', c: '#F79009' },
+    { id: 'study', name: '학습', c: '#12B76A' },
+    { id: 'personal', name: '개인', c: '#7A8199' }
   ];
   const NOTES_KEY = 'notes:v1';
   const cleanNote = n => {
@@ -162,8 +241,8 @@
     all() { const v = Store.get(NOTES_KEY, []); return Array.isArray(v) ? v.map(cleanNote).filter(Boolean) : []; },
     saveAll(list) { return Store.set(NOTES_KEY, list); },
     sort(list) { return list.slice().sort((a, b) => (b.pinned - a.pinned) || (b.updated - a.updated)); },
-    titleOf: n => n.title.trim() || (n.body.trim().split('\n')[0] || '').slice(0, 60) || '제목 없음',
-    preview: n => { const lines = n.body.trim().split('\n'); if (!n.title.trim()) lines.shift(); return lines.join(' ').replace(/\s+/g, ' ').trim().slice(0, 140); },
+    titleOf: n => n.title.trim() || (mdStrip(n.body).trim().split('\n')[0] || '').slice(0, 60) || '제목 없음',
+    preview: n => { const lines = mdStrip(n.body).trim().split('\n'); if (!n.title.trim()) lines.shift(); return lines.join(' ').replace(/\s+/g, ' ').trim().slice(0, 140); },
     clean: cleanNote
   };
 
@@ -178,15 +257,108 @@
   };
   /* 일정 (ncal-events, 캘린더와 같은 형식) */
   const EVENT_CATS = [
-    { id: 'my', name: '개인', c: '#334B70' }, { id: 'work', name: '업무', c: '#2F6F8F' },
-    { id: 'study', name: '학습', c: '#B7791F' }, { id: 'health', name: '건강', c: '#2F855A' },
-    { id: 'family', name: '가족', c: '#A0522D' }, { id: 'etc', name: '기타', c: '#64748B' }
+    { id: 'my', name: '개인', c: '#5B5FEF' }, { id: 'work', name: '업무', c: '#2E90FA' },
+    { id: 'study', name: '학습', c: '#F79009' }, { id: 'health', name: '건강', c: '#12B76A' },
+    { id: 'family', name: '가족', c: '#EF6820' }, { id: 'etc', name: '기타', c: '#7A8199' }
   ];
+  const REPEATS = [
+    { id: '', name: '반복 안 함' }, { id: 'daily', name: '매일' }, { id: 'weekly', name: '매주' },
+    { id: 'monthly', name: '매월' }, { id: 'yearly', name: '매년' }
+  ];
+  const dayNum = k => { const d = parseYmd(k); return d ? Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) : NaN; };
+  /* 일정 e 가 날짜 k 에 걸리는지 (반복 · 여러 날 · 제외한 날 포함) */
+  function occurs(e, k) {
+    const s = e.start, en = e.end && e.end >= s ? e.end : s;
+    if (!e.repeat) return s <= k && k <= en;
+    if (k < s) return false;
+    const dur = Math.min(dayNum(en) - dayNum(s), 31), sd = parseYmd(s), kd = parseYmd(k);
+    for (let o = 0; o <= dur; o++) {
+      const d = new Date(kd.getFullYear(), kd.getMonth(), kd.getDate() - o), dk = ymd(d);
+      if (dk < s) break;
+      if ((e.until && dk > e.until) || (Array.isArray(e.skip) && e.skip.includes(dk))) continue;
+      const ok = e.repeat === 'daily' ? true
+        : e.repeat === 'weekly' ? (dayNum(dk) - dayNum(s)) % 7 === 0
+        : e.repeat === 'monthly' ? d.getDate() === sd.getDate()
+        : e.repeat === 'yearly' ? d.getDate() === sd.getDate() && d.getMonth() === sd.getMonth() : false;
+      if (ok) return true;
+    }
+    return false;
+  }
+  /* 그 날짜에 해당하는 반복 회차의 시작일 */
+  function occStart(e, k) {
+    if (!e.repeat) return e.start;
+    const dur = Math.min(dayNum(e.end || e.start) - dayNum(e.start), 31), kd = parseYmd(k);
+    for (let o = 0; o <= dur; o++) { const dk = ymd(new Date(kd.getFullYear(), kd.getMonth(), kd.getDate() - o)); if (occurs({ ...e, end: e.start }, dk)) return dk; }
+    return k;
+  }
   const Events = {
-    CATS: EVENT_CATS,
+    CATS: EVENT_CATS, REPEATS,
     cat: id => EVENT_CATS.find(c => c.id === id) || EVENT_CATS[0],
+    repeatName: id => (REPEATS.find(r => r.id === id) || REPEATS[0]).name,
     all() { const v = Store.get('ncal-events', []); return Array.isArray(v) ? v.filter(e => e && typeof e.title === 'string' && parseYmd(e.start)) : []; },
-    on(k, list) { return (list || this.all()).filter(e => e.start <= k && k <= (e.end || e.start)).sort((a, b) => (a.time || '').localeCompare(b.time || '')); }
+    occurs, occStart,
+    on(k, list) { return (list || this.all()).filter(e => occurs(e, k)).sort((a, b) => (a.time || '').localeCompare(b.time || '')); },
+    /* from 부터 days 일 동안의 일정 [{e, k}] (시간 순) */
+    upcoming(fromK, days, list) {
+      const all = list || this.all(), out = [], f = parseYmd(fromK);
+      for (let i = 0; i < days; i++) { const k = ymd(new Date(f.getFullYear(), f.getMonth(), f.getDate() + i)); all.forEach(e => { if (occurs(e, k) && (i === 0 || occStart(e, k) === k)) out.push({ e, k }); }); }
+      return out.sort((a, b) => (a.k + (a.e.time || '')).localeCompare(b.k + (b.e.time || '')));
+    }
+  };
+  const fmtTime = t => { if (!t) return '종일'; const [h, m] = t.split(':').map(Number); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${pad(m)}`; };
+
+  /* ---------- 날씨 (Open-Meteo, API 키 없음) ---------- */
+  const REGIONS = [
+    ['seoul', '서울', 37.5665, 126.978], ['incheon', '인천', 37.4563, 126.7052], ['suwon', '수원', 37.2636, 127.0286],
+    ['chuncheon', '춘천', 37.8813, 127.7298], ['gangneung', '강릉', 37.7519, 128.8761], ['cheongju', '청주', 36.6424, 127.489],
+    ['daejeon', '대전', 36.3504, 127.3845], ['sejong', '세종', 36.48, 127.289], ['jeonju', '전주', 35.8242, 127.148],
+    ['gwangju', '광주', 35.1595, 126.8526], ['mokpo', '목포', 34.8118, 126.3922], ['suncheon', '순천', 34.9506, 127.4872],
+    ['gwangyang', '광양', 34.9407, 127.6959], ['yeosu', '여수', 34.7604, 127.6622], ['daegu', '대구', 35.8714, 128.6014],
+    ['pohang', '포항', 36.019, 129.3435], ['ulsan', '울산', 35.5384, 129.3114], ['busan', '부산', 35.1796, 129.0756],
+    ['changwon', '창원', 35.2281, 128.6811], ['jeju', '제주', 33.4996, 126.5312]
+  ].map(([id, name, lat, lon]) => ({ id, name, lat, lon }));
+  const WMO = c => c === 0 ? ['맑음', 'sun'] : c === 1 ? ['대체로 맑음', 'sun'] : c === 2 ? ['구름 조금', 'cloudSun'] : c === 3 ? ['흐림', 'cloud']
+    : c <= 48 ? ['안개', 'fog'] : c <= 57 ? ['이슬비', 'drizzle'] : c <= 67 ? ['비', 'rain'] : c <= 77 ? ['눈', 'snow']
+    : c <= 82 ? ['소나기', 'rain'] : c <= 86 ? ['눈 소나기', 'snow'] : ['뇌우', 'storm'];
+  const Weather = {
+    REGIONS,
+    region() {
+      const id = Settings.get().weatherRegion;
+      if (id === 'here') { const h = Store.get('weather-here', null); if (h && isFinite(h.lat)) return { id: 'here', name: '현재 위치', lat: h.lat, lon: h.lon }; }
+      return REGIONS.find(r => r.id === id) || REGIONS.find(r => r.id === 'suncheon');
+    },
+    setRegion(id) { Settings.set({ weatherRegion: id }); return this.load(true); },
+    desc: c => WMO(c)[0],
+    iconOf(c, isDay = 1) { const t = WMO(c)[1]; const n = { sun: isDay ? 'wSun' : 'wMoon', cloudSun: 'wCloudSun', cloud: 'wCloud', fog: 'wFog', drizzle: 'wDrizzle', rain: 'wRain', snow: 'wSnow', storm: 'wStorm' }[t]; return icon(n, 'ico-w'); },
+    cached() { const c = Store.get('weather-cache', null), r = this.region(); return c && c.key === `${r.lat},${r.lon}` ? c : null; },
+    _p: null,
+    load(force) {
+      const r = this.region(), c = this.cached();
+      if (!force && c && Date.now() - c.at < 20 * 60 * 1000) return Promise.resolve(c);
+      if (this._p) return this._p;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=5`;
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 8000);
+      this._p = fetch(url, { signal: ctl.signal }).then(res => { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+        .then(j => {
+          if (!j.current || !j.daily) throw new Error('format');
+          const out = { key: `${r.lat},${r.lon}`, name: r.name, at: Date.now(), cur: j.current, daily: j.daily };
+          try { localStorage.setItem('weather-cache', JSON.stringify(out)); } catch (e) {}
+          document.dispatchEvent(new CustomEvent('weatherchange', { detail: out }));
+          return out;
+        })
+        .catch(err => { const stale = this.cached(); if (stale) return { ...stale, stale: true }; throw err; })
+        .finally(() => { clearTimeout(timer); this._p = null; });
+      return this._p;
+    },
+    locate() {
+      return new Promise((res, rej) => {
+        if (!navigator.geolocation) return rej(new Error('이 브라우저는 위치 정보를 지원하지 않아요.'));
+        navigator.geolocation.getCurrentPosition(p => {
+          Store.set('weather-here', { lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3) });
+          res(this.setRegion('here'));
+        }, () => rej(new Error('위치 권한이 없어 현재 위치를 쓸 수 없어요.')), { timeout: 10000, maximumAge: 600000 });
+      });
+    }
   };
 
   /* ---------- 테마 ---------- */
@@ -217,9 +389,8 @@
   function paintThemeButtons() {
     const dark = Theme.resolved() === 'dark';
     $$('[data-theme-toggle]').forEach(b => {
-      b.innerHTML = icon(dark ? 'sun' : 'moon');
-      b.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
-      b.title = (dark ? '라이트 모드' : '다크 모드') + ` (${MOD}+D)`;
+      b.setAttribute('aria-checked', dark);
+      b.title = (dark ? '라이트 모드로 전환' : '다크 모드로 전환') + ` (${MOD}+D)`;
     });
   }
 
@@ -242,7 +413,7 @@
   function buildShell() {
     const page = document.body.dataset.page;
     const cur = ALL_NAV.find(n => n.id === page);
-    const link = n => `<a class="sb-link" href="${n.href}" ${n.id === page ? 'aria-current="page"' : ''} data-nav="${n.id}">${icon(n.icon)}<span>${n.label}</span>${n.id === 'memo' || n.id === 'tasks' ? '<span class="count" data-count="' + n.id + '"></span>' : ''}</a>`;
+    const link = n => `<a class="sb-link" href="${n.href}" ${n.id === page || (n.id === 'career' && page === 'resume') ? 'aria-current="page"' : ''} data-nav="${n.id}">${icon(n.icon)}<span>${n.label}</span>${n.id === 'tasks' ? '<span class="count" data-count="' + n.id + '"></span>' : ''}</a>`;
 
     const sb = document.createElement('nav');
     sb.className = 'sidebar';
@@ -250,26 +421,33 @@
     sb.setAttribute('aria-label', '주 메뉴');
     sb.innerHTML = `
       <button class="btn btn-ghost btn-icon btn-sm sb-close" type="button" id="sbClose" aria-label="메뉴 닫기">${icon('x')}</button>
-      <a class="sb-profile" href="about.html" aria-label="프로필 보기">
-        <span class="avatar">JH</span>
-        <span><b>박재호</b><small>인사 · 총무 · 경영지원</small></span>
+      <a class="sb-brand" href="index.html" aria-label="홈으로">
+        <span class="sb-logo">JH</span>
+        <b>박재호</b><small>Portfolio &amp; Dashboard</small>
       </a>
-      <button class="sb-search" type="button" data-open-palette>${icon('search', 'ico-sm')}<span>검색 및 명령</span><kbd>${MOD} K</kbd></button>
-      ${NAV.map(g => `<div class="sb-group">${g.group}</div>${g.items.map(link).join('')}`).join('')}
+      ${NAV.map(g => g.items.map(link).join('')).join('<div class="sb-divider" role="separator"></div>')}
+      ${link(SETTINGS_NAV)}
       <div class="sb-foot">
-        ${link(SETTINGS_NAV)}
-        <button class="sb-link" type="button" data-open-shortcuts>${icon('keyboard')}<span>단축키</span><span class="count kbd-hint">${MOD} /</span></button>
+        <button class="sb-help" type="button" data-open-palette>
+          <span class="ibox">${icon('keyboard', 'ico-sm')}</span><b>단축키 안내</b>${icon('chevR', 'ico-sm')}
+          <kbd class="kbd-hint">${MOD} + K</kbd>
+          <p>빠른 검색과 이동을 시작해 보세요!</p>
+        </button>
       </div>`;
 
     const tb = document.createElement('header');
     tb.className = 'topbar';
-    const crumb = cur ? (cur.group === '환경' ? `<b>${cur.label}</b>` : `<span class="tb-group">${cur.group}</span><span class="sep">/</span><b>${cur.label}</b>`) : '';
     tb.innerHTML = `
       <button class="btn btn-ghost btn-icon tb-menu" type="button" id="menuBtn" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button>
-      <div class="tb-title">${crumb}</div>
+      <div class="tb-info">
+        <time class="tb-clock" id="tbClock" aria-label="현재 날짜와 시간"></time>
+        <a class="tb-weather" id="tbWeather" href="index.html#weather" aria-label="날씨"></a>
+      </div>
       <div class="tb-actions">
-        <button class="btn btn-ghost btn-icon" type="button" data-open-palette aria-label="검색 및 명령 (${MOD}+K)" title="검색 및 명령 (${MOD}+K)">${icon('search')}</button>
-        <button class="btn btn-ghost btn-icon" type="button" data-theme-toggle></button>
+        <button class="tb-search" type="button" data-open-palette aria-label="검색 및 명령 (${MOD}+K)">${icon('search')}<span>찾고 싶은 내용을 입력하세요…</span><kbd class="kbd-hint">${MOD} K</kbd></button>
+        <button class="tb-switch" type="button" role="switch" data-theme-toggle aria-label="다크 모드">${icon('sun', 'i-sun')}${icon('moon', 'i-moon')}</button>
+        <button class="tb-icon" type="button" id="bellBtn" aria-label="알림" aria-haspopup="dialog" aria-expanded="false" aria-controls="notifPop">${icon('bell')}<span class="tb-badge" id="bellBadge"></span></button>
+        <a class="tb-avatar" href="about.html" aria-label="프로필" title="프로필"><span>JH</span></a>
       </div>`;
 
     const bn = document.createElement('nav');
@@ -305,6 +483,121 @@
     onScroll();
     paintThemeButtons();
     updateCounts();
+    startClock();
+    paintTopWeather(Weather.cached());
+    Weather.load().then(paintTopWeather).catch(() => {});
+    document.addEventListener('weatherchange', e => paintTopWeather(e.detail));
+    initNotifications();
+  }
+
+  /* 상단 시계 (분이 바뀔 때마다 갱신) */
+  function startClock() {
+    const el = $('#tbClock');
+    const tick = () => {
+      const d = new Date();
+      el.dateTime = d.toISOString();
+      el.innerHTML = `<span class="cl-date">${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW[d.getDay()]})</span><b>${fmtTime(pad(d.getHours()) + ':' + pad(d.getMinutes()))}</b>`;
+      el.title = fmtFull(d);
+      document.dispatchEvent(new CustomEvent('minute', { detail: d }));
+      setTimeout(tick, 60000 - (d.getSeconds() * 1000 + d.getMilliseconds()) + 50);
+    };
+    tick();
+  }
+  function paintTopWeather(w) {
+    const el = $('#tbWeather');
+    if (!el) return;
+    if (!w) { el.innerHTML = ''; return; }
+    el.innerHTML = `${Weather.iconOf(w.cur.weather_code, w.cur.is_day)}<span class="w-name">${esc(w.name)}</span><b>${Math.round(w.cur.temperature_2m)}°</b>`;
+    el.title = `${w.name} · ${Weather.desc(w.cur.weather_code)} ${Math.round(w.cur.temperature_2m)}°C`;
+  }
+
+  /* ---------- 알림: 종 아이콘 패널 + 일정 시간 알림 ---------- */
+  const NOTIFIED_KEY = 'notified:v1';
+  function notifItems() {
+    const now = new Date(), tk = ymd(now), hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    const up = Events.upcoming(tk, 2);
+    const today = up.filter(x => x.k === tk && (!x.e.time || x.e.time >= hm));
+    const tomorrow = up.filter(x => x.k !== tk);
+    const left = Tasks.read(tk).filter(t => !t.done);
+    const bk = Store.get('memo-backup-info', {}) || {};
+    const hasData = Notes.all().length || Tasks.keys().length;
+    const needBackup = Settings.get().backupReminder && hasData && (!bk.lastExport || Date.now() - bk.lastExport > 7 * 864e5);
+    return { today, tomorrow, left, needBackup };
+  }
+  function paintBell() {
+    const { today, left, needBackup } = notifItems();
+    const n = today.length + (left.length ? 1 : 0) + (needBackup ? 1 : 0);
+    const b = $('#bellBadge');
+    if (b) b.textContent = n ? (n > 9 ? '9+' : n) : '';
+    const btn = $('#bellBtn');
+    if (btn) btn.setAttribute('aria-label', n ? `알림 ${n}개` : '알림');
+  }
+  let pop;
+  function renderPop() {
+    const { today, tomorrow, left, needBackup } = notifItems(), s = Settings.get();
+    const evRow = x => `<a class="np-item" href="calendar.html?date=${x.k}" style="--c:${Events.cat(x.e.cal).c}"><i class="dot"></i><span><b>${esc(x.e.title)}</b><small>${fmtTime(x.e.time)}${x.e.repeat ? ' · ' + Events.repeatName(x.e.repeat) : ''} · ${esc(Events.cat(x.e.cal).name)}</small></span></a>`;
+    const perm = 'Notification' in window ? Notification.permission : 'unsupported';
+    pop.innerHTML = `
+      <div class="np-head"><b>알림</b><a class="card-link" href="calendar.html">캘린더 ${icon('chevR', 'ico-sm')}</a></div>
+      ${!today.length && !tomorrow.length && !left.length && !needBackup ? '<p class="np-empty">새 알림이 없어요. 여유로운 하루예요.</p>' : ''}
+      ${today.length ? `<div class="np-sec"><h4>오늘 남은 일정</h4>${today.map(evRow).join('')}</div>` : ''}
+      ${tomorrow.length ? `<div class="np-sec"><h4>내일</h4>${tomorrow.slice(0, 4).map(evRow).join('')}</div>` : ''}
+      ${left.length ? `<div class="np-sec"><h4>할 일</h4><a class="np-item" href="tasks.html"><i class="dot" style="--c:var(--warning)"></i><span><b>오늘 남은 할 일 ${left.length}개</b><small>${esc(left.slice(0, 2).map(t => t.text).join(', '))}${left.length > 2 ? ' 외' : ''}</small></span></a></div>` : ''}
+      ${needBackup ? `<div class="np-sec"><h4>데이터</h4><a class="np-item" href="settings.html#backup"><i class="dot" style="--c:var(--danger)"></i><span><b>백업한 지 7일이 넘었어요</b><small>설정에서 백업 파일을 받아 두세요</small></span></a></div>` : ''}
+      <div class="np-foot"><span>${perm === 'unsupported' ? '이 브라우저는 알림을 지원하지 않아요' : s.notify && perm === 'granted' ? `일정 ${s.notifyLead}분 전에 알려 드려요` : '일정 시간에 맞춰 알림을 받아 보세요'}</span>
+        ${perm !== 'unsupported' ? `<label class="switch" title="일정 알림"><input type="checkbox" id="npNotify" ${s.notify && perm === 'granted' ? 'checked' : ''} aria-label="일정 알림 받기"><span></span></label>` : ''}</div>`;
+    const sw = $('#npNotify', pop);
+    if (sw) sw.addEventListener('change', async () => { await setNotify(sw.checked); renderPop(); });
+  }
+  async function setNotify(on) {
+    if (on && 'Notification' in window && Notification.permission !== 'granted') {
+      const r = await Notification.requestPermission();
+      if (r !== 'granted') { toast('브라우저 알림이 차단돼 있어요. 주소창의 사이트 설정에서 알림을 허용해 주세요.', 'error', 4500); Settings.set({ notify: false }); return false; }
+    }
+    Settings.set({ notify: on });
+    toast(on ? `일정 ${Settings.get().notifyLead}분 전에 알려 드릴게요 (사이트가 열려 있을 때)` : '일정 알림을 껐어요', 'success', 2200);
+    return on;
+  }
+  function togglePop(open) {
+    const btn = $('#bellBtn');
+    open = open ?? !pop.classList.contains('open');
+    if (open) renderPop();
+    pop.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  }
+  function checkReminders() {
+    const s = Settings.get();
+    const now = new Date(), tk = ymd(now), nowMin = now.getHours() * 60 + now.getMinutes();
+    const sent = Store.get(NOTIFIED_KEY, {}) || {};
+    let changed = false;
+    Events.on(tk).forEach(e => {
+      if (!e.time) return;
+      const [h, m] = e.time.split(':').map(Number), at = h * 60 + m, key = `${e.id}@${tk}`;
+      if (sent[key] || nowMin < at - s.notifyLead || nowMin > at + 1) return;
+      sent[key] = Date.now(); changed = true;
+      const msg = `${fmtTime(e.time)} · ${e.title}`;
+      toast((at - nowMin > 0 ? `${at - nowMin}분 뒤 일정: ` : '지금 일정: ') + msg, 'info', 6000);
+      if (s.notify && 'Notification' in window && Notification.permission === 'granted') {
+        try { const n = new Notification('일정 알림', { body: msg, icon: 'assets/favicon.svg', tag: key }); n.onclick = () => { window.focus(); location.href = 'calendar.html?date=' + tk; }; } catch (err) {}
+      }
+    });
+    if (changed) {
+      for (const k of Object.keys(sent)) if (Date.now() - sent[k] > 3 * 864e5) delete sent[k];
+      Store.set(NOTIFIED_KEY, sent);
+    }
+  }
+  function initNotifications() {
+    pop = document.createElement('div');
+    pop.className = 'notif-pop'; pop.id = 'notifPop';
+    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', '알림');
+    document.body.append(pop);
+    $('#bellBtn').addEventListener('click', e => { e.stopPropagation(); togglePop(); });
+    document.addEventListener('click', e => { if (pop.classList.contains('open') && !pop.contains(e.target)) togglePop(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop.classList.contains('open')) { togglePop(false); $('#bellBtn').focus(); e.stopImmediatePropagation(); } }, true);
+    document.addEventListener('minute', () => { paintBell(); checkReminders(); });
+    window.addEventListener('storage', e => { if (e.key === 'ncal-events' || (e.key || '').startsWith('memo:')) paintBell(); });
+    paintBell();
+    checkReminders();
   }
   function updateCounts() {
     const t = ymd(new Date());
@@ -312,6 +605,7 @@
     const n = Notes.all().length;
     $$('[data-count="tasks"]').forEach(el => el.textContent = left ? left : '');
     $$('[data-count="memo"]').forEach(el => el.textContent = n ? n : '');
+    paintBell();
   }
 
   /* ---------- 토스트 ---------- */
@@ -380,6 +674,20 @@
     });
   }
 
+  /* 여러 버튼 중 하나 고르기: await App.choose({ title, message, options:[{id,label,danger?,primary?}] }) → id | null */
+  function chooseBox({ title = '선택', message = '', options = [] } = {}) {
+    return new Promise(resolve => {
+      const el = makeModal(`
+        <div class="modal-head"><h2 class="modal-title">${esc(title)}</h2></div>
+        <div class="modal-body"><p>${esc(message).replace(/\n/g, '<br>')}</p></div>
+        <div class="modal-foot" style="flex-wrap:wrap"><button class="btn btn-secondary" data-c="">취소</button>${options.map(o => `<button class="btn ${o.danger ? 'btn-danger-solid' : o.primary ? 'btn-primary' : 'btn-secondary'}" data-c="${esc(o.id)}">${esc(o.label)}</button>`).join('')}</div>`);
+      let result = null;
+      el.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; result = b.dataset.c || null; closeModal(el); });
+      el._onClose = () => { resolve(result); setTimeout(() => el.remove(), 300); };
+      openModal(el, '[data-c=""]');
+    });
+  }
+
   /* ---------- 단축키 안내 ---------- */
   let shortcutsModal;
   const SHORTCUTS = [
@@ -387,14 +695,16 @@
     ['새 메모 작성', [MOD, 'M']],
     ['단축키 안내', [MOD, '/']],
     ['다크 모드 전환', [MOD, 'D']],
-    ['창 · 팝업 닫기', ['Esc']]
+    ['창 · 팝업 닫기', ['Esc']],
+    ['메모: 굵게 · 기울임', [MOD, 'B'], [MOD, 'I']],
+    ['메모: 미리보기 전환', [MOD, 'E']]
   ];
   function openShortcuts() {
     if (!shortcutsModal) {
       shortcutsModal = makeModal(`
         <div class="modal-head"><h2 class="modal-title">키보드 단축키</h2><button class="btn btn-ghost btn-icon btn-sm" data-close aria-label="닫기">${icon('x')}</button></div>
         <div class="modal-body">
-          <table class="kbd-table"><tbody>${SHORTCUTS.map(([l, k]) => `<tr><td>${l}</td><td>${k.map(x => `<kbd>${x}</kbd>`).join('')}</td></tr>`).join('')}</tbody></table>
+          <table class="kbd-table"><tbody>${SHORTCUTS.map(([l, ...ks]) => `<tr><td>${l}</td><td>${ks.map(k => k.map(x => `<kbd>${x}</kbd>`).join('')).join(' <span style="color:var(--text-3)">/</span> ')}</td></tr>`).join('')}</tbody></table>
           <p style="font-size:13px">입력창에 글을 쓰는 중에는 ${MOD}+K 와 Esc 만 동작해요.${isMac ? ' 맥에서 ⌘M 이 창을 내리면 Ctrl+M 을 쓰세요.' : ''}</p>
         </div>
         <div class="modal-foot"><button class="btn btn-secondary" data-close>닫기</button></div>`);
@@ -415,6 +725,8 @@
       { group: '작업', icon: 'wallet', label: '지출 기록하기', run: () => go('calendar.html?view=exp') },
       { group: '작업', icon: 'calendar', label: '캘린더: 오늘로 이동', run: () => go('calendar.html?date=' + ymd(new Date())) },
       { group: '작업', icon: 'download', label: '전체 데이터 백업', run: () => go('settings.html#backup') },
+      { group: '작업', icon: 'fileText', label: '이력서 PDF 내려받기', run: () => go('resume.html') },
+      { group: '작업', icon: 'wSun', label: '날씨 보기', run: () => go('index.html#weather') },
       { group: '테마', icon: 'sun', label: '라이트 모드', run: () => Theme.set('light') },
       { group: '테마', icon: 'moon', label: '다크 모드', run: () => Theme.set('dark') },
       { group: '테마', icon: 'monitor', label: '시스템 설정 따르기', run: () => Theme.set('system') },
@@ -533,9 +845,11 @@
 
   /* ---------- 공개 API ---------- */
   const App = window.App = {
-    icon, ICONS, $, $$, esc, pad, ymd, parseYmd, fmtDay, fmtFull, fmtStamp, relTime, uid, won, DOW, MOD, isEditable,
-    Store, Settings, Notes, Tasks, Events, Theme,
-    toast, openModal, closeModal, makeModal, confirm: confirmBox, openPalette, openShortcuts, reveal, go, newNote, updateCounts,
+    icon, ICONS, $, $$, esc, pad, ymd, parseYmd, fmtDay, fmtFull, fmtStamp, fmtTime, relTime, uid, won, DOW, MOD, isEditable,
+    Store, Settings, Notes, Tasks, Events, Theme, Weather,
+    md, mdStrip,
+    toast, openModal, closeModal, makeModal, confirm: confirmBox, choose: chooseBox, openPalette, openShortcuts, reveal, go, newNote, updateCounts, setNotify,
+    refreshBell: () => paintBell(),
     handlers: {}
   };
 

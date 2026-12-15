@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>캘린더 · 박재호</title>
-<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F6FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1021" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<script src="assets/js/theme.js?v=3"></script>
+<script src="assets/js/theme.js?v=4"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/app.css?v=3">
-<link rel="stylesheet" href="assets/css/calendar.css?v=3">
+<link rel="stylesheet" href="assets/css/app.css?v=4">
+<link rel="stylesheet" href="assets/css/calendar.css?v=4">
 </head>
 <body data-page="calendar">
 <main class="main" id="main">
@@ -126,6 +126,10 @@
         <div class="field"><label class="label" for="fTime">시간 <span style="font-weight:400;color:var(--text-3)">(비우면 종일)</span></label><input class="input" type="time" id="fTime"></div>
         <div class="field"><label class="label" for="fCal">분류</label><select class="select" id="fCal"></select></div>
       </div>
+      <div class="row2">
+        <div class="field"><label class="label" for="fRepeat">반복</label><select class="select" id="fRepeat"></select></div>
+        <div class="field" id="fUntilWrap" hidden><label class="label" for="fUntil">반복 끝나는 날 <span style="font-weight:400;color:var(--text-3)">(비우면 계속)</span></label><input class="input" type="date" id="fUntil"></div>
+      </div>
       <div class="field"><label class="label" for="fMemo">상세 내용</label><textarea class="textarea" id="fMemo" rows="3" placeholder="장소, 준비물, 메모 등"></textarea></div>
       <div><label class="file-btn"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>이미지 첨부<input type="file" id="fImg" accept="image/*" hidden></label></div>
       <div class="img-box" id="fImgBox" hidden><img id="fImgPrev" alt="첨부 이미지"><button class="btn btn-secondary btn-sm" type="button" id="fImgRm">삭제</button></div>
@@ -155,8 +159,8 @@
   </form>
 </div>
 
-<script src="assets/js/app.js?v=3"></script>
-<script src="assets/js/holidays.js?v=3"></script>
-<script src="assets/js/pages/calendar.js?v=3"></script>
+<script src="assets/js/app.js?v=4"></script>
+<script src="assets/js/holidays.js?v=4"></script>
+<script src="assets/js/pages/calendar.js?v=4"></script>
 </body>
 </html>

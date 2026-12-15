@@ -14,7 +14,7 @@
 .prog-row span { font-size: 14px; color: var(--text-2); }
 .prog-row b { font-size: 24px; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; }
 .prog-bar { height: 8px; border-radius: 999px; background: var(--surface-2); margin-top: 10px; overflow: hidden; }
-.prog-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--accent); transition: width var(--t-slow) var(--ease); }
+.prog-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--accent-grad); transition: width var(--t-slow) var(--ease); }
 
 .add { display: flex; gap: 8px; }
 .add .input { height: 44px; font-size: 15px; }
