@@ -177,8 +177,8 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   .main { margin-left: 0; padding: calc(var(--header-h) + 4px) 24px 64px; }
 }
 @media (hover: none) and (pointer: coarse) { .kbd-hint, .sb-search kbd { display: none !important; } }
-.sb-close { display: none; }
-@media (max-width: 1023px) { .sb-close { display: inline-flex; position: absolute; top: 18px; right: 12px; } }
+.sidebar .sb-close { display: none; }
+@media (max-width: 1023px) { .sidebar .sb-close { display: inline-flex; position: absolute; top: 18px; right: 12px; } }
 @media (max-width: 767px) {
   :root { --header-h: 56px; }
   .btn-sm { height: 36px; }
