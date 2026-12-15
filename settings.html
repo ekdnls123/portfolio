@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>설정 · 박재호</title>
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/js/theme.js?v=3"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/app.css?v=3">
+<link rel="stylesheet" href="assets/css/pages.css?v=3">
+</head>
+<body data-page="settings">
+<main class="main" id="main">
+  <div class="container-narrow" style="max-width:760px">
+    <header class="page-head">
+      <div>
+        <h1 class="page-title">설정</h1>
+        <p class="page-desc">화면 모양과 기본값, 데이터 백업을 관리해요. 설정은 이 기기에 바로 저장돼요.</p>
+      </div>
+    </header>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <section class="card set-section" data-reveal aria-labelledby="sTheme">
+        <h2 id="sTheme"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>화면 테마</h2>
+        <p class="desc">시스템을 고르면 기기의 라이트/다크 설정을 따라 자동으로 바뀌어요.</p>
+        <div class="theme-opts" role="group" aria-label="테마 선택">
+          <button class="theme-opt" type="button" data-mode="light"><span class="pv pv-light"><i></i><i></i></span><span>라이트</span></button>
+          <button class="theme-opt" type="button" data-mode="dark"><span class="pv pv-dark"><i></i><i></i></span><span>다크</span></button>
+          <button class="theme-opt" type="button" data-mode="system"><span class="pv pv-system"><i></i><i></i></span><span>시스템</span></button>
+        </div>
+      </section>
+
+      <section class="card set-section" data-reveal aria-labelledby="sGen">
+        <h2 id="sGen"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>기본 환경</h2>
+        <div class="set-list">
+          <div class="set-row">
+            <div class="t"><b>움직임 줄이기</b><span>화면 전환·등장 애니메이션을 최소화해요. 기기의 '동작 줄이기' 설정도 자동으로 따라요.</span></div>
+            <div class="ctl"><label class="switch"><input type="checkbox" id="reduceMotion" aria-label="움직임 줄이기"><span></span></label></div>
+          </div>
+          <div class="set-row">
+            <div class="t"><b>새 메모 기본 카테고리</b><span>새 메모를 만들 때 처음 선택되는 카테고리예요.</span></div>
+            <div class="ctl"><select class="select" id="noteCategory" style="width:160px" aria-label="새 메모 기본 카테고리"></select></div>
+          </div>
+          <div class="set-row">
+            <div class="t"><b>백업 알림</b><span>할 일을 7일 넘게 내보내지 않으면 할 일 화면에 알려 드려요.</span></div>
+            <div class="ctl"><label class="switch"><input type="checkbox" id="backupReminder" aria-label="백업 알림"><span></span></label></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card set-section" data-reveal aria-labelledby="sKey">
+        <h2 id="sKey"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>키보드 단축키</h2>
+        <div style="padding:8px 24px 16px"><table class="kbd-table"><tbody id="keyTable"></tbody></table></div>
+      </section>
+
+      <section class="card set-section" id="backup" data-reveal aria-labelledby="sData">
+        <h2 id="sData"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>데이터 백업 · 복원</h2>
+        <p class="desc">모든 데이터는 이 기기의 브라우저에만 저장돼요. 브라우저 기록을 지우거나 다른 기기를 쓰기 전에 백업 파일을 받아 두세요.</p>
+        <div class="data-stats" id="dataStats"></div>
+        <div class="set-list" style="padding-top:0">
+          <div class="set-row">
+            <div class="t"><b>전체 백업</b><span>메모 · 할 일 · 일정 · 지출 · 설정을 파일 하나(.json)로 저장해요.</span></div>
+            <div class="ctl"><button class="btn btn-primary" type="button" id="exportAll"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>백업 파일 받기</button></div>
+          </div>
+          <div class="set-row">
+            <div class="t"><b>복원</b><span>백업 파일을 불러와 지금 데이터에 합쳐요. 이미 있는 항목은 건너뛰어요. 예전 하루 메모·캘린더 백업 파일도 받을 수 있어요.</span></div>
+            <div class="ctl"><button class="btn btn-secondary" type="button" id="importAll"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></svg>파일 불러오기</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
+          </div>
+          <div class="set-row">
+            <div class="t"><b>저장 공간</b><span id="usageText"></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/pages/settings.js?v=3"></script>
+</body>
+</html>

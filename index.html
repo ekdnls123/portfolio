@@ -1,691 +1,121 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0e1a40">
-  <meta name="description" content="국립순천대학교 청년도약부트캠프 박재호의 포트폴리오 · 하루 메모 · 캘린더">
-  <title>박재호 | 국립순천대학교 청년도약부트캠프</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script src="assets/common.js?v=20261215"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
-  <style>
-    /* ---------- 테마: 래번클로 (네이비 · 브론즈) ---------- */
-    :root {
-      --bg: #e4d6b4;
-      --bg-alt: #efe3c6;
-      --card: #fffaf0;
-      --text: #10163a;
-      --muted: #4e4535;
-      --title: #0e1a40;
-      --line: #c4ad7f;
-      --accent: #0e1a40;
-      --accent2: #946b2d;
-      --accent-text: #d9b77a;
-      --header-bg: rgba(14, 26, 64, 0.96);
-      --menu-bg: rgba(14, 26, 64, 0.98);
-      --input-bg: #f4ecd8;
-      --radius: 16px;
-      --shadow: 0 1px 2px rgba(60, 40, 10, 0.08), 0 10px 26px rgba(60, 40, 10, 0.12);
-      --shadow-hover: 0 14px 32px rgba(60, 40, 10, 0.2);
-      --glass: rgba(251, 246, 233, 0.92);
-      --thumb1: linear-gradient(135deg, #efe3c6, #c4ad7f);
-      --thumb2: linear-gradient(135deg, #2f4a8a, #0e1a40);
-      --thumb3: linear-gradient(135deg, #b8875a, #6b4a22);
-      --hero: linear-gradient(180deg, #f8f1df, #ebe0c6);
-      --page: radial-gradient(ellipse at 50% 0%, #f8f1df 0%, #ebe0c6 55%, #dccda8 100%);
-      --frame: rgba(148, 107, 45, 0.55);
-    }
-    [data-theme="dark"] {
-      --bg: #050816;
-      --bg-alt: #1a2652;
-      --card: #0f1838;
-      --text: #f7f0dc;
-      --muted: #c4b99c;
-      --title: #e8c88c;
-      --line: #3b4a85;
-      --accent: #e8c88c;
-      --accent2: #946b2d;
-      --accent-text: #e8c88c;
-      --header-bg: rgba(10, 15, 34, 0.92);
-      --menu-bg: rgba(10, 15, 34, 0.98);
-      --input-bg: #151f42;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.45);
-      --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.6);
-      --glass: rgba(16, 24, 54, 0.92);
-      --thumb1: linear-gradient(135deg, #1c2a5e, #101836);
-      --thumb2: linear-gradient(135deg, #2f4a8a, #17244d);
-      --thumb3: linear-gradient(135deg, #6b4a22, #3a2812);
-      --hero: radial-gradient(ellipse at top, #1c2a5e 0%, #070b1c 70%);
-      --page:
-        radial-gradient(1.5px 1.5px at 12% 18%, #fff9 50%, transparent 52%),
-        radial-gradient(1px 1px at 78% 12%, #fffa 50%, transparent 52%),
-        radial-gradient(1.5px 1.5px at 62% 34%, #f6e3b4aa 50%, transparent 52%),
-        radial-gradient(1px 1px at 28% 52%, #fff8 50%, transparent 52%),
-        radial-gradient(1px 1px at 88% 58%, #fff9 50%, transparent 52%),
-        radial-gradient(1.5px 1.5px at 44% 76%, #fff7 50%, transparent 52%),
-        radial-gradient(1px 1px at 8% 86%, #f6e3b4aa 50%, transparent 52%),
-        radial-gradient(1px 1px at 92% 90%, #fff8 50%, transparent 52%),
-        radial-gradient(ellipse at 50% -10%, #1c2a5e 0%, #0b1230 50%, #060918 100%);
-      --frame: rgba(214, 183, 126, 0.45);
-      color-scheme: dark;
-    }
-    body, .card, .hero, input, textarea, .icon-box, .tag, .copy-btn, .top-btn {
-      transition: background-color .4s ease, color .4s ease, border-color .4s ease;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--rc-font);
-      color: var(--text);
-      background: var(--bg);
-      background-image: var(--page);
-      background-attachment: fixed;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .ico {
-      width: 24px; height: 24px; fill: none; stroke: currentColor;
-      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-    }
-
-    /* ---------- 페이지 안 섹션 메뉴 (공통 메뉴 바로 아래에 붙어 따라옴) ---------- */
-    .subnav {
-      position: sticky; top: 58px; z-index: 9;
-      background: var(--glass);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .subnav ul {
-      max-width: 1000px; margin: 0 auto; padding: 0 22px; height: 46px;
-      display: flex; align-items: center; gap: 6px; list-style: none; overflow-x: auto; scrollbar-width: none;
-    }
-    .subnav ul::-webkit-scrollbar { display: none; }
-    .subnav a {
-      display: block; padding: 6px 14px; border-radius: 999px; white-space: nowrap;
-      font-size: 0.88rem; font-weight: 700; color: var(--muted); transition: background-color .2s, color .2s;
-    }
-    .subnav a:hover { color: var(--title); background: color-mix(in srgb, var(--accent2) 12%, transparent); }
-    .subnav a.active { color: var(--title); background: color-mix(in srgb, var(--accent2) 20%, transparent); box-shadow: inset 0 0 0 1px var(--frame); }
-
-    /* ---------- 히어로 바로가기 버튼 ---------- */
-    .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-    .cta {
-      display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px;
-      border-radius: 999px; font-weight: 700; font-size: 0.98rem;
-      border: 1px solid var(--accent2); transition: transform .15s, filter .2s, background-color .2s;
-    }
-    .cta:hover { transform: translateY(-2px); }
-    .cta.primary { background: linear-gradient(135deg, #0e1a40, #2f4580); color: #f3e3c0; box-shadow: 0 8px 20px rgba(14, 26, 64, .3); }
-    .cta.primary:hover { filter: brightness(1.12); }
-    .cta.ghost { background: var(--glass); color: var(--title); }
-    /* 다크 모드에서 동그라미 안 'JH' 글자가 배경색과 같아 안 보이던 문제 */
-    [data-theme="dark"] .avatar { background: linear-gradient(135deg, #1c2a5e, #0e1a40); color: var(--accent-text); border-color: var(--accent); }
-
-    /* ---------- 히어로 ---------- */
-    .hero {
-      text-align: center;
-      padding: 96px 22px 88px;
-      background: var(--hero);
-      border-bottom: 1px solid var(--line);
-    }
-    .avatar {
-      width: 112px; height: 112px; margin: 0 auto 28px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--accent2);
-      box-shadow: 0 0 0 6px rgba(148, 107, 45, .12);
-      display: grid; place-items: center;
-      color: var(--accent-text);
-      font-size: 2rem; font-weight: 700; letter-spacing: .06em;
-    }
-    .badge {
-      display: inline-block; margin-bottom: 14px;
-      font-size: 0.92rem; font-weight: 600; color: var(--muted); letter-spacing: .02em;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 5.6vw, 3.2rem);
-      font-weight: 700; letter-spacing: -.01em; line-height: 1.25;
-      margin-bottom: 14px; color: var(--title);
-    }
-    .hero p { color: var(--muted); font-size: clamp(1.02rem, 2.2vw, 1.2rem); }
-    .typing { font-weight: 700; color: var(--text); border-right: 2px solid var(--accent2); padding-right: 4px; }
-
-    /* ---------- 공통 섹션/카드 ---------- */
-    main { max-width: 1000px; margin: 0 auto; padding: 72px 22px 40px; }
-    section { margin-bottom: 88px; scroll-margin-top: 120px; }
-    .section-title {
-      font-size: clamp(1.5rem, 3.6vw, 2rem);
-      font-weight: 700; letter-spacing: -.01em;
-      margin-bottom: 28px; color: var(--title);
-    }
-    .section-title::after {
-      content: ''; display: block; width: 48px; height: 3px;
-      background: var(--accent2); margin-top: 10px; border-radius: 2px;
-    }
-    .card {
-      background: var(--card); border-radius: var(--radius);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      padding: 32px;
-      position: relative;
-    }
-    /* 래번클로: 메모 화면과 같은 청동 이중 테두리 */
-    .card::before {
-      content: ''; position: absolute; inset: 6px; pointer-events: none;
-      border: 1px solid var(--frame); border-radius: calc(var(--radius) - 5px);
-    }
-    .grid { display: grid; gap: 20px; }
-    .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid-4 { grid-template-columns: repeat(4, 1fr); }
-
-    /* 스크롤 등장 효과 */
-    /* JS(스크롤 감지)가 실패해도 카드가 투명하게 남지 않도록 CSS 애니메이션으로 항상 나타나게 함 */
-    .reveal { animation: reveal-in .7s cubic-bezier(.2,.8,.2,1) .05s backwards; }
-    .reveal.show { opacity: 1; }
-    @keyframes reveal-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
-
-    /* ---------- 소개 ---------- */
-    .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
-    .about p { font-size: 1rem; }
-    .about p + p { margin-top: 12px; }
-    .info-list { list-style: none; }
-    .info-list li {
-      display: flex; gap: 14px; padding: 12px 0;
-      border-bottom: 1px solid var(--line); font-size: 0.95rem;
-    }
-    .info-list li:last-child { border-bottom: 0; }
-    .info-list b { color: var(--muted); font-weight: 600; min-width: 72px; }
-
-    /* ---------- 관심분야 ---------- */
-    .interest { text-align: center; transition: transform .3s ease, box-shadow .3s ease; }
-    .interest:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-    .icon-box {
-      width: 52px; height: 52px; margin: 0 auto 16px;
-      border-radius: 14px; display: grid; place-items: center;
-      background: var(--bg-alt); color: var(--accent);
-    }
-    [data-theme="dark"] .icon-box { color: var(--accent-text); }
-    .icon-box { border: 1px solid var(--frame); }  /* 아이콘 상자를 카드와 구분 */
-    .interest h3 { margin-bottom: 6px; font-size: 1.05rem; font-weight: 700; color: var(--title); }
-    .interest p { color: var(--muted); font-size: 0.9rem; }
-    .interest.wide {
-      grid-column: span 2; text-align: left;
-      display: flex; align-items: flex-start; gap: 20px;
-    }
-    .interest.wide .icon-box { margin: 0; flex-shrink: 0; }
-    .interest.wide .tags { margin: 12px 0 0; }
-
-    /* ---------- 프로젝트 ---------- */
-    .project { padding: 0; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s ease; }
-    .project:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-    .thumb {
-      height: 150px; display: grid; place-items: center;
-      font-size: 2rem; font-weight: 700; letter-spacing: .08em;
-      color: #ffffff;
-    }
-    .thumb.c1 { background: var(--thumb1); color: var(--title); }
-    .thumb.c2 { background: var(--thumb2); color: var(--accent-text); }
-    .thumb.c3 { background: var(--thumb3); color: #fff6e0; }
-    .thumb.c4 { background: linear-gradient(135deg, #3d7ea6, #0e1a40); color: #f3e3c0; }
-    .project-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .project-links a {
-      font-size: 0.85rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
-      border: 1px solid var(--accent2); color: var(--title); background: var(--bg-alt);
-    }
-    .project-links a:hover { background: color-mix(in srgb, var(--accent2) 20%, var(--bg-alt)); }
-    .contact-item a { text-decoration: underline; text-decoration-color: var(--accent2); text-underline-offset: 3px; }
-    .form-note { font-size: 0.8rem; color: var(--muted); }
-    .project-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
-    .project h3 { margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; color: var(--title); }
-    .project p { color: var(--muted); font-size: 0.92rem; flex: 1; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
-    .tag {
-      font-size: 0.76rem; font-weight: 600; color: var(--title);
-      background: var(--bg-alt); border: 1px solid var(--line);
-      padding: 3px 11px; border-radius: 999px;
-    }
-    .more-btn {
-      align-self: flex-start; background: none; color: var(--accent2);
-      border: 0; padding: 0; font: inherit; font-size: 0.92rem;
-      font-weight: 700; cursor: pointer;
-    }
-    .more-btn:hover { text-decoration: underline; }
-    .detail {
-      max-height: 0; overflow: hidden; transition: max-height .4s ease;
-      font-size: 0.9rem; color: var(--muted);
-    }
-    .detail ul { padding: 0 0 14px 18px; }
-
-    /* ---------- 연락처 ---------- */
-    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .contact-item {
-      display: flex; align-items: center; gap: 14px;
-      padding: 14px 0; border-bottom: 1px solid var(--line);
-    }
-    .contact-item:last-child { border-bottom: 0; }
-    .contact-item .icon-box { width: 44px; height: 44px; margin: 0; border-radius: 12px; }
-    .contact-item small { color: var(--muted); display: block; font-size: 0.8rem; }
-    .copy-btn {
-      margin-left: auto; border: 1px solid var(--line); background: var(--bg-alt);
-      color: var(--title); border-radius: 999px; padding: 6px 14px;
-      font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background .2s;
-    }
-    .copy-btn:hover { background: var(--line); }
-    form { display: flex; flex-direction: column; gap: 12px; }
-    input, textarea {
-      width: 100%; padding: 13px 16px; font: inherit; font-size: 0.95rem;
-      border: 1px solid var(--line); border-radius: 10px; background: var(--input-bg); color: var(--text);
-      transition: border-color .2s, box-shadow .2s;
-    }
-    input:focus, textarea:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(148, 107, 45, 0.2); }
-    textarea { min-height: 120px; resize: vertical; }
-    .submit {
-      background: var(--accent); color: var(--accent-text); border: 0; border-radius: 10px;
-      padding: 14px; font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
-      transition: opacity .2s;
-    }
-    .submit:hover { opacity: 0.88; }
-
-    footer {
-      text-align: center; color: var(--muted); font-size: 0.82rem;
-      padding: 24px 22px 40px; border-top: 1px solid var(--line);
-      max-width: 1000px; margin: 0 auto;
-    }
-
-    /* 알림 토스트 */
-    .toast {
-      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 80px);
-      background: var(--accent); color: var(--accent-text); padding: 12px 22px; border-radius: 12px;
-      opacity: 0; transition: all .35s cubic-bezier(.2,.8,.2,1); font-size: 0.9rem; z-index: 20;
-    }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    /* 맨 위로 버튼 */
-    .top-btn {
-      position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px;
-      border-radius: 50%; border: 1px solid var(--line);
-      background: var(--glass); color: var(--title);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow);
-      opacity: 0; pointer-events: none; transition: opacity .3s;
-    }
-    .top-btn.show { opacity: 1; pointer-events: auto; }
-
-    /* ---------- 반응형 ---------- */
-    @media (max-width: 900px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 680px) {
-      .subnav { top: 54px; }
-      .hero-cta { gap: 8px; }
-      .cta { height: 42px; padding: 0 13px; font-size: 0.86rem; gap: 5px; }
-      .subnav ul { padding: 0 12px; }
-      .about, .contact, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
-      .card { padding: 24px; }
-      .interest.wide { flex-direction: column; align-items: flex-start; gap: 14px; }
-      .hero { padding: 72px 22px 64px; }
-      main { padding-top: 56px; }
-      section { margin-bottom: 64px; }
-    }
-      /* ===== 래번클로 포인트 색: 구역·항목마다 다른 색 + 밝은→어두운 그라데이션 =====
-       이 블록만 지우면 이전 디자인으로 돌아감 */
-    :root { --c-sapphire: #2f4a8a; --c-sky: #3d7ea6; --c-bronze: #946b2d; --c-silver: #6b7489;
-            --hero: linear-gradient(180deg, #fffaf0 0%, #efe3c6 45%, #d9c297 100%);
-          }
-    :root:not([data-theme="dark"]) { --page: linear-gradient(180deg, #fbf5e6 0%, #e9dcbc 45%, #cdb487 100%); }
-    [data-theme="dark"] { --c-sapphire: #7b9be0; --c-sky: #82c0e4; --c-bronze: #e0b36a; --c-silver: #b8c1d6;
-            --hero: linear-gradient(180deg, #1c2a5e 0%, #0f1838 55%, #050816 100%); }
-    /* 구역마다 대표 색 */
-    #about { --sec: var(--c-sapphire); }
-    #interests { --sec: var(--c-sky); }
-    #projects { --sec: var(--c-bronze); }
-    #contact { --sec: var(--c-silver); }
-    main section {
-      padding: 28px 26px 32px; border-radius: 24px;
-      background: linear-gradient(180deg, color-mix(in srgb, var(--sec) 3%, transparent) 0%, color-mix(in srgb, var(--sec) 15%, transparent) 100%);
-      border: 1px solid color-mix(in srgb, var(--sec) 28%, transparent);
-    }
-    main .section-title::after { width: 72px; height: 4px; background: linear-gradient(90deg, var(--sec), var(--c-bronze)); }
-    /* 카드: 위쪽 색 띠 + 아래로 갈수록 그 색이 짙어지는 바탕 */
-    main .card { --item: var(--sec);
-      background: linear-gradient(180deg, var(--card) 0%, var(--card) 45%, color-mix(in srgb, var(--item) 11%, var(--card)) 100%);
-      box-shadow: inset 0 4px 0 var(--item), var(--shadow); }
-    main .grid > .card:nth-child(4n+1) { --item: var(--c-sapphire); }
-    main .grid > .card:nth-child(4n+2) { --item: var(--c-sky); }
-    main .grid > .card:nth-child(4n+3) { --item: var(--c-bronze); }
-    main .grid > .card:nth-child(4n+4) { --item: var(--c-silver); }
-    main .interest:hover, main .project:hover { box-shadow: inset 0 4px 0 var(--item), var(--shadow-hover); }
-    /* 아이콘 상자: 항목 색 그라데이션 */
-    main .card .icon-box {
-      color: var(--item);
-      background: linear-gradient(145deg, color-mix(in srgb, var(--item) 12%, var(--card)), color-mix(in srgb, var(--item) 32%, var(--card)));
-      border-color: color-mix(in srgb, var(--item) 55%, transparent);
-    }
-    main .contact-item:nth-child(3n+1) .icon-box { --item: var(--c-sapphire); }
-    main .contact-item:nth-child(3n+2) .icon-box { --item: var(--c-bronze); }
-    main .contact-item:nth-child(3n+3) .icon-box { --item: var(--c-sky); }
-    main .card .tag { background: color-mix(in srgb, var(--item) 10%, var(--card)); border-color: color-mix(in srgb, var(--item) 45%, transparent); }
-    .thumb.c1 { background: linear-gradient(135deg, #e3edf7 0%, #a9c3e4 100%); }
-    [data-theme="dark"] .thumb.c1 { background: linear-gradient(135deg, #2b4a7a 0%, #101836 100%); }
-    footer { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c-sapphire) 16%, transparent)); }
-    @media (max-width: 680px) { main section { padding: 20px 14px 24px; border-radius: 18px; } }
-</style>
-  <link rel="stylesheet" href="assets/common.css?v=20261215">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>박재호 · 인사 · 총무 · 경영지원</title>
+<meta name="description" content="인사행정·총무·회계 실무 8년 8개월, 박재호의 포트폴리오와 개인 워크스페이스">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/js/theme.js?v=3"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/app.css?v=3">
+<link rel="stylesheet" href="assets/css/pages.css?v=3">
 </head>
-<body>
+<body data-page="home">
+<main class="main" id="main">
+  <div class="container">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow" id="todayLabel"></p>
+        <h1 class="page-title" id="greeting">안녕하세요</h1>
+        <p class="page-desc">오늘의 일정과 할 일을 확인하고, 경력과 직무 역량을 한눈에 살펴보세요.</p>
+      </div>
+      <div class="pc-actions">
+        <button class="btn btn-secondary" type="button" data-new-note><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>새 메모</button>
+        <a class="btn btn-primary" href="calendar.html?new=1"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>일정 추가</a>
+      </div>
+    </header>
 
-  <div class="gnb" role="navigation" aria-label="사이트 메뉴">
-    <div class="gnb-in">
-      <a class="gnb-logo" href="index.html"><i>JH</i><span>박재호</span></a>
-      <ul class="gnb-links">
-        <li><a href="index.html" aria-current="page">홈</a></li>
-        <li><a href="memo.html"><span class="gnb-ico">📝</span>하루 메모</a></li>
-        <li><a href="calendar.html"><span class="gnb-ico">📅</span>캘린더</a></li>
-      </ul>
-      <button class="gnb-theme" id="gnbTheme" type="button" aria-label="테마 전환">☀</button>
+    <!-- 1행: 프로필 + 오늘 -->
+    <div class="grid g-hero">
+      <section class="card profile-card" data-reveal aria-labelledby="pcName">
+        <div class="pc-top">
+          <span class="avatar avatar-lg">JH</span>
+          <div>
+            <h2 class="pc-name" id="pcName">박재호</h2>
+            <p class="pc-role" id="pcRole"></p>
+          </div>
+        </div>
+        <p class="pc-headline" id="pcHeadline"></p>
+        <div class="stats" id="pcStats"></div>
+        <div class="pc-actions">
+          <a class="btn btn-secondary btn-sm" href="about.html">프로필 보기</a>
+          <a class="btn btn-secondary btn-sm" href="career.html">경력 자세히</a>
+          <a class="btn btn-ghost btn-sm" id="pcMail" href="#"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>메일 보내기</a>
+        </div>
+      </section>
+
+      <section class="card" data-reveal style="--i:1" aria-labelledby="todayTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="todayTitle"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>오늘의 일정</h2>
+          <a class="card-link" href="calendar.html">캘린더 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="today-date"><b id="todayNum"></b><span id="todayDow"></span></div>
+        <div class="ev-list" id="todayEvents"></div>
+        <div class="next-up" id="nextUp" hidden></div>
+      </section>
+    </div>
+
+    <!-- 2행: 워크스페이스 -->
+    <div class="section-head section"><h2 class="section-title">워크스페이스</h2><span class="section-sub">이 기기의 브라우저에 저장된 내용이에요</span></div>
+    <div class="grid g-3">
+      <section class="card" data-reveal aria-labelledby="tTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="tTitle"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>오늘 할 일</h2>
+          <a class="card-link" href="tasks.html">전체 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="progress" id="taskProg" hidden><i></i></div>
+        <ul class="row-list" id="taskList"></ul>
+        <form class="quick-add" id="taskForm" autocomplete="off">
+          <input class="input" id="taskInput" maxlength="200" placeholder="할 일 추가" aria-label="오늘 할 일 추가" enterkeyhint="done">
+          <button class="btn btn-secondary btn-icon" type="submit" aria-label="추가"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        </form>
+      </section>
+
+      <section class="card" data-reveal style="--i:1" aria-labelledby="nTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="nTitle"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>최근 메모</h2>
+          <a class="card-link" href="memo.html">전체 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="row-list" id="noteList"></div>
+      </section>
+
+      <section class="card span-wide" data-reveal style="--i:2" aria-labelledby="cTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="cTitle"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>월간 캘린더</h2>
+          <div style="display:flex;gap:2px">
+            <button class="btn btn-ghost btn-icon btn-sm" type="button" id="mPrev" aria-label="이전 달"><svg class="ico" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button class="btn btn-ghost btn-icon btn-sm" type="button" id="mNext" aria-label="다음 달"><svg class="ico" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="mini-cal-head"><b id="mTitle"></b><a class="card-link" href="calendar.html" id="mOpen">크게 보기</a></div>
+        <div class="mcal" id="mcal"></div>
+      </section>
+    </div>
+
+    <!-- 3행: 경력 요약 -->
+    <div class="section-head section"><h2 class="section-title">경력 · 역량 요약</h2><a class="card-link" href="career.html">경력 전체 보기 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></div>
+    <div class="grid g-3">
+      <section class="card" data-reveal aria-labelledby="crTitle">
+        <div class="card-head"><h2 class="card-title" id="crTitle"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>주요 경력</h2><span class="badge" id="crTotal"></span></div>
+        <div class="career-mini" id="careerMini"></div>
+      </section>
+      <section class="card" data-reveal style="--i:1" aria-labelledby="cpTitle">
+        <div class="card-head"><h2 class="card-title" id="cpTitle"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>핵심 직무 역량</h2></div>
+        <ul class="comp-mini" id="compMini"></ul>
+      </section>
+      <section class="card span-wide" data-reveal style="--i:2" aria-labelledby="ceTitle">
+        <div class="card-head"><h2 class="card-title" id="ceTitle"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>보유 자격증</h2><a class="card-link" href="about.html#certs">자세히</a></div>
+        <ul class="cert-mini" id="certMini"></ul>
+      </section>
     </div>
   </div>
-
-  <div class="hero">
-    <div class="avatar">JH</div>
-    <span class="badge">국립순천대학교 청년도약부트캠프</span>
-    <h1>안녕하세요, 박재호입니다</h1>
-    <p>저는 <span class="typing" id="typing"></span> 전문가를 꿈꿉니다.</p>
-    <div class="hero-cta">
-      <a class="cta primary" href="memo.html">📝 오늘의 할 일</a>
-      <a class="cta ghost" href="calendar.html">📅 캘린더</a>
-      <a class="cta ghost" href="calendar.html?view=exp">💰 지출 기록</a>
-    </div>
-  </div>
-
-  <nav class="subnav" aria-label="이 페이지 목차">
-    <ul class="menu" id="menu">
-      <li><a href="#about">소개</a></li>
-      <li><a href="#interests">관심분야</a></li>
-      <li><a href="#projects">프로젝트</a></li>
-      <li><a href="#contact">연락처</a></li>
-    </ul>
-  </nav>
-
-  <main>
-    <!-- 소개 -->
-    <section id="about">
-      <h2 class="section-title">소개</h2>
-      <div class="about">
-        <div class="card reveal">
-          <p>국립순천대학교 <b>청년도약부트캠프</b>에서 AI와 데이터를 배우며, 기술을 사람과 서비스로 연결하는 일을 준비하고 있는 박재호입니다.</p>
-          <p>문제를 정확히 정의하고 팀이 같은 방향으로 움직이도록 이끄는 <b>PM(프로덕트 매니저)</b>, 사람이 성장하고 조직이 함께 일하는 환경을 설계하는 <b>HRM(인적자원관리)</b>을 목표로 합니다. 이를 위해 AI, 데이터 분석, 클라우드를 직접 다뤄 보며 기술을 이해하는 기획자, 사람을 이해하는 HR 전문가가 되고자 합니다.</p>
-          <p>함께 성장하는 조직을 만드는 사람이 되겠습니다.</p>
-        </div>
-        <div class="card reveal">
-          <ul class="info-list">
-            <li><b>이름</b> 박재호</li>
-            <li><b>소속</b> 국립순천대학교 청년도약부트캠프</li>
-            <li><b>과정</b> AI · 데이터 · 클라우드</li>
-            <li><b>관심 직무</b> PM · HRM</li>
-            <li><b>지역</b> 전라남도 순천시</li>
-            <li><b>MBTI</b> INTJ</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 관심분야 -->
-    <section id="interests">
-      <h2 class="section-title">관심분야</h2>
-      <div class="grid grid-4">
-        <div class="card interest wide reveal">
-          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div>
-          <div>
-            <h3>프로덕트 매니지먼트 (PM)</h3>
-            <p>사용자의 문제를 찾고, 무엇을 만들지 정해 팀과 함께 서비스를 완성하는 일에 관심이 있습니다. 기술을 이해하는 PM이 되고 싶습니다.</p>
-            <div class="tags"><span class="tag">문제 정의</span><span class="tag">서비스 기획</span><span class="tag">로드맵</span><span class="tag">협업</span></div>
-          </div>
-        </div>
-        <div class="card interest wide reveal">
-          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.2-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.6 0 4.5 1.5 5 4.5"/></svg></div>
-          <div>
-            <h3>인적자원관리 (HRM)</h3>
-            <p>사람이 성장하고 조직이 함께 일하는 방식에 관심이 있습니다. 채용 · 교육 · 성과관리 등 HR 업무에 AI와 데이터를 접목해 더 나은 조직 문화를 만들고 싶습니다.</p>
-            <div class="tags"><span class="tag">채용</span><span class="tag">인재 육성</span><span class="tag">성과관리</span><span class="tag">HR 데이터 · HR Tech</span></div>
-          </div>
-        </div>
-        <div class="card interest reveal">
-          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
-          <h3>Agentic AI</h3>
-          <p>스스로 계획하고 도구를 사용하는 AI 에이전트</p>
-        </div>
-        <div class="card interest reveal">
-          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M6 17V11M11 17V6M16 17V9"/></svg></div>
-          <h3>데이터 분석</h3>
-          <p>Python으로 데이터를 다루고 인사이트 찾기</p>
-        </div>
-        <div class="card interest reveal">
-          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/></svg></div>
-          <h3>클라우드 · 서버</h3>
-          <p>Linux, Nginx로 서비스를 배포하고 운영하기</p>
-        </div>
-        <div class="card interest reveal">
-          <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-          <h3>웹 기획 · 개발 이해</h3>
-          <p>HTML · CSS · JavaScript로 만든 서비스의 구조 이해하기</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 프로젝트 -->
-    <section id="projects">
-      <h2 class="section-title">프로젝트</h2>
-      <div class="grid grid-2">
-        <article class="card project reveal">
-          <div class="thumb c3">HR</div>
-          <div class="project-body">
-            <h3>AI 채용 매칭 도우미</h3>
-            <p>채용 공고와 지원자의 이력서를 AI가 비교해 직무 적합도를 알려 주고, 맞춤 면접 질문을 만들어 주는 HR 서비스입니다.</p>
-            <div class="tags"><span class="tag">HRM</span><span class="tag">Agentic AI</span><span class="tag">Python</span></div>
-            <div class="detail">
-              <ul>
-                <li>공고 · 이력서 핵심 역량 자동 추출</li>
-                <li>직무 적합도 점수와 근거 제시</li>
-                <li>지원자별 맞춤 면접 질문 생성</li>
-              </ul>
-            </div>
-            <button class="more-btn">자세히 보기 ▾</button>
-          </div>
-        </article>
-
-        <article class="card project reveal">
-          <div class="thumb c1">AI</div>
-          <div class="project-body">
-            <h3>AI 학습 도우미 챗봇</h3>
-            <p>부트캠프 강의 자료를 바탕으로 질문에 답해 주는 Agentic AI 챗봇입니다.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">RAG</span></div>
-            <div class="detail">
-              <ul>
-                <li>강의 자료 검색 후 답변 생성</li>
-                <li>질문 기록 저장 및 복습 기능</li>
-              </ul>
-            </div>
-            <button class="more-btn">자세히 보기 ▾</button>
-          </div>
-        </article>
-
-        <article class="card project reveal">
-          <div class="thumb c2">NG</div>
-          <div class="project-body">
-            <h3>Nginx 웹 서버 자동 구축</h3>
-            <p>Ubuntu 서버에 Nginx를 설치하고 IPv6 오류까지 자동으로 복구하는 셸 스크립트입니다.</p>
-            <div class="tags"><span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">Nginx</span></div>
-            <div class="detail">
-              <ul>
-                <li>설치 · 설정 검사 · 서비스 시작 자동화</li>
-                <li>설정 파일 자동 백업</li>
-              </ul>
-            </div>
-            <button class="more-btn">자세히 보기 ▾</button>
-          </div>
-        </article>
-
-        <article class="card project reveal">
-          <div class="thumb c4">📅</div>
-          <div class="project-body">
-            <h3>하루 메모 · 캘린더 · 지출 (이 사이트)</h3>
-            <p>할 일 메모, 일정 캘린더, 지출 기록을 한곳에서 쓰는 웹 도구입니다. 서버 없이 브라우저에 저장하고, 파일로 백업할 수 있습니다.</p>
-            <div class="tags"><span class="tag">HTML · CSS · JS</span><span class="tag">localStorage</span><span class="tag">GitHub Pages</span></div>
-            <div class="project-links">
-              <a href="memo.html">📝 하루 메모</a>
-              <a href="calendar.html">📅 캘린더</a>
-              <a href="calendar.html?view=exp">💰 지출</a>
-            </div>
-            <div class="detail">
-              <ul>
-                <li>날짜별 할 일 · 사진 첨부 · 못 한 일 다음 날로 옮기기</li>
-                <li>달력에서 일정 · 할 일 · 지출을 함께 보기</li>
-                <li>분류별 · 주별 · 일별 지출 그래프</li>
-                <li>JSON 파일로 백업 · 복원</li>
-              </ul>
-            </div>
-            <button class="more-btn">자세히 보기 ▾</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 연락처 -->
-    <section id="contact">
-      <h2 class="section-title">연락처</h2>
-      <div class="contact">
-        <div class="card reveal">
-          <div class="contact-item">
-            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-            <div><small>이메일</small><span id="email">ekdnls1234@naver.com</span></div>
-            <button class="copy-btn" data-copy="email">복사</button>
-          </div>
-          <div class="contact-item">
-            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
-            <div><small>전화</small><span id="phone">010-7204-9207</span></div>
-            <button class="copy-btn" data-copy="phone">복사</button>
-          </div>
-          <div class="contact-item">
-            <div class="icon-box"><svg class="ico" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
-            <div><small>GitHub</small><a href="https://github.com/ekdnls123" target="_blank" rel="noopener">github.com/ekdnls123</a></div>
-          </div>
-        </div>
-        <div class="card reveal">
-          <form id="contactForm">
-            <input type="text" id="name" placeholder="이름" maxlength="40" required>
-            <input type="email" id="fromEmail" placeholder="이메일" required>
-            <textarea id="message" placeholder="메시지를 남겨 주세요" maxlength="2000" required></textarea>
-            <button type="submit" class="submit">메일로 보내기</button>
-            <p class="form-note">보내기를 누르면 메일 앱이 열리고, 적은 내용이 채워집니다.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>© <span id="year"></span> 박재호 · 국립순천대학교 청년도약부트캠프</footer>
-
-  <button class="top-btn" id="topBtn" aria-label="맨 위로">↑</button>
-  <div class="toast" id="toast"></div>
-
-  <script>
-    // 라이트/다크 전환은 공통 메뉴 버튼이 담당 (assets/common.js)
-
-    // 타이핑 효과
-    const words = ['PM', 'HRM', '사람과 조직', '서비스 기획'];
-    const typing = document.getElementById('typing');
-    let w = 0, c = 0, deleting = false;
-    (function type() {
-      const word = words[w];
-      typing.textContent = word.slice(0, c);
-      if (!deleting && c < word.length) c++;
-      else if (deleting && c > 0) c--;
-      else if (!deleting) { deleting = true; return setTimeout(type, 1400); }
-      else { deleting = false; w = (w + 1) % words.length; }
-      setTimeout(type, deleting ? 60 : 120);
-    })();
-
-    // 스크롤 등장 효과
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // 현재 섹션 메뉴 강조 + 맨 위로 버튼
-    const sections = document.querySelectorAll('main section');
-    const links = document.querySelectorAll('.menu a');
-    const topBtn = document.getElementById('topBtn');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) current = s.id; });
-      // 맨 아래까지 내리면 마지막 구역(연락처)을 강조
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1].id;
-      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
-      topBtn.classList.toggle('show', window.scrollY > 400);
-    });
-    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // 프로젝트 자세히 보기
-    document.querySelectorAll('.more-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const detail = btn.previousElementSibling;
-        const open = detail.style.maxHeight;
-        detail.style.maxHeight = open ? '' : detail.scrollHeight + 'px';
-        btn.textContent = open ? '자세히 보기 ▾' : '접기 ▴';
-      });
-    });
-
-    // 알림 토스트
-    const toast = document.getElementById('toast');
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(showToast.t);
-      showToast.t = setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-
-    // 연락처 복사
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const text = document.getElementById(btn.dataset.copy).textContent;
-        const done = () => showToast('복사했습니다: ' + text);
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-        } else {
-          fallbackCopy(text, done);
-        }
-      });
-    });
-    function fallbackCopy(text, done) {
-      const ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (e) { showToast('복사에 실패했습니다'); }
-      ta.remove();
-    }
-
-    // 메시지 폼: 메일 앱을 열어 받는 사람 · 제목 · 내용을 채움 (서버 없이 실제로 전달됨)
-    document.getElementById('contactForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const from = document.getElementById('fromEmail').value.trim();
-      const msg = document.getElementById('message').value.trim();
-      const to = document.getElementById('email').textContent.trim();
-      const subject = `[포트폴리오 문의] ${name}님의 메시지`;
-      const body = `${msg}\n\n---\n보낸 사람: ${name}\n회신 이메일: ${from}`;
-      location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showToast('메일 앱을 여는 중이에요. 열리지 않으면 위 이메일 주소를 복사해 주세요.');
-    });
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+</main>
+<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/profile.js?v=3"></script>
+<script src="assets/js/holidays.js?v=3"></script>
+<script src="assets/js/pages/home.js?v=3"></script>
 </body>
 </html>

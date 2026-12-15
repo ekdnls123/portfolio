@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프로필 · 박재호</title>
+<meta name="description" content="박재호 프로필: 인사기획·인사행정·총무·회계 실무 역량, 자격증, 기본 이력">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/js/theme.js?v=3"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/app.css?v=3">
+<link rel="stylesheet" href="assets/css/pages.css?v=3">
+</head>
+<body data-page="about">
+<main class="main" id="main">
+  <div class="container-narrow">
+    <section class="card about-hero" data-reveal style="margin-top:16px" aria-labelledby="aName">
+      <span class="avatar avatar-xl">JH</span>
+      <div>
+        <p class="eyebrow">PROFILE</p>
+        <h1 id="aName">박재호</h1>
+        <p class="role" id="aRole"></p>
+        <div class="meta-line" id="aMeta"></div>
+        <div class="prose" id="aIntro" style="margin-top:22px"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="compT">
+      <div class="section-head"><h2 class="section-title" id="compT">핵심 직무 역량</h2><span class="section-sub">이력서의 보유 스킬을 업무 영역별로 정리했어요</span></div>
+      <div class="grid g-2" id="compGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="strT">
+      <div class="section-head"><h2 class="section-title" id="strT">실무 강점</h2></div>
+      <div class="grid g-2" id="strGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="carT">
+      <div class="section-head"><h2 class="section-title" id="carT">주요 경력 요약</h2><a class="card-link" href="career.html">경력 상세 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></div>
+      <div class="card" data-reveal style="padding:8px 20px"><div class="career-brief" id="carBrief"></div></div>
+    </section>
+
+    <section class="section" id="certs" aria-labelledby="certT">
+      <div class="section-head"><h2 class="section-title" id="certT">자격증 및 교육 이수</h2></div>
+      <div class="card" data-reveal style="padding:8px 20px"><table class="cert-table"><tbody id="certBody"></tbody></table></div>
+      <div class="card" data-reveal style="margin-top:16px;padding:18px 20px" id="trainBox"></div>
+    </section>
+
+    <section class="section" aria-labelledby="basicT">
+      <div class="section-head"><h2 class="section-title" id="basicT">기본 이력</h2></div>
+      <div class="card" data-reveal style="padding:8px 24px"><dl class="basic-info" id="basicInfo"></dl></div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="ctT">
+      <div class="section-head"><h2 class="section-title" id="ctT">연락하기</h2><span class="section-sub">보내기를 누르면 메일 앱이 열리고 내용이 채워져요</span></div>
+      <form class="card contact-form" id="contactForm" data-reveal>
+        <div class="row2">
+          <div class="field"><label class="label" for="cName">이름</label><input class="input" id="cName" maxlength="40" required autocomplete="name"></div>
+          <div class="field"><label class="label" for="cMail">회신받을 이메일</label><input class="input" id="cMail" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="field"><label class="label" for="cMsg">메시지</label><textarea class="textarea" id="cMsg" maxlength="2000" required rows="5"></textarea></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+          <button class="btn btn-secondary" type="button" id="copyMail"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>이메일 주소 복사</button>
+          <button class="btn btn-primary" type="submit"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>메일로 보내기</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="assets/js/app.js?v=3"></script>
+<script src="assets/js/profile.js?v=3"></script>
+<script src="assets/js/pages/about.js?v=3"></script>
+</body>
+</html>
