@@ -111,3 +111,19 @@ body[data-page="memo"] .main { padding-bottom: 24px; }
 .md hr { border: 0; height: 1px; background: var(--border); margin: 1.4em 0; }
 @media (max-width: 767px) { .n-fmt { padding: 4px 8px; } .n-fmt .hide-sm { display: none; } .n-fmt [data-fmt] { width: 34px; height: 34px; } }
 .n-fmt:has([data-mode="view"][aria-pressed="true"]) [data-fmt], .n-fmt:has([data-mode="view"][aria-pressed="true"]) .sep { display: none; }
+
+@media (max-width: 767px) {
+  .n-tools .btn-icon.btn-sm { width: 40px; height: 40px; }
+  #delBtn { margin-left: 10px; }
+  .n-tools .select, .n-tools .input { height: 38px; }
+}
+.save-state { cursor: default; }
+@media (max-width: 767px) { .save-state .ss-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .save-state i { width: 9px; height: 9px; } }
+@media (max-width: 767px) {
+  .n-tools { flex-wrap: nowrap; gap: 4px; padding: 8px 10px; }
+  .n-tools .spacer { flex: 0 0 2px; }
+  .n-tools #edCat { width: 82px; flex-shrink: 0; padding-left: 10px; padding-right: 26px; background-position: right 8px center; }
+  .n-tools #edDate { flex: 1 1 auto; min-width: 0; width: 100%; padding: 0 6px; }
+  .n-tools .btn-icon.btn-sm { flex-shrink: 0; }
+  #delBtn { margin-left: 2px; }
+}

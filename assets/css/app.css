@@ -49,6 +49,7 @@
   --t-slow: 350ms;
   color-scheme: light;
 }
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator, [data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(.8); }
 [data-theme="dark"] {
   --bg: #0E1021;
   --bg-glow: radial-gradient(1100px 620px at 88% -8%, rgba(99, 102, 241, .16), transparent 62%), radial-gradient(900px 500px at 10% 110%, rgba(99, 102, 241, .07), transparent 60%);
@@ -173,7 +174,7 @@ body { background-image: var(--bg-glow); background-attachment: fixed; }
 .tb-weather { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); font-size: 13px; color: var(--text-2); white-space: nowrap; transition: border-color var(--t-fast); }
 .tb-weather:hover { border-color: var(--border-strong); color: var(--text); }
 .tb-weather b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-.tb-weather .ico { color: var(--accent); }
+.tb-weather .ico { color: var(--accent); width: 18px; height: 18px; stroke-width: 1.75; }
 .tb-weather:empty { display: none; }
 .tb-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .tb-search {
@@ -266,7 +267,7 @@ body { background-image: var(--bg-glow); background-attachment: fixed; }
   .tb-weather { padding: 0 8px; } .tb-weather .w-name { display: none; }
   .tb-search { width: 40px; height: 40px; border: 0; box-shadow: none; background: transparent; }
   .tb-avatar { display: none; }
-  .tb-switch { width: 52px; height: 30px; } .tb-switch::after { width: 22px; height: 22px; top: 3px; left: 3px; } .tb-switch[aria-checked="true"]::after { transform: translateX(22px); }
+  .tb-switch { width: 56px; height: 34px; } .tb-switch::after { top: 4px !important; left: 4px !important; } .tb-switch::after { width: 22px; height: 22px; top: 3px; left: 3px; } .tb-switch[aria-checked="true"]::after { transform: translateX(22px); }
   .notif-pop { left: 10px; right: 10px; width: auto; }
   .main { padding: calc(var(--header-h) + 4px) 16px calc(88px + env(safe-area-inset-bottom)); }
   .page-head { margin: 8px 0 20px; }

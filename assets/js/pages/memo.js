@@ -21,7 +21,7 @@
     el.classList.toggle('saving', s === 'saving');
     el.classList.toggle('error', s === 'error');
     el.querySelector('span').textContent = s === 'saving' ? '저장 중…' : s === 'error' ? '저장 실패' : '저장됨';
-    el.title = s === 'saved' ? '자동 저장됨' : '';
+    el.title = s === 'saving' ? '저장 중' : s === 'error' ? '저장 실패' : '자동 저장됨';
   }
   function persist() {
     clearTimeout(saveTimer);
