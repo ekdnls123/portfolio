@@ -60,7 +60,7 @@
       </section>
     </div>
 
-    <footer class="rs-foot">이 문서는 공개용 이력서로 연락처는 이메일만 적었습니다 · ekdnls123.github.io/what-</footer>`;
+    <footer class="rs-foot">이 문서는 공개용 이력서로 연락처는 이메일만 적었습니다 · ekdnls123.github.io/portfolio</footer>`;
 
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 })();

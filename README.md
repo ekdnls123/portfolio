@@ -1,7 +1,7 @@
 # what-
 
 박재호 · 인사 · 총무 · 경영지원 — 포트폴리오와 개인 워크스페이스를 합친 웹 애플리케이션입니다.  
-사이트: https://ekdnls123.github.io/what-/
+사이트: https://ekdnls123.github.io/portfolio/
 
 빌드 도구나 프레임워크 없이 HTML · CSS · JavaScript 로만 만들었고, GitHub Pages 로 배포됩니다 (`main` 에 올리면 1~2분 뒤 반영).
 
