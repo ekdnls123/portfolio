@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>박재호 · 인사 · 총무 · 경영지원</title>
-<meta name="description" content="병원 인증평가를 준비부터 현장조사까지 경험한 인사·총무 실무자 박재호의 포트폴리오와 개인 워크스페이스">
+<title>박재호 · 병원 인증평가 · 인사 · 총무</title>
+<meta name="description" content="병원 인증평가를 준비부터 현장조사까지 경험한 인사·총무 실무자 박재호의 포트폴리오">
 <meta property="og:title" content="박재호 · 병원 인증평가 · 인사 · 총무">
 <meta property="og:description" content="병원 인증평가 준비·현장조사 경험과 인사·총무·회계 실무 · 경력 8년 8개월">
 <meta name="theme-color" content="#F5F6FC" media="(prefers-color-scheme: light)">
@@ -13,118 +13,53 @@
 <link rel="preload" as="image" href="assets/img/hero-light.webp">
 <script src="assets/js/theme.js?v=4"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/app.css?v=4">
+<link rel="stylesheet" href="assets/css/app.css?v=5">
 <link rel="stylesheet" href="assets/css/pages.css?v=7">
-<link rel="stylesheet" href="assets/css/home.css?v=7">
+<link rel="stylesheet" href="assets/css/home.css?v=8">
 </head>
 <body data-page="home">
 <main class="main" id="main">
   <div class="container home">
 
-    <!-- 1행: 인사말 히어로 + 달력 + 일정 -->
+    <!-- 1. 인사말 + 숫자 요약 -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-text" data-reveal>
-        <p class="hero-eyebrow" id="greeting"></p>
-        <h1 class="hero-title" id="heroTitle">안녕하세요,<br><span>박재호</span>입니다 <span class="wave" aria-hidden="true">👋</span></h1>
+        <p class="hero-eyebrow" id="heroRole"></p>
+        <h1 class="hero-title" id="heroTitle">안녕하세요,<br><span>박재호</span>입니다</h1>
         <p class="hero-desc" id="heroDesc"></p>
-        <div class="hero-tags" id="heroTags"></div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="assets/resume-parkjaeho.pdf" target="_blank" rel="noopener">이력서 PDF</a>
+          <a class="btn btn-secondary" href="about.html#contact">연락하기</a>
+        </div>
       </div>
-
-      <section class="glass hero-cal" data-reveal style="--i:1" aria-labelledby="mTitle">
-        <div class="hc-head">
-          <h2 id="mTitle"></h2>
-          <div class="hc-nav">
-            <button class="btn btn-ghost btn-icon btn-sm" type="button" id="mPrev" aria-label="이전 달"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-            <button class="btn btn-ghost btn-icon btn-sm" type="button" id="mNext" aria-label="다음 달"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
-          </div>
-        </div>
-        <div class="mcal hc-grid" id="mcal" role="grid" aria-label="월간 달력"></div>
-      </section>
-
-      <section class="glass hero-today" data-reveal style="--i:2" aria-labelledby="todayTitle">
-        <div class="hc-head">
-          <h2 id="todayTitle">오늘의 일정</h2>
-          <a class="card-link" id="todayMore" href="calendar.html">더보기 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        </div>
-        <ol class="tl" id="todayEvents"></ol>
-        <div class="next-up" id="nextUp" hidden></div>
-      </section>
+      <dl class="glass hero-stats" id="heroStats" data-reveal style="--i:1"></dl>
     </section>
 
-    <!-- 병원 인증평가 강조 -->
+    <!-- 2. 병원 인증평가 강조 -->
     <section class="card accr" id="accr" data-reveal aria-labelledby="acTitle"></section>
 
-    <!-- 2행: 요약 카드 5개 -->
-    <div class="sum-row">
-      <a class="card sum-card" href="career.html" data-reveal>
-        <div class="sum-head"><span class="sum-ic" style="--c:#5B5FEF"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>경력 요약</div>
-        <b class="sum-val" id="sCareer"></b>
-        <p class="sum-sub" id="sCareerSub"></p>
-        <svg class="sum-art" viewBox="0 0 40 32" aria-hidden="true"><rect x="2" y="20" width="8" height="12" rx="2"/><rect x="16" y="12" width="8" height="20" rx="2"/><rect x="30" y="2" width="8" height="30" rx="2"/></svg>
-      </a>
-      <a class="card sum-card" href="about.html#certs" data-reveal style="--i:1">
-        <div class="sum-head"><span class="sum-ic" style="--c:#7C5CFA"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>보유 자격증</div>
-        <b class="sum-val" id="sCert"></b>
-        <p class="sum-sub" id="sCertSub"></p>
-        <svg class="sum-art" viewBox="0 0 32 36" aria-hidden="true"><rect x="2" y="2" width="28" height="32" rx="5"/><path d="M9 13h14M9 19h14M9 25h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
-      </a>
-      <a class="card sum-card" href="about.html#competencies" data-reveal style="--i:2">
-        <div class="sum-head"><span class="sum-ic" style="--c:#F79009"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>핵심 역량</div>
-        <b class="sum-val sum-val-sm">인증평가 · 인사총무</b>
-        <p class="sum-sub">회계까지 아우르는 병원 행정 실무</p>
-        <svg class="sum-art" viewBox="0 0 40 30" aria-hidden="true"><circle cx="13" cy="8" r="6"/><path d="M2 28c1-6 5-9 11-9s10 3 11 9z"/><circle cx="29" cy="10" r="5"/><path d="M26 18c6 0 11 2 12 10H27"/></svg>
-      </a>
-      <section class="card sum-list" data-reveal style="--i:3" aria-labelledby="nTitle">
-        <div class="card-head"><h2 class="card-title" id="nTitle">최근 메모</h2><a class="card-link" href="memo.html">더보기 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-        <div id="noteList"></div>
-      </section>
-      <section class="card sum-list" data-reveal style="--i:4" aria-labelledby="tTitle">
-        <div class="card-head"><h2 class="card-title" id="tTitle">할 일 목록</h2><a class="card-link" href="tasks.html">더보기 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-        <ul class="row-list" id="taskList"></ul>
-        <form class="quick-add" id="taskForm" autocomplete="off">
-          <input class="input" id="taskInput" maxlength="200" placeholder="오늘 할 일 추가" aria-label="오늘 할 일 추가" enterkeyhint="done">
-          <button class="btn btn-primary btn-icon" type="submit" aria-label="추가"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-        </form>
-      </section>
-    </div>
+    <!-- 3. 주요 경력 -->
+    <section class="home-sec" aria-labelledby="crTitle">
+      <div class="section-head"><h2 class="section-title" id="crTitle">주요 경력</h2><a class="card-link" href="career.html">전체 보기 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+      <div class="card home-career" data-reveal><div class="career-brief" id="homeCareer"></div></div>
+    </section>
 
-    <!-- 대표 프로젝트 -->
-    <section class="pf-sec" id="project" aria-label="대표 프로젝트"></section>
+    <!-- 4. 대표 프로젝트 -->
+    <section class="home-sec" aria-labelledby="pjTitle">
+      <div class="section-head"><h2 class="section-title" id="pjTitle">프로젝트</h2></div>
+      <div id="project"></div>
+    </section>
 
-    <!-- 3행: 날씨 · 주요 경력 · 다가오는 일정 -->
-    <div class="row3">
-      <section class="card weather" id="weather" data-reveal aria-labelledby="wTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="wTitle"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v2M5.2 5.2l1.4 1.4M2 12h2M17.4 6.6l1.4-1.4"/><path d="M15.9 9.6A4.5 4.5 0 0 0 7.6 11"/><path d="M17 20H8a4 4 0 1 1 .8-7.9A5 5 0 0 1 18.5 14 3 3 0 0 1 17 20z"/></svg>날씨</h2>
-          <div class="w-ctl">
-            <select class="select select-sm" id="wRegion" aria-label="지역 선택"></select>
-            <button class="btn btn-ghost btn-icon btn-sm" type="button" id="wLocate" aria-label="현재 위치로" title="현재 위치로"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg></button>
-            <button class="btn btn-ghost btn-icon btn-sm" type="button" id="wRefresh" aria-label="새로고침" title="새로고침"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
-          </div>
-        </div>
-        <div id="wBody" aria-live="polite"></div>
-      </section>
-
-      <section class="card" data-reveal style="--i:1" aria-labelledby="crTitle">
-        <div class="card-head"><h2 class="card-title" id="crTitle"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>주요 경력</h2><a class="card-link" href="career.html">전체 보기 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-        <div class="career-mini" id="careerMini"></div>
-      </section>
-
-      <section class="card" data-reveal style="--i:2" aria-labelledby="upTitle">
-        <div class="card-head"><h2 class="card-title" id="upTitle"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span id="upTitleText">다가오는 일정</span></h2><a class="card-link" href="calendar.html?new=1">+ 일정</a></div>
-        <div id="upList"></div>
-        <div class="pc-actions" style="margin-top:14px">
-          <button class="btn btn-secondary btn-sm" type="button" data-new-note><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>새 메모</button>
-          <a class="btn btn-secondary btn-sm" href="resume.html"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>이력서 PDF</a>
-        </div>
-      </section>
-    </div>
+    <!-- 5. 연락처 -->
+    <section class="card home-contact" data-reveal aria-labelledby="ctTitle">
+      <div><h2 id="ctTitle">연락처</h2><a id="homeMail"></a></div>
+      <a class="btn btn-primary" href="about.html#contact">연락하기</a>
+    </section>
   </div>
 </main>
 <script src="assets/js/schedule.js?v=2"></script>
-<script src="assets/js/app.js?v=7"></script>
+<script src="assets/js/app.js?v=8"></script>
 <script src="assets/js/profile.js?v=11"></script>
-<script src="assets/js/holidays.js?v=4"></script>
-<script src="assets/js/pages/home.js?v=9"></script>
+<script src="assets/js/pages/home.js?v=10"></script>
 </body>
 </html>

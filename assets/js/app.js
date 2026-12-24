@@ -434,9 +434,10 @@
     { group: '포트폴리오', items: [
       { id: 'home', href: 'index.html', label: '홈', icon: 'home' },
       { id: 'about', href: 'about.html', label: '프로필', icon: 'user' },
-      { id: 'career', href: 'career.html', label: '경력', icon: 'briefcase' }
+      { id: 'career', href: 'career.html', label: '경력', icon: 'briefcase' },
+      { id: 'resume', href: 'resume.html', label: '이력서', icon: 'fileText' }
     ] },
-    { group: '워크스페이스', items: [
+    { group: '개인 도구', items: [
       { id: 'memo', href: 'memo.html', label: '메모', icon: 'note' },
       { id: 'tasks', href: 'tasks.html', label: '할 일', icon: 'tasks' },
       { id: 'calendar', href: 'calendar.html', label: '캘린더', icon: 'calendar' }
@@ -448,7 +449,9 @@
   function buildShell() {
     const page = document.body.dataset.page;
     const cur = ALL_NAV.find(n => n.id === page);
-    const link = n => `<a class="sb-link" href="${n.href}" ${n.id === page || (n.id === 'career' && page === 'resume') ? 'aria-current="page"' : ''} data-nav="${n.id}">${icon(n.icon)}<span>${n.label}</span>${n.id === 'tasks' ? '<span class="count" data-count="' + n.id + '"></span>' : ''}</a>`;
+    const isPortfolio = NAV[0].items.some(n => n.id === page);   // 방문자가 보는 페이지: 시계·날씨·알림을 숨김
+    document.body.classList.toggle('is-portfolio', isPortfolio);
+    const link = n => `<a class="sb-link" href="${n.href}" ${n.id === page ? 'aria-current="page"' : ''} data-nav="${n.id}">${icon(n.icon)}<span>${n.label}</span>${n.id === 'tasks' ? '<span class="count" data-count="' + n.id + '"></span>' : ''}</a>`;
 
     const sb = document.createElement('nav');
     sb.className = 'sidebar';
@@ -458,9 +461,9 @@
       <button class="btn btn-ghost btn-icon btn-sm sb-close" type="button" id="sbClose" aria-label="메뉴 닫기">${icon('x')}</button>
       <a class="sb-brand" href="index.html" aria-label="홈으로">
         <span class="sb-logo">JH</span>
-        <b>박재호</b><small>Portfolio &amp; Dashboard</small>
+        <b>박재호</b><small>Portfolio</small>
       </a>
-      ${NAV.map(g => g.items.map(link).join('')).join('<div class="sb-divider" role="separator"></div>')}
+      ${NAV.map(g => g.items.map(link).join('')).join(`<div class="sb-divider" role="separator"></div><p class="sb-group">${NAV[1].group}</p>`)}
       ${link(SETTINGS_NAV)}
       <div class="sb-foot">
         <button class="sb-help" type="button" data-open-palette>
@@ -476,7 +479,7 @@
       <button class="btn btn-ghost btn-icon tb-menu" type="button" id="menuBtn" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button>
       <div class="tb-info">
         <time class="tb-clock" id="tbClock" aria-label="현재 날짜와 시간"></time>
-        <a class="tb-weather" id="tbWeather" href="index.html#weather" aria-label="날씨"></a>
+        <a class="tb-weather" id="tbWeather" href="settings.html" aria-label="날씨"></a>
       </div>
       <div class="tb-actions">
         <button class="tb-search" type="button" data-open-palette aria-label="검색 및 명령 (${MOD}+K)">${icon('search')}<span>찾고 싶은 내용을 입력하세요…</span><kbd class="kbd-hint">${MOD} K</kbd></button>
@@ -488,9 +491,9 @@
     const bn = document.createElement('nav');
     bn.className = 'bottom-nav';
     bn.setAttribute('aria-label', '빠른 메뉴');
-    const bnItems = [ALL_NAV[0], ALL_NAV[3], ALL_NAV[4], ALL_NAV[5]];
+    const bnItems = isPortfolio ? NAV[0].items : [NAV[0].items[0], ...NAV[1].items];
     bn.innerHTML = bnItems.map(n => `<a class="bn-link" href="${n.href}" ${n.id === page ? 'aria-current="page"' : ''}>${icon(n.icon)}<span>${n.label}</span></a>`).join('') +
-      `<button class="bn-link" type="button" id="bnMore" ${['about', 'career', 'settings'].includes(page) ? 'aria-current="page"' : ''}>${icon('menu')}<span>전체</span></button>`;
+      `<button class="bn-link" type="button" id="bnMore" ${page === 'settings' ? 'aria-current="page"' : ''}>${icon('menu')}<span>전체</span></button>`;
 
     const scrim = document.createElement('div');
     scrim.className = 'scrim';
@@ -760,8 +763,7 @@
       { group: '작업', icon: 'wallet', label: '지출 기록하기', run: () => go('calendar.html?view=exp') },
       { group: '작업', icon: 'calendar', label: '캘린더: 오늘로 이동', run: () => go('calendar.html?date=' + ymd(new Date())) },
       { group: '작업', icon: 'download', label: '전체 데이터 백업', run: () => go('settings.html#backup') },
-      { group: '작업', icon: 'fileText', label: '이력서 PDF 내려받기', run: () => go('resume.html') },
-      { group: '작업', icon: 'wSun', label: '날씨 보기', run: () => go('index.html#weather') },
+      { group: '작업', icon: 'wSun', label: '날씨 지역 바꾸기', run: () => go('settings.html') },
       { group: '테마', icon: 'sun', label: '라이트 모드', run: () => Theme.set('light') },
       { group: '테마', icon: 'moon', label: '다크 모드', run: () => Theme.set('dark') },
       { group: '테마', icon: 'monitor', label: '시스템 설정 따르기', run: () => Theme.set('system') },

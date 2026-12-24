@@ -508,3 +508,6 @@ html.reduce-motion [data-reveal] { opacity: 1; transform: none; }
   .main { margin: 0; padding: 0; }
 }
 .input:disabled, .select:disabled, .textarea:disabled { opacity: .5; cursor: not-allowed; }
+
+.sb-group { padding: 4px 14px 6px; font-size: 12px; font-weight: 600; color: var(--text-3); }
+.is-portfolio .tb-info, .is-portfolio #bellBtn { display: none; }
