@@ -307,6 +307,41 @@
   };
   const fmtTime = t => { if (!t) return '종일'; const [h, m] = t.split(':').map(Number); return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${pad(m)}`; };
 
+  /* 일정 시간 표시: '오전 8:00 – 오후 8:00' */
+  const fmtSpan = e => fmtTime(e.time) + (e.time && e.timeEnd ? ' – ' + fmtTime(e.timeEnd) : '');
+
+  /* 기본 일정 · 할 일(schedule.js)을 항목마다 한 번만 넣기 + 예전 지출 자료 한 번 비우기 */
+  const isSeedTask = t => String(t.id || '').startsWith('sc-');
+  (function prepareData() {
+    try {
+      if (!localStorage.getItem('expenses-cleared-v1')) {
+        const old = Store.get('ncal-spend-expenses', null);
+        // 직접 입력한 지출이 있었다면 화면에서만 비우고 원본은 따로 보관
+        if (Array.isArray(old) && old.some(x => x && !x.sample)) localStorage.setItem('ncal-spend-expenses-old', JSON.stringify(old));
+        localStorage.setItem('ncal-spend-expenses', '[]');
+        localStorage.setItem('ncal-merged-v1', '1');
+        localStorage.setItem('expenses-cleared-v1', '1');
+      }
+      const S = window.SCHEDULE;
+      if (!S) return;
+      const saved = Store.get('schedule-seeded', []), seen = new Set(Array.isArray(saved) ? saved : []), before = seen.size;
+      const newEv = (S.events || []).filter(e => !seen.has(e.id));
+      if (newEv.length) {
+        const cur = Store.get('ncal-events', []), list = Array.isArray(cur) ? cur : [], ids = new Set(list.map(e => e && e.id));
+        localStorage.setItem('ncal-events', JSON.stringify(list.concat(newEv.filter(e => !ids.has(e.id)))));
+        newEv.forEach(e => seen.add(e.id));
+      }
+      for (const [k, items] of Object.entries(S.tasks || {})) {
+        const add = items.filter(t => !seen.has(t.id));
+        if (!add.length) continue;
+        const list = Tasks.read(k), ids = new Set(list.map(t => t.id));
+        localStorage.setItem('memo:' + k, JSON.stringify(list.concat(add.filter(t => !ids.has(t.id)))));
+        add.forEach(t => seen.add(t.id));
+      }
+      if (seen.size !== before) localStorage.setItem('schedule-seeded', JSON.stringify([...seen]));
+    } catch (e) {}
+  })();
+
   /* ---------- 날씨 (Open-Meteo, API 키 없음) ---------- */
   const REGIONS = [
     ['seoul', '서울', 37.5665, 126.978], ['incheon', '인천', 37.4563, 126.7052], ['suwon', '수원', 37.2636, 127.0286],
@@ -520,7 +555,7 @@
     const tomorrow = up.filter(x => x.k !== tk);
     const left = Tasks.read(tk).filter(t => !t.done);
     const bk = Store.get('memo-backup-info', {}) || {};
-    const hasData = Notes.all().length || Tasks.keys().length;
+    const hasData = Notes.all().length || Tasks.keys().some(k => Tasks.read(k.slice(5)).some(t => !isSeedTask(t)));
     const needBackup = Settings.get().backupReminder && hasData && (!bk.lastExport || Date.now() - bk.lastExport > 7 * 864e5);
     return { today, tomorrow, left, needBackup };
   }
@@ -535,7 +570,7 @@
   let pop;
   function renderPop() {
     const { today, tomorrow, left, needBackup } = notifItems(), s = Settings.get();
-    const evRow = x => `<a class="np-item" href="calendar.html?date=${x.k}" style="--c:${Events.cat(x.e.cal).c}"><i class="dot"></i><span><b>${esc(x.e.title)}</b><small>${fmtTime(x.e.time)}${x.e.repeat ? ' · ' + Events.repeatName(x.e.repeat) : ''} · ${esc(Events.cat(x.e.cal).name)}</small></span></a>`;
+    const evRow = x => `<a class="np-item" href="calendar.html?date=${x.k}" style="--c:${Events.cat(x.e.cal).c}"><i class="dot"></i><span><b>${esc(x.e.title)}</b><small>${fmtSpan(x.e)}${x.e.repeat ? ' · ' + Events.repeatName(x.e.repeat) : ''} · ${esc(Events.cat(x.e.cal).name)}</small></span></a>`;
     const perm = 'Notification' in window ? Notification.permission : 'unsupported';
     pop.innerHTML = `
       <div class="np-head"><b>알림</b><a class="card-link" href="calendar.html">캘린더 ${icon('chevR', 'ico-sm')}</a></div>
@@ -845,7 +880,7 @@
 
   /* ---------- 공개 API ---------- */
   const App = window.App = {
-    icon, ICONS, $, $$, esc, pad, ymd, parseYmd, fmtDay, fmtFull, fmtStamp, fmtTime, relTime, uid, won, DOW, MOD, isEditable,
+    icon, ICONS, $, $$, esc, pad, ymd, parseYmd, fmtDay, fmtFull, fmtStamp, fmtTime, fmtSpan, isSeedTask, relTime, uid, won, DOW, MOD, isEditable,
     Store, Settings, Notes, Tasks, Events, Theme, Weather,
     md, mdStrip,
     toast, openModal, closeModal, makeModal, confirm: confirmBox, choose: chooseBox, openPalette, openShortcuts, reveal, go, newNote, updateCounts, setNotify,

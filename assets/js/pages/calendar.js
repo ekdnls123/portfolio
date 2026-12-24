@@ -1,9 +1,9 @@
 /* =====================================================================
    캘린더: 월 · 연 · 지출 보기 / 일정 추가·수정·삭제 / 날짜별 일정·할 일·연결된 메모 / 지출 기록·그래프 / 백업
    저장 키 (예전 캘린더와 동일 → 기존 데이터 그대로 사용)
-     ncal-events          [{ id, title, start, end, time, cal, memo, img }]
+     ncal-events          [{ id, title, start, end, time, timeEnd, cal, memo, img }]
      ncal-hidden          [숨긴 분류 id]
-     ncal-spend-expenses  [{ id, date, amount, cat, memo, sample? }]
+     ncal-spend-expenses  [{ id, date, amount, cat, memo }]
      memo:YYYY-MM-DD      할 일 (할 일 화면과 공유)
      notes:v1             메모 (date 가 있으면 그 날짜에 표시)
    주소: calendar.html?date=YYYY-MM-DD / ?view=exp|year / ?new=1
@@ -35,13 +35,12 @@
   const cleanX = x => {
     if (!x || typeof x !== 'object' || !reDate.test(x.date || '') || !(+x.amount > 0)) return null;
     const o = { id: x.id ?? Date.now() + Math.random(), date: x.date, amount: Math.round(+x.amount), cat: XCATS.some(c => c.id === x.cat) ? x.cat : 'etc', memo: typeof x.memo === 'string' ? x.memo.slice(0, 100) : '' };
-    if (x.sample) o.sample = true;
     return o;
   };
   const cleanEv = e => {
     if (!e || typeof e !== 'object' || typeof e.title !== 'string' || !reDate.test(e.start || '')) return null;
     const end = reDate.test(e.end || '') && e.end >= e.start ? e.end : e.start;
-    const o = { id: e.id ?? Date.now() + Math.random(), title: e.title.slice(0, 200), start: e.start, end, time: /^\d{2}:\d{2}$/.test(e.time || '') ? e.time : '', cal: CALS.some(c => c.id === e.cal) ? e.cal : 'my', memo: typeof e.memo === 'string' ? e.memo : '', img: typeof e.img === 'string' && /^data:image\//.test(e.img) ? e.img : '' };
+    const o = { id: e.id ?? Date.now() + Math.random(), title: e.title.slice(0, 200), start: e.start, end, time: /^\d{2}:\d{2}$/.test(e.time || '') ? e.time : '', timeEnd: /^\d{2}:\d{2}$/.test(e.timeEnd || '') ? e.timeEnd : '', cal: CALS.some(c => c.id === e.cal) ? e.cal : 'my', memo: typeof e.memo === 'string' ? e.memo : '', img: typeof e.img === 'string' && /^data:image\//.test(e.img) ? e.img : '' };
     if (Events.REPEATS.some(r => r.id && r.id === e.repeat)) {
       o.repeat = e.repeat;
       if (reDate.test(e.until || '') && e.until >= e.start) o.until = e.until;
@@ -50,35 +49,6 @@
     return o;
   };
 
-  // 샘플 지출 (예전 지출 캘린더와 같은 방식: 저장된 기록이 없을 때만, 한 번에 지울 수 있음)
-  const SEED = [
-    { id: 9001, date: '2026-11-02', amount: 5500, cat: 'food', memo: '구내식당 점심', sample: true },
-    { id: 9002, date: '2026-11-03', amount: 18000, cat: 'learn', memo: '직무교육 교재', sample: true },
-    { id: 9003, date: '2026-11-04', amount: 1500, cat: 'trans', memo: '출장 버스', sample: true },
-    { id: 9004, date: '2026-11-05', amount: 4800, cat: 'food', memo: '회의 간식', sample: true },
-    { id: 9005, date: '2026-11-06', amount: 12000, cat: 'shop', memo: 'USB 메모리 (사무용품)', sample: true }
-  ];
-  const SEED_IDS = new Set(SEED.map(x => x.id));
-  const isSample = x => x.sample || SEED_IDS.has(x.id);
-  function makeSample() {
-    let s = 20260601;
-    const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return s / 0x7fffffff; };
-    const MEMO = { food: ['구내식당 점심', '팀 회식', '야근 식대', '간식·다과', '회의 도시락'], trans: ['출장 버스', '출장 택시', 'KTX 출장', '주차비'], shop: ['A4 용지', '토너 교체', '문구류', '사무용 소모품'], cult: ['직원 생일 선물', '경조사비', '체육대회 비용', '명절 선물'], life: ['사무실 전기요금', '관리비', '인터넷 요금', '복합기 임대료'], learn: ['직무교육 수강료', '외부 교육 교재', '자격증 응시료'], etc: ['채용 공고 비용', '건강검진', '수수료'] };
-    const AMT = { food: [4000, 25000], trans: [1200, 15000], shop: [10000, 70000], cult: [5000, 30000], life: [3000, 60000], learn: [8000, 80000], etc: [3000, 50000] };
-    const cats = Object.keys(MEMO), out = [];
-    let id = 5000;
-    for (let back = 6; back >= 0; back--) {
-      const first = new Date(today.getFullYear(), today.getMonth() - back, 1), yy = first.getFullYear(), mo = first.getMonth() + 1;
-      const last = back === 0 ? today.getDate() : new Date(yy, mo, 0).getDate();
-      const n = back === 0 ? Math.max(3, Math.round(last * 0.8)) : 18 + Math.floor(rnd() * 10);
-      for (let i = 0; i < n; i++) {
-        const cat = cats[Math.floor(rnd() * cats.length)], dd = 1 + Math.floor(rnd() * last), [lo, hi] = AMT[cat];
-        out.push({ id: id++, date: `${yy}-${App.pad(mo)}-${App.pad(dd)}`, amount: Math.round((lo + rnd() * (hi - lo)) / 100) * 100, cat, memo: MEMO[cat][Math.floor(rnd() * MEMO[cat].length)], sample: true });
-      }
-    }
-    return out;
-  }
-
   let events, hidden, xpenses;
   function loadData() {
     const ev = Store.get('ncal-events', []);
@@ -86,7 +56,7 @@
     const hd = Store.get('ncal-hidden', []);
     hidden = Array.isArray(hd) ? hd.filter(h => typeof h === 'string') : [];
     const xs = Store.get('ncal-spend-expenses', null);
-    xpenses = Array.isArray(xs) ? xs.map(cleanX).filter(Boolean) : [...SEED.map(x => ({ ...x })), ...makeSample()];
+    xpenses = Array.isArray(xs) ? xs.map(cleanX).filter(Boolean) : [];
   }
   loadData();
   // 예전 calendar.html 의 지출(ncal-expenses)을 한 번만 합침 (예전 자동 샘플 3건 제외, 원본은 보관)
@@ -187,7 +157,7 @@
     $('#daySub').textContent = [k === todayK ? '오늘' : '', h, sel.getFullYear() !== today.getFullYear() ? sel.getFullYear() + '년' : ''].filter(Boolean).join(' · ') || ' ';
     const evs = eventsOn(k);
     $('#dayEvents').innerHTML = evs.length
-      ? evs.map(e => `<button class="ag-item" type="button" data-id="${esc(e.id)}" style="--c:${calOf(e.cal).c}"><i class="bar"></i><span style="min-width:0;flex:1"><b>${esc(e.title)}</b><small>${e.time || '종일'}${e.end !== e.start && !e.repeat ? ` · ~${+e.end.slice(5, 7)}/${+e.end.slice(8)}` : ''}${e.repeat ? ' · ↻ ' + Events.repeatName(e.repeat) : ''} · ${esc(calOf(e.cal).name)}${e.memo ? ' · ' + esc(e.memo.slice(0, 40)) : ''}</small></span>${e.img ? `<span class="img-ic">${icon('image', 'ico-sm')}</span>` : ''}</button>`).join('')
+      ? evs.map(e => `<button class="ag-item" type="button" data-id="${esc(e.id)}" style="--c:${calOf(e.cal).c}"><i class="bar"></i><span style="min-width:0;flex:1"><b>${esc(e.title)}</b><small>${App.fmtSpan(e)}${e.end !== e.start && !e.repeat ? ` · ~${+e.end.slice(5, 7)}/${+e.end.slice(8)}` : ''}${e.repeat ? ' · ↻ ' + Events.repeatName(e.repeat) : ''} · ${esc(calOf(e.cal).name)}${e.memo ? ' · ' + esc(e.memo.slice(0, 40)) : ''}</small></span>${e.img ? `<span class="img-ic">${icon('image', 'ico-sm')}</span>` : ''}</button>`).join('')
       : `<p class="ag-empty">${query ? '검색어에 맞는 일정이 없어요.' : '일정이 없어요. + 를 눌러 추가하세요.'}</p>`;
 
     // 할 일
@@ -250,7 +220,7 @@
     const listHtml = Object.keys(groups).sort((a, b) => a < b ? 1 : -1).map(dk => {
       const xs = groups[dk], sum = xs.reduce((s, x) => s + x.amount, 0), dd = new Date(y, m, +dk.slice(8));
       return `<div class="grp"><span>${dd.getMonth() + 1}/${dd.getDate()} (${DOW[dd.getDay()]})</span><span>${won(sum)}</span></div>` +
-        xs.map(x => `<div class="x-item" data-id="${esc(x.id)}" role="button" tabindex="0"><i style="background:${xcatOf(x.cat).c}"></i><div class="x-main"><b>${esc(x.memo || xcatOf(x.cat).name)}</b><small>${esc(xcatOf(x.cat).name)}${isSample(x) ? ' · 샘플' : ''}</small></div><strong>-${won(x.amount)}</strong><button class="btn btn-ghost btn-icon btn-sm" type="button" data-del="${esc(x.id)}" aria-label="삭제">${icon('x', 'ico-sm')}</button></div>`).join('');
+        xs.map(x => `<div class="x-item" data-id="${esc(x.id)}" role="button" tabindex="0"><i style="background:${xcatOf(x.cat).c}"></i><div class="x-main"><b>${esc(x.memo || xcatOf(x.cat).name)}</b><small>${esc(xcatOf(x.cat).name)}</small></div><strong>-${won(x.amount)}</strong><button class="btn btn-ghost btn-icon btn-sm" type="button" data-del="${esc(x.id)}" aria-label="삭제">${icon('x', 'ico-sm')}</button></div>`).join('');
     }).join('');
     const top = sums[0];
     $('#xpBody').innerHTML = `
@@ -325,7 +295,7 @@
     const amount = Math.round(+$('#xAmt').value);
     if (!(amount > 0)) { $('#xAmt').focus(); return; }
     const o = { amount, date: parseYmd($('#xDate').value) ? $('#xDate').value : todayK, cat: $('#xCat').value, memo: $('#xMemo').value.trim().slice(0, 100) };
-    if (editingX) { Object.assign(editingX, o); delete editingX.sample; } else xpenses.push({ id: Date.now(), ...o });
+    if (editingX) { Object.assign(editingX, o); } else xpenses.push({ id: Date.now(), ...o });
     if (!saveX()) return;
     App.closeModal($('#xModal')); render(); toast(editingX ? '수정했어요' : '기록했어요', 'success', 1400);
   });
@@ -347,6 +317,7 @@
     $('#fStart').value = e ? e.start : (date || ymd(sel));
     $('#fEnd').value = e ? e.end : (date || ymd(sel));
     $('#fTime').value = e ? e.time || '' : '';
+    $('#fTimeEnd').value = e ? e.timeEnd || '' : '';
     $('#fCal').value = e ? e.cal : 'my';
     $('#fMemo').value = e ? e.memo || '' : '';
     $('#fRepeat').value = e ? e.repeat || '' : '';
@@ -366,7 +337,9 @@
     const s = parseYmd($('#fStart').value) ? $('#fStart').value : ymd(sel);
     let en = parseYmd($('#fEnd').value) ? $('#fEnd').value : s;
     if (en < s) en = s;
-    const o = { title: title.slice(0, 200), start: s, end: en, time: $('#fTime').value, cal: $('#fCal').value, memo: $('#fMemo').value, img: pendingImg || '' };
+    const t1 = $('#fTime').value, t2 = t1 ? $('#fTimeEnd').value : '';
+    if (t2 && s === en && t2 <= t1) { toast('종료 시간은 시작 시간보다 늦어야 해요.', 'error', 3000); $('#fTimeEnd').focus(); return; }
+    const o = { title: title.slice(0, 200), start: s, end: en, time: t1, timeEnd: t2, cal: $('#fCal').value, memo: $('#fMemo').value, img: pendingImg || '' };
     const rep = $('#fRepeat').value, until = $('#fUntil').value;
     const wasEdit = !!editing;
     const target = editing || { id: Date.now() };
@@ -544,16 +517,6 @@
       saveX(); saveEvents(); render();
       toast(`복원 완료: 지출 ${ne}건, 일정 ${nv}건 추가 (중복은 건너뜀)`, 'success', 3500);
     } catch (err) { toast('백업 파일을 읽을 수 없어요. 이 앱에서 만든 .json 파일인지 확인해 주세요.', 'error', 4000); }
-  });
-  $('#bkSample').addEventListener('click', async () => {
-    if (!(await App.confirm({ title: '샘플 지출을 다시 넣을까요?', message: '기존 샘플을 지우고 최근 7개월 샘플을 새로 넣어요. 직접 입력한 지출은 그대로 남아요.', ok: '넣기' }))) return;
-    xpenses = [...xpenses.filter(x => !isSample(x)), ...makeSample()]; saveX(); render(); toast('샘플을 넣었어요', 'success');
-  });
-  $('#bkClear').addEventListener('click', async () => {
-    const n = xpenses.filter(isSample).length;
-    if (!n) { toast('지울 샘플이 없어요'); return; }
-    if (!(await App.confirm({ title: `샘플 지출 ${n}건을 지울까요?`, message: '직접 입력한 지출은 그대로 남아요.', ok: '지우기', danger: true }))) return;
-    xpenses = xpenses.filter(x => !isSample(x)); saveX(); render(); toast('샘플 지출을 지웠어요', 'success');
   });
 
   /* ---------- 다른 탭과 동기화 ---------- */

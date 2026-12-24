@@ -45,11 +45,11 @@
   /* 데이터 현황 */
   function stats() {
     const notes = Notes.all().length;
-    const tkeys = Tasks.keys(), tasks = tkeys.reduce((n, k) => n + Tasks.read(k).length, 0);
+    const tkeys = Tasks.keys(), tasks = tkeys.reduce((n, k) => n + Tasks.read(k.slice(5)).length, 0);
     const ev = Store.get('ncal-events', []), xs = Store.get('ncal-spend-expenses', null);
     $('#dataStats').innerHTML = [
       [notes + '개', '메모'], [tasks + '개', `할 일 (${tkeys.length}일치)`],
-      [(Array.isArray(ev) ? ev.length : 0) + '개', '일정'], [Array.isArray(xs) ? xs.length + '건' : '샘플', '지출']
+      [(Array.isArray(ev) ? ev.length : 0) + '개', '일정'], [(Array.isArray(xs) ? xs.length : 0) + '건', '지출']
     ].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
     const bytes = Store.usage(), mb = bytes / 1024 / 1024;
     $('#usageText').textContent = `약 ${mb < 0.1 ? Math.ceil(bytes / 1024) + 'KB' : mb.toFixed(2) + 'MB'} 사용 중 (브라우저 한도는 보통 5MB 안팎). 사진이 많으면 빨리 차요.`;

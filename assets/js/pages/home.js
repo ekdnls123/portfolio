@@ -1,7 +1,7 @@
 /* 홈(대시보드): 인사말 히어로 · 달력(날짜 고르면 그날 일정) · 일정 타임라인 · 요약 카드 · 메모 · 할 일 · 날씨 · 주요 경력 · 다가오는 일정 */
 (function () {
   'use strict';
-  const { $, esc, icon, ymd, parseYmd, fmtDay, fmtTime, relTime, DOW, Notes, Tasks, Events, Weather, Settings, toast } = App;
+  const { $, esc, icon, ymd, parseYmd, fmtDay, fmtSpan, relTime, DOW, Notes, Tasks, Events, Weather, Settings, toast } = App;
   const P = window.PROFILE;
   let now = new Date(), todayK = ymd(now);
   let selK = todayK;
@@ -59,7 +59,7 @@
     $('#todayMore').href = 'calendar.html?date=' + selK;
     const all = Events.all(), evs = Events.on(selK, all);
     $('#todayEvents').innerHTML = evs.length
-      ? evs.slice(0, 4).map(e => `<li style="--c:${Events.cat(e.cal).c}"><a href="calendar.html?date=${selK}"><small>${fmtTime(e.time)}${e.repeat ? ' · ' + Events.repeatName(e.repeat) : ''}</small><b>${esc(e.title)}</b></a></li>`).join('') +
+      ? evs.slice(0, 4).map(e => `<li style="--c:${Events.cat(e.cal).c}"><a href="calendar.html?date=${selK}"><small>${fmtSpan(e)}${e.repeat ? ' · ' + Events.repeatName(e.repeat) : ''}</small><b>${esc(e.title)}</b></a></li>`).join('') +
         (evs.length > 4 ? `<li style="--c:var(--text-3)"><a href="calendar.html?date=${selK}"><small>그 밖에</small><b>${evs.length - 4}개 더 보기</b></a></li>` : '')
       : `<li class="tl-empty" style="padding-left:0">${isToday ? '오늘' : '이 날'} 일정이 없어요<br><a class="btn btn-secondary btn-sm" href="calendar.html?new=1&date=${selK}">${icon('plus', 'ico-sm')}일정 추가</a></li>`;
     const box = $('#nextUp');
@@ -72,7 +72,7 @@
   function renderUpcoming() {
     const list = Events.upcoming(todayK, 8).slice(0, 4);
     $('#upList').innerHTML = list.length
-      ? list.map(({ e, k }) => { const d = parseYmd(k); return `<a class="up-row" href="calendar.html?date=${k}" style="--c:${Events.cat(e.cal).c}"><span class="up-date"><b>${d.getDate()}</b><small>${k === todayK ? '오늘' : DOW[d.getDay()]}</small></span><span class="t"><b>${esc(e.title)}</b><small>${fmtTime(e.time)} · ${esc(Events.cat(e.cal).name)}${e.repeat ? ' · ' + Events.repeatName(e.repeat) : ''}</small></span><i class="bar"></i></a>`; }).join('')
+      ? list.map(({ e, k }) => { const d = parseYmd(k); return `<a class="up-row" href="calendar.html?date=${k}" style="--c:${Events.cat(e.cal).c}"><span class="up-date"><b>${d.getDate()}</b><small>${k === todayK ? '오늘' : DOW[d.getDay()]}</small></span><span class="t"><b>${esc(e.title)}</b><small>${fmtSpan(e)} · ${esc(Events.cat(e.cal).name)}${e.repeat ? ' · ' + Events.repeatName(e.repeat) : ''}</small></span><i class="bar"></i></a>`; }).join('')
       : `<p class="mini-empty">앞으로 일주일 동안 일정이 없어요.</p>`;
   }
 

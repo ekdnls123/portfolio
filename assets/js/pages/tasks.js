@@ -285,7 +285,7 @@
     const info = bkGet();
     if (!info.since) { info.since = Date.now(); bkSet(info); }
     const base = info.lastExport || info.since, days = Math.floor((Date.now() - base) / 864e5);
-    const show = Settings.get().backupReminder && days >= 7 && info.snooze !== todayYmd && memoKeys().some(k => readKey(k).length);
+    const show = Settings.get().backupReminder && days >= 7 && info.snooze !== todayYmd && memoKeys().some(k => readKey(k).some(t => !App.isSeedTask(t)));
     $('#backupNotice').hidden = !show;
     if (show) {
       const d = new Date(base);
