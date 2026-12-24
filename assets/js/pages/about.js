@@ -14,7 +14,7 @@
   $('#aIntro').innerHTML = `<p class="in-lead">${esc(P.intro.lead)}</p><dl class="in-points">${P.intro.points.map(p => `<div><dt>${esc(p.title)}</dt><dd>${esc(p.text)}</dd></div>`).join('')}</dl><p>${esc(P.intro.closing)}</p>`;
 
   $('#compGrid').innerHTML = P.competencies.map((c, i) => `
-    <article class="card comp-card card-hover" data-reveal style="--i:${i % 2}">
+    <article class="card comp-card card-hover${c.wide ? ' comp-wide' : ''}" data-reveal style="--i:${i % 2}">
       <span class="ibox">${icon(c.icon)}</span>
       <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
       <div class="chips">${c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>

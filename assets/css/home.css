@@ -167,3 +167,15 @@
 
 /* 큰 모니터: 양옆 빈 공간 줄이기 */
 @media (min-width: 1600px) { .container.home { max-width: 1480px; } .hero { grid-template-columns: minmax(0, 1fr) 340px 340px; } }
+
+/* 병원 인증평가 강조 */
+.accr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; padding: 26px 28px; margin-bottom: 16px; border-color: var(--accent); }
+.ac-kind { font-size: 13px; font-weight: 600; color: var(--accent); }
+.ac-head h2 { margin: 6px 0 8px; font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; word-break: keep-all; }
+.ac-head p:not(.ac-kind) { font-size: 15px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
+.ac-head .btn { margin-top: 16px; }
+.ac-list { display: grid; gap: 14px; }
+.ac-list li { display: flex; gap: 14px; align-items: center; }
+.ac-list b { font-size: 15px; font-weight: 700; }
+.ac-list p { font-size: 14px; line-height: 1.55; color: var(--text-2); word-break: keep-all; }
+@media (max-width: 860px) { .accr { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; } .ac-head h2 { font-size: 21px; } }

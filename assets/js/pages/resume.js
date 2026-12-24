@@ -30,7 +30,7 @@
 
     <section class="rs-sec">
       <h2>핵심 직무 역량</h2>
-      <div class="rs-comp">${P.competencies.map(c => `<div><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></div>`).join('')}</div>
+      <div class="rs-comp">${P.competencies.map(c => `<div${c.wide ? ' class="wide"' : ''}><b>${esc(c.title)}</b><span>${esc(c.desc)}</span></div>`).join('')}</div>
     </section>
 
     <section class="rs-sec">

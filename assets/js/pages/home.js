@@ -12,8 +12,8 @@
     $('#greeting').textContent = (h < 5 ? '편안한 밤 보내세요' : h < 11 ? '좋은 아침이에요' : h < 17 ? '좋은 오후예요' : h < 22 ? '좋은 저녁이에요' : '편안한 밤 보내세요') + ' · ' + App.fmtFull(new Date());
   }
   greet();
-  $('#heroDesc').textContent = '인사·총무·회계 실무와 병원 평가 대응 경험으로 조직 운영을 꼼꼼하게 뒷받침합니다.';
-  const TAGS = [['인사행정', 'hr'], ['총무', 'admin'], ['회계', 'finance'], ['평가대응', 'audit']];
+  $('#heroDesc').textContent = '병원 인증평가 준비 경험과 인사·총무·회계 실무로 조직 운영을 꼼꼼하게 뒷받침합니다.';
+  const TAGS = [['인증평가', 'audit'], ['인사행정', 'hr'], ['총무', 'admin'], ['회계', 'finance']];
   $('#heroTags').innerHTML = TAGS.map(([t, a]) => `<a class="tag-pill" href="career.html?area=${a}" title="${t} 관련 경력 보기">#${t}</a>`).join('');
 
   /* 요약 카드 (이력서 기준) */
@@ -22,6 +22,13 @@
   $('#sCareerSub').textContent = `${P.careers.length}곳의 조직에서 쌓은 실무 경험`;
   $('#sCert').textContent = certs.length + '개';
   $('#sCertSub').textContent = `최근 취득 · ${certs[0].name}`;
+
+  /* 병원 인증평가 강조 */
+  const A = P.accreditation;
+  $('#accr').innerHTML = `
+    <div class="ac-head"><p class="ac-kind">${esc(A.kind)}</p><h2 id="acTitle">${esc(A.title)}</h2><p>${esc(A.desc)}</p>
+      <a class="btn btn-primary" href="career.html?area=audit">경력에서 자세히 보기</a></div>
+    <ul class="ac-list">${A.points.map(p => `<li><span class="ibox">${icon(p.icon)}</span><div><b>${esc(p.title)}</b><p>${esc(p.text)}</p></div></li>`).join('')}</ul>`;
 
   /* 대표 프로젝트 */
   $('#project').innerHTML = P.projects.filter(p => p.featured).map(App.projectFeature).join('');

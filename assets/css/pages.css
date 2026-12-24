@@ -236,3 +236,5 @@
 .in-points dt { font-weight: 700; color: var(--accent); }
 .in-points dd { word-break: keep-all; }
 @media (max-width: 640px) { .in-points div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.comp-wide { grid-column: 1 / -1; border-color: var(--accent); }

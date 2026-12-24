@@ -105,3 +105,6 @@ ul { list-style: none; }
 .rs-in div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 1px 0; }
 .rs-in dt { font-weight: 700; color: var(--accent); }
 .rs-in dd { color: var(--ink-2); word-break: keep-all; }
+
+.rs-comp .wide { grid-column: 1 / -1; }
+.rs-comp .wide b { color: var(--accent); }
