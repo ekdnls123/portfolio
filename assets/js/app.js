@@ -874,8 +874,9 @@
     if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
     io = io || new IntersectionObserver(entries => {
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px', threshold: 0 });
+    }, { rootMargin: '0px 0px 400px 0px', threshold: 0 });
     els.forEach(el => io.observe(el));
+    setTimeout(() => els.forEach(el => el.classList.add('in')), 1200);   // 어떤 경우에도 빈칸으로 남지 않게
   }
 
   /* 대표 프로젝트 카드 (홈 · 경력 페이지 공용) */
@@ -920,5 +921,7 @@
 
   buildShell();
   // 페이지 스크립트가 내용을 그린 뒤에 등장 효과 시작
-  requestAnimationFrame(() => reveal());
+  // 페이지별 스크립트가 카드를 다 만든 뒤에 실행 (먼저 실행되면 늦게 만들어진 카드가 투명한 채로 남음)
+  if (document.readyState === 'complete') reveal();
+  else document.addEventListener('DOMContentLoaded', () => reveal());
 })();

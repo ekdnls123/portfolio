@@ -164,3 +164,6 @@
   .row3 .card { padding: 18px; }
   .w-temp { font-size: 34px; }
 }
+
+/* 큰 모니터: 양옆 빈 공간 줄이기 */
+@media (min-width: 1600px) { .container.home { max-width: 1480px; } .hero { grid-template-columns: minmax(0, 1fr) 340px 340px; } }

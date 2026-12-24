@@ -55,13 +55,22 @@
   });
   $('#mcal').addEventListener('dblclick', e => { const b = e.target.closest('button[data-k]'); if (b) location.href = 'calendar.html?date=' + b.dataset.k; });
 
+  /* 지난 일정: 최신순 (일정이 없는 카드를 비워 두지 않고 채울 때 사용) */
+  const pastEvents = all => all.filter(e => !e.repeat && (e.end || e.start) < todayK).sort((a, b) => b.start.localeCompare(a.start) || (b.time || '').localeCompare(a.time || ''));
+  const isLesson = e => /^sc-boot-\d/.test(String(e.id));   // 매주 있던 부트캠프 수업
+  const recentEvents = all => pastEvents(all).slice(0, 3);
+
   /* 고른 날짜의 일정 (기본: 오늘) */
   function renderDay() {
     const d = parseYmd(selK), isToday = selK === todayK;
     $('#todayTitle').textContent = isToday ? '오늘의 일정' : `${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW[d.getDay()]}) 일정`;
     $('#todayMore').href = 'calendar.html?date=' + selK;
     const all = Events.all(), evs = Events.on(selK, all);
-    $('#todayEvents').innerHTML = evs.length
+    const recent = isToday && !evs.length ? recentEvents(all) : [];
+    if (recent.length) $('#todayTitle').textContent = '최근 일정';
+    $('#todayEvents').innerHTML = recent.length
+      ? recent.map(e => `<li style="--c:${Events.cat(e.cal).c}"><a href="calendar.html?date=${e.start}"><small>${fmtDay(parseYmd(e.start))}${e.time ? ' · ' + fmtSpan(e) : ''}</small><b>${esc(e.title)}</b></a></li>`).join('')
+      : evs.length
       ? evs.slice(0, 4).map(e => `<li style="--c:${Events.cat(e.cal).c}"><a href="calendar.html?date=${selK}"><small>${fmtSpan(e)}${e.repeat ? ' · ' + Events.repeatName(e.repeat) : ''}</small><b>${esc(e.title)}</b></a></li>`).join('') +
         (evs.length > 4 ? `<li style="--c:var(--text-3)"><a href="calendar.html?date=${selK}"><small>그 밖에</small><b>${evs.length - 4}개 더 보기</b></a></li>` : '')
       : `<li class="tl-empty" style="padding-left:0">${isToday ? '오늘' : '이 날'} 일정이 없어요<br><a class="btn btn-secondary btn-sm" href="calendar.html?new=1&date=${selK}">${icon('plus', 'ico-sm')}일정 추가</a></li>`;
@@ -74,6 +83,13 @@
   /* 다가오는 일정 (7일) */
   function renderUpcoming() {
     const list = Events.upcoming(todayK, 8).slice(0, 4);
+    const all = Events.all(), shown = Events.on(todayK, all).length ? [] : recentEvents(all).map(e => e.id);
+    const past = list.length ? [] : pastEvents(all).filter(e => !isLesson(e) && !shown.includes(e.id)).slice(0, 4);
+    $('#upTitleText').textContent = past.length ? '지난 주요 일정' : '다가오는 일정';
+    if (past.length) {
+      $('#upList').innerHTML = past.map(e => { const d = parseYmd(e.start); return `<a class="up-row" href="calendar.html?date=${e.start}" style="--c:${Events.cat(e.cal).c}"><span class="up-date"><b>${d.getDate()}</b><small>${d.getMonth() + 1}월</small></span><span class="t"><b>${esc(e.title)}</b><small>${esc(e.memo || fmtSpan(e))}</small></span><i class="bar"></i></a>`; }).join('');
+      return;
+    }
     $('#upList').innerHTML = list.length
       ? list.map(({ e, k }) => { const d = parseYmd(k); return `<a class="up-row" href="calendar.html?date=${k}" style="--c:${Events.cat(e.cal).c}"><span class="up-date"><b>${d.getDate()}</b><small>${k === todayK ? '오늘' : DOW[d.getDay()]}</small></span><span class="t"><b>${esc(e.title)}</b><small>${fmtSpan(e)} · ${esc(Events.cat(e.cal).name)}${e.repeat ? ' · ' + Events.repeatName(e.repeat) : ''}</small></span><i class="bar"></i></a>`; }).join('')
       : `<p class="mini-empty">앞으로 일주일 동안 일정이 없어요.</p>`;
