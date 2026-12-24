@@ -82,17 +82,18 @@ ul { list-style: none; }
   .rs-bar, .rs-foot { display: none; }
   .rs-comp { grid-template-columns: repeat(2, 1fr); }
   .rs-hl { break-inside: avoid; padding: 3px 10px; gap: 1px; margin-top: 2px; }
-  .paper { font-size: 8.7pt; line-height: 1.4; }
+  .paper { font-size: 9.1pt; line-height: 1.4; }
   .rs-sec { margin-top: 7px; }
   .rs-sec h2 { padding-bottom: 2px; margin-bottom: 4px; }
   .rs-comp { gap: 3px 8px; }
   .rs-comp div { padding: 3px 9px; }
-  .rs-comp span { font-size: 8.3pt; line-height: 1.4; }
+  .rs-comp span { font-size: 8.7pt; line-height: 1.4; }
   .rs-job { padding: 3px 0 4px; break-inside: avoid; }
   .rs-duty { margin-top: 2px; }
-  .rs-duty li { font-size: 8.6pt; }
-  .rs-hl p { font-size: 8.4pt; }
-  .paper { width: 210mm; min-height: 0; box-shadow: none; border-radius: 0; margin: 0; padding: 0 14mm; }
+  .rs-duty li { font-size: 9.0pt; }
+  .rs-hl p { font-size: 8.8pt; }
+  .rs-table, .rs-temp { font-size: 9.1pt; }
+  .paper { width: 210mm; min-height: 0; box-shadow: none; border-radius: 0; margin: 0; padding: 0 13mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
