@@ -214,7 +214,7 @@
 
   /* ---------- 메모(노트) 데이터 ---------- */
   const NOTE_CATS = [
-    { id: 'work', name: '업무', c: '#5B5FEF' },
+    { id: 'work', name: '업무', c: '#3D63C9' },
     { id: 'meeting', name: '회의', c: '#2E90FA' },
     { id: 'idea', name: '아이디어', c: '#F79009' },
     { id: 'study', name: '학습', c: '#12B76A' },
@@ -257,7 +257,7 @@
   };
   /* 일정 (ncal-events, 캘린더와 같은 형식) */
   const EVENT_CATS = [
-    { id: 'my', name: '개인', c: '#5B5FEF' }, { id: 'work', name: '업무', c: '#2E90FA' },
+    { id: 'my', name: '개인', c: '#3D63C9' }, { id: 'work', name: '업무', c: '#2E90FA' },
     { id: 'study', name: '학습', c: '#F79009' }, { id: 'health', name: '건강', c: '#12B76A' },
     { id: 'family', name: '가족', c: '#EF6820' }, { id: 'etc', name: '기타', c: '#7A8199' }
   ];

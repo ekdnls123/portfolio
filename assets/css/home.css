@@ -3,12 +3,12 @@
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center;
   margin: 4px 0 16px; padding: 26px 32px; border-radius: 28px; overflow: hidden; isolation: isolate; background: var(--bg);
 }
-.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url("../img/hero-light.webp") 62% 40% / cover no-repeat; }
-[data-theme="dark"] .hero::before { background-image: url("../img/hero-dark.webp"); }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url("../img/hero-light-navy.webp") 62% 40% / cover no-repeat; }
+[data-theme="dark"] .hero::before { background-image: url("../img/hero-dark-navy.webp"); }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border); pointer-events: none; }
-.hero-eyebrow { font-size: 14.5px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.hero-eyebrow { font-size: 14.5px; font-weight: 600; color: var(--mint); margin-bottom: 6px; }
 .hero-title { font-size: 34px; font-weight: 800; line-height: 1.25; letter-spacing: -0.035em; }
-.hero-title span { background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-title span { background: var(--name-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-desc { margin-top: 8px; font-size: 16px; line-height: 1.65; color: var(--text-2); max-width: 440px; word-break: keep-all; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .glass {
@@ -31,8 +31,8 @@
 .home-contact div a:hover { color: var(--accent); }
 
 /* 병원 인증평가 강조 */
-.accr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; padding: 26px 28px; margin-bottom: 16px; border-color: var(--accent); }
-.ac-kind { font-size: 13px; font-weight: 600; color: var(--accent); }
+.accr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; padding: 26px 28px; margin-bottom: 16px; border-color: var(--mint); }
+.ac-kind { font-size: 13px; font-weight: 600; color: var(--mint); }
 .ac-head h2 { margin: 6px 0 8px; font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; word-break: keep-all; }
 .ac-head p:not(.ac-kind) { font-size: 15px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
 .ac-head .btn { margin-top: 16px; }

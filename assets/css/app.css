@@ -1,28 +1,31 @@
 /* =====================================================================
    박재호 · 포트폴리오 & 워크스페이스 — 공통 디자인 시스템
-   Soft Indigo Glass (라이트 · 다크)
+   Navy + Mint (라이트 · 다크)
    1) 색상 변수  2) 기본  3) 레이아웃(사이드바·헤더·모바일 내비)
    4) 컴포넌트(버튼·입력·카드·칩·스위치·모달·토스트·팔레트)  5) 애니메이션
    ===================================================================== */
 
 /* ---------- 1. 색상 · 크기 변수 ---------- */
 :root {
-  --bg: #F5F6FC;
-  --bg-glow: radial-gradient(1100px 620px at 88% -8%, rgba(124, 130, 246, .13), transparent 62%), radial-gradient(900px 500px at 10% 110%, rgba(99, 102, 241, .06), transparent 60%);
+  --bg: #F4F8FA;
+  --bg-glow: radial-gradient(1100px 620px at 88% -8%, rgba(45, 150, 160, .10), transparent 62%), radial-gradient(900px 500px at 10% 110%, rgba(30, 58, 138, .05), transparent 60%);
   --surface: #FFFFFF;
   --glass: rgba(255, 255, 255, .78);
-  --surface-2: #F2F3FA;
-  --text: #1A1D33;
-  --text-2: #62677F;
+  --surface-2: #EEF4F7;
+  --text: #17203A;
+  --text-2: #5A6680;
   --text-3: #9CA1B8;
-  --border: #E8E9F3;
-  --border-strong: #D4D7E8;
-  --accent: #5B5FEF;
-  --accent-solid: #5B5FEF;
-  --accent-2: #8186F8;
-  --accent-muted: #EEEFFE;
-  --accent-grad: linear-gradient(135deg, #5B5FEF 0%, #8A8FF9 100%);
+  --border: #E3E9F0;
+  --border-strong: #CCD6E3;
+  --accent: #1E3A8A;
+  --accent-solid: #1E3A8A;
+  --accent-2: #4A69BD;
+  --accent-muted: #E6EEF8;
+  --accent-grad: linear-gradient(135deg, #1E3A8A 0%, #3D5FB8 100%);
   --on-accent: #FFFFFF;
+  --mint: #0F766E;
+  --mint-muted: #DCF3EE;
+  --name-grad: linear-gradient(135deg, #1E3A8A, #0F766E);
   --danger: #D92D20;
   --danger-muted: #FEF3F2;
   --success: #12B76A;
@@ -31,10 +34,10 @@
   --overlay: rgba(20, 22, 48, .32);
   --sat: #2E90FA;
 
-  --shadow-sm: 0 1px 2px rgba(30, 34, 80, .04), 0 4px 14px rgba(80, 86, 180, .05);
-  --shadow: 0 1px 2px rgba(30, 34, 80, .04), 0 10px 28px rgba(80, 86, 180, .08);
-  --shadow-lg: 0 2px 6px rgba(30, 34, 80, .06), 0 28px 56px rgba(60, 64, 150, .16);
-  --glow: 0 6px 18px rgba(91, 95, 239, .32);
+  --shadow-sm: 0 1px 2px rgba(30, 34, 80, .04), 0 4px 14px rgba(40, 70, 130, .05);
+  --shadow: 0 1px 2px rgba(30, 34, 80, .04), 0 10px 28px rgba(40, 70, 130, .08);
+  --shadow-lg: 0 2px 6px rgba(30, 34, 80, .06), 0 28px 56px rgba(30, 50, 110, .16);
+  --glow: 0 6px 18px rgba(30, 58, 138, .32);
 
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --radius-sm: 10px;
@@ -51,22 +54,25 @@
 }
 [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator, [data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(.8); }
 [data-theme="dark"] {
-  --bg: #0E1021;
-  --bg-glow: radial-gradient(1100px 620px at 88% -8%, rgba(99, 102, 241, .16), transparent 62%), radial-gradient(900px 500px at 10% 110%, rgba(99, 102, 241, .07), transparent 60%);
-  --surface: #171A2F;
-  --glass: rgba(27, 30, 54, .74);
-  --surface-2: #20243F;
+  --bg: #0C1424;
+  --bg-glow: radial-gradient(1100px 620px at 88% -8%, rgba(56, 130, 170, .14), transparent 62%), radial-gradient(900px 500px at 10% 110%, rgba(70, 110, 200, .07), transparent 60%);
+  --surface: #141E33;
+  --glass: rgba(24, 36, 60, .74);
+  --surface-2: #1C2942;
   --text: #ECEEFA;
-  --text-2: #A3A8C6;
-  --text-3: #6E7396;
-  --border: #272B48;
-  --border-strong: #383D60;
-  --accent: #8E92FA;
-  --accent-solid: #6366F1;
-  --accent-2: #A9ACFC;
-  --accent-muted: rgba(142, 146, 250, .15);
-  --accent-grad: linear-gradient(135deg, #5B5FEF 0%, #7E82F7 100%);
+  --text-2: #A5B1CA;
+  --text-3: #74819E;
+  --border: #243350;
+  --border-strong: #364868;
+  --accent: #93B4F8;
+  --accent-solid: #3F66C8;
+  --accent-2: #B4CBFB;
+  --accent-muted: rgba(147, 180, 248, .15);
+  --accent-grad: linear-gradient(135deg, #2C4FA8 0%, #4A72CF 100%);
   --on-accent: #FFFFFF;
+  --mint: #5ED0BF;
+  --mint-muted: rgba(94, 208, 191, .15);
+  --name-grad: linear-gradient(135deg, #93B4F8, #5ED0BF);
   --danger: #F97066;
   --danger-muted: rgba(249, 112, 102, .12);
   --success: #47CD89;
@@ -77,7 +83,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .25);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, .35), 0 28px 56px rgba(0, 0, 0, .5);
-  --glow: 0 6px 20px rgba(99, 102, 241, .38);
+  --glow: 0 6px 20px rgba(44, 79, 168, .42);
   color-scheme: dark;
 }
 
@@ -125,7 +131,7 @@ body { background-image: var(--bg-glow); background-attachment: fixed; }
 .sb-brand { display: block; padding: 0 10px 26px; }
 .sb-logo {
   display: inline-block; font-size: 34px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
-  background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: var(--name-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .sb-brand b { display: block; margin-top: 12px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
 .sb-brand small { display: block; font-size: 12px; color: var(--text-2); margin-top: 1px; }
@@ -298,7 +304,7 @@ body { background-image: var(--bg-glow); background-attachment: fixed; }
 .btn:active { transform: scale(.97); }
 .btn:disabled { opacity: .5; pointer-events: none; }
 .btn-primary { background: var(--accent-grad); color: #fff; box-shadow: var(--glow); }
-.btn-primary:hover { filter: brightness(1.06); box-shadow: 0 8px 22px rgba(91, 95, 239, .4); }
+.btn-primary:hover { filter: brightness(1.06); box-shadow: 0 8px 22px rgba(30, 58, 138, .4); }
 .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); box-shadow: var(--shadow-sm); }
 .btn-secondary:hover { background: var(--surface-2); border-color: var(--border-strong); }
 .btn-ghost { color: var(--text-2); }
@@ -514,4 +520,4 @@ html.reduce-motion [data-reveal] { opacity: 1; transform: none; }
 
 /* 카드 호버(은은하게): 등장 효과(data-reveal)보다 우선하도록 함께 지정 */
 .card-hover[data-reveal].in { transition: opacity var(--t-slow) var(--ease), transform var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease); transition-delay: 0s; }
-.card-hover:hover, .card-hover[data-reveal].in:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 2px 4px rgba(30, 34, 80, .05), 0 16px 32px rgba(80, 86, 180, .18); }
+.card-hover:hover, .card-hover[data-reveal].in:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 2px 4px rgba(30, 34, 80, .05), 0 16px 32px rgba(40, 70, 130, .18); }
