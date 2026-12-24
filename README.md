@@ -1,4 +1,4 @@
-# what-
+# portfolio
 
 박재호 · 인사 · 총무 · 경영지원 — 포트폴리오와 개인 워크스페이스를 합친 웹 애플리케이션입니다.  
 사이트: https://ekdnls123.github.io/portfolio/

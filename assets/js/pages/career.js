@@ -76,7 +76,7 @@
   paintFilters();
 
   /* 교육 · 프로젝트 */
-  $('#pjSub').textContent = P.training.map(t => `${t.name} · ${t.desc}`).join(', ');
+  $('#pjSub').textContent = P.training.map(t => t.name).join(' · ');
   $('#projects').innerHTML = P.projects.map((p, i) => `
     <article class="card proj-card card-hover" data-reveal style="--i:${i % 2}">
       <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
