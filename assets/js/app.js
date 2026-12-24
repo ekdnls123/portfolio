@@ -883,7 +883,7 @@
 
   /* 대표 프로젝트 카드 (홈 · 경력 페이지 공용) */
   const projectFeature = p => `
-    <article class="card pf-card" data-reveal>
+    <article class="card pf-card card-hover" data-reveal>
       <a class="pf-img" href="${esc(p.pdf)}" target="_blank" rel="noopener" aria-label="${esc(p.title)} 포트폴리오 PDF 열기"><img src="${esc(p.img)}" alt="${esc(p.title)} 화면" width="1280" height="800" loading="lazy"></a>
       <div class="pf-body">
         <p class="pf-kind">${esc(p.kind)}</p>

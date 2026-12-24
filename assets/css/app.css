@@ -511,3 +511,7 @@ html.reduce-motion [data-reveal] { opacity: 1; transform: none; }
 
 .sb-group { padding: 4px 14px 6px; font-size: 12px; font-weight: 600; color: var(--text-3); }
 .is-portfolio .tb-info, .is-portfolio #bellBtn { display: none; }
+
+/* 카드 호버(은은하게): 등장 효과(data-reveal)보다 우선하도록 함께 지정 */
+.card-hover[data-reveal].in { transition: opacity var(--t-slow) var(--ease), transform var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease); transition-delay: 0s; }
+.card-hover:hover, .card-hover[data-reveal].in:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 2px 4px rgba(30, 34, 80, .05), 0 16px 32px rgba(80, 86, 180, .18); }

@@ -17,11 +17,11 @@
 
   /* 주요 경력 */
   $('#homeCareer').innerHTML = P.careers.filter(c => c.featured).map(c => `
-    <div class="cb-row">
+    <a class="cb-row" href="career.html">
       <span class="period">${c.start} – ${c.end}</span>
       <div><b>${esc(c.org)}</b><span>${esc(c.dept)} · ${esc(c.title)}</span><span>${esc(c.summary)}</span></div>
-      <span class="badge badge-quiet">${esc(c.duration)}</span>
-    </div>`).join('');
+      <span class="cb-end"><span class="badge badge-quiet">${esc(c.duration)}</span>${icon('arrowRight', 'ico-sm')}</span>
+    </a>`).join('');
 
   /* 대표 프로젝트 */
   $('#project').innerHTML = P.projects.filter(p => p.featured).map(App.projectFeature).join('');
