@@ -12,7 +12,7 @@
     $('#greeting').textContent = (h < 5 ? '편안한 밤 보내세요' : h < 11 ? '좋은 아침이에요' : h < 17 ? '좋은 오후예요' : h < 22 ? '좋은 저녁이에요' : '편안한 밤 보내세요') + ' · ' + App.fmtFull(new Date());
   }
   greet();
-  $('#heroDesc').textContent = '병원 인증평가 준비 경험과 인사·총무·회계 실무로 조직 운영을 꼼꼼하게 뒷받침합니다.';
+  $('#heroDesc').textContent = '병원 인증평가 경험과 인사·총무·회계 실무로 조직 운영을 꼼꼼하게 뒷받침합니다.';
   const TAGS = [['인증평가', 'audit'], ['인사행정', 'hr'], ['총무', 'admin'], ['회계', 'finance']];
   $('#heroTags').innerHTML = TAGS.map(([t, a]) => `<a class="tag-pill" href="career.html?area=${a}" title="${t} 관련 경력 보기">#${t}</a>`).join('');
 
