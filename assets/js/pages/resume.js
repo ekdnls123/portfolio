@@ -23,7 +23,9 @@
 
     <section class="rs-sec">
       <h2>자기소개</h2>
-      ${P.intro.map(t => `<p class="rs-p">${esc(t)}</p>`).join('')}
+      <p class="rs-p rs-lead">${esc(P.intro.lead)}</p>
+      <dl class="rs-in">${P.intro.points.map(p => `<div><dt>${esc(p.title)}</dt><dd>${esc(p.text)}</dd></div>`).join('')}</dl>
+      <p class="rs-p">${esc(P.intro.closing)}</p>
     </section>
 
     <section class="rs-sec">

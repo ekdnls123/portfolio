@@ -11,7 +11,7 @@
     `<a href="${esc(P.github)}" target="_blank" rel="noopener">${icon('github', 'ico-sm')}github.com/ekdnls123</a>`,
     `<span>${icon('briefcase', 'ico-sm')}총 경력 ${esc(P.totalCareer)}</span>`
   ].join('');
-  $('#aIntro').innerHTML = P.intro.map(p => `<p>${esc(p)}</p>`).join('');
+  $('#aIntro').innerHTML = `<p class="in-lead">${esc(P.intro.lead)}</p><dl class="in-points">${P.intro.points.map(p => `<div><dt>${esc(p.title)}</dt><dd>${esc(p.text)}</dd></div>`).join('')}</dl><p>${esc(P.intro.closing)}</p>`;
 
   $('#compGrid').innerHTML = P.competencies.map((c, i) => `
     <article class="card comp-card card-hover" data-reveal style="--i:${i % 2}">

@@ -99,3 +99,9 @@ ul { list-style: none; }
 .rs-proj { break-inside: avoid; }
 .rs-proj b { color: var(--ink); }
 .rs-proj a { color: var(--accent); text-decoration: none; }
+
+.rs-lead { font-weight: 700; color: var(--ink); }
+.rs-in { margin: 4px 0; }
+.rs-in div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 1px 0; }
+.rs-in dt { font-weight: 700; color: var(--accent); }
+.rs-in dd { color: var(--ink-2); word-break: keep-all; }

@@ -228,3 +228,11 @@
 .pf-body .chips { gap: 6px; }
 .pf-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 @media (max-width: 860px) { .pf-card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px; } }
+
+/* ---------- 자기소개 핵심 ---------- */
+.in-lead { font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; word-break: keep-all; }
+.in-points { margin: 16px 0; border-top: 1px solid var(--border); }
+.in-points div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.in-points dt { font-weight: 700; color: var(--accent); }
+.in-points dd { word-break: keep-all; }
+@media (max-width: 640px) { .in-points div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
