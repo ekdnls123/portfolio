@@ -878,12 +878,31 @@
     els.forEach(el => io.observe(el));
   }
 
+  /* 대표 프로젝트 카드 (홈 · 경력 페이지 공용) */
+  const projectFeature = p => `
+    <article class="card pf-card" data-reveal>
+      <a class="pf-img" href="${esc(p.pdf)}" target="_blank" rel="noopener" aria-label="${esc(p.title)} 포트폴리오 PDF 열기"><img src="${esc(p.img)}" alt="${esc(p.title)} 화면" width="1280" height="800" loading="lazy"></a>
+      <div class="pf-body">
+        <p class="pf-kind">${esc(p.kind)}</p>
+        <h3>${esc(p.title)}</h3>
+        <p class="pf-desc">${esc(p.desc)}</p>
+        <p class="pf-role"><b>맡은 일</b> ${esc(p.role)}</p>
+        <dl class="pf-facts">${p.facts.map(([v, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <div class="chips">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <div class="pf-links">
+          <a class="btn btn-primary" href="${esc(p.pdf)}" target="_blank" rel="noopener">포트폴리오 보기 (PDF)</a>
+          <a class="btn btn-secondary" href="${esc(p.site)}" target="_blank" rel="noopener">사이트 열기</a>
+          <a class="btn btn-ghost" href="${esc(p.repo)}" target="_blank" rel="noopener">${icon('github', 'ico-sm')}GitHub</a>
+        </div>
+      </div>
+    </article>`;
+
   /* ---------- 공개 API ---------- */
   const App = window.App = {
     icon, ICONS, $, $$, esc, pad, ymd, parseYmd, fmtDay, fmtFull, fmtStamp, fmtTime, fmtSpan, isSeedTask, relTime, uid, won, DOW, MOD, isEditable,
     Store, Settings, Notes, Tasks, Events, Theme, Weather,
     md, mdStrip,
-    toast, openModal, closeModal, makeModal, confirm: confirmBox, choose: chooseBox, openPalette, openShortcuts, reveal, go, newNote, updateCounts, setNotify,
+    toast, openModal, closeModal, makeModal, confirm: confirmBox, choose: chooseBox, openPalette, openShortcuts, reveal, go, newNote, updateCounts, setNotify, projectFeature,
     refreshBell: () => paintBell(),
     handlers: {}
   };

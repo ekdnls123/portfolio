@@ -209,3 +209,22 @@
   .theme-opts { padding: 14px 20px 18px; gap: 8px; } .theme-opt .pv { height: 48px; }
   .data-stats { grid-template-columns: 1fr 1fr; padding: 14px 20px; }
 }
+
+/* ---------- 대표 프로젝트 ---------- */
+.pf-sec { margin-top: 16px; }
+#projects > :only-child { grid-column: 1 / -1; }
+.pf-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; padding: 24px; align-items: center; }
+.pf-img { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+.pf-img img { display: block; width: 100%; height: auto; }
+.pf-kind { font-size: 13px; font-weight: 600; color: var(--accent); }
+.pf-body h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; margin-top: 4px; }
+.pf-desc { margin-top: 8px; font-size: 15px; word-break: keep-all; }
+.pf-role { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
+.pf-role b { color: var(--text); font-weight: 600; margin-right: 4px; }
+.pf-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.pf-facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.pf-facts dd { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.pf-facts dt { font-size: 12.5px; line-height: 1.45; color: var(--text-2); word-break: keep-all; }
+.pf-body .chips { gap: 6px; }
+.pf-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+@media (max-width: 860px) { .pf-card { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px; } }

@@ -45,6 +45,11 @@
       ${temp.length ? `<div class="rs-temp"><b>단기 근무</b>${temp.map(c => `<span>${esc(c.org)} · ${esc(c.title)} (${c.start} – ${c.end}, ${esc(c.duration)}) — ${esc(c.summary)}</span>`).join('')}</div>` : ''}
     </section>
 
+    <section class="rs-sec rs-proj">
+      <h2>프로젝트</h2>
+      ${P.projects.filter(p => p.featured).map(p => `<p class="rs-p"><b>${esc(p.title)}</b> · ${esc(p.kind)}<br>${esc(p.desc)}. ${esc(p.role)}<br>${p.facts.map(([v, l]) => `${esc(l)} ${esc(v)}`).join(' · ')}<br><a href="${esc(p.site)}">${esc(p.site.replace('https://', ''))}</a></p>`).join('')}
+    </section>
+
     <div class="rs-cols">
       <section class="rs-sec">
         <h2>자격증</h2>

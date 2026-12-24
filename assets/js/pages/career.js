@@ -77,7 +77,8 @@
 
   /* 교육 · 프로젝트 */
   $('#pjSub').textContent = P.training.map(t => t.name).join(' · ');
-  $('#projects').innerHTML = P.projects.map((p, i) => `
+  $('#pjFeature').innerHTML = P.projects.filter(p => p.featured).map(App.projectFeature).join('');
+  $('#projects').innerHTML = P.projects.filter(p => !p.featured).map((p, i) => `
     <article class="card proj-card card-hover" data-reveal style="--i:${i % 2}">
       <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
       <div class="chips">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>

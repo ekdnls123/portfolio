@@ -23,6 +23,9 @@
   $('#sCert').textContent = certs.length + '개';
   $('#sCertSub').textContent = `최근 취득 · ${certs[0].name}`;
 
+  /* 대표 프로젝트 */
+  $('#project').innerHTML = P.projects.filter(p => p.featured).map(App.projectFeature).join('');
+
   /* 달력 */
   let cur = new Date(now.getFullYear(), now.getMonth(), 1);
   function renderMonth() {
