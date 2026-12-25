@@ -5,7 +5,7 @@
   const P = window.PROFILE;
 
   $('#heroRole').textContent = P.role;
-  $('#heroDesc').textContent = '병원 인증평가 경험과 인사·총무·회계 실무로 조직 운영을 꼼꼼하게 뒷받침합니다.';
+  $('#heroDesc').textContent = '규정 정비부터 외부 심사 대응까지, 조직 운영을 꼼꼼하게 뒷받침합니다.';
   $('#heroStats').innerHTML = P.stats.map(s => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('');
 
   /* 병원 인증평가 강조 */
