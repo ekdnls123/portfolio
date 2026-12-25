@@ -232,16 +232,16 @@ body { background-image: var(--bg-glow); background-attachment: fixed; }
 .np-foot { border-top: 1px solid var(--border); padding: 12px 18px; display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-2); }
 .np-foot span { flex: 1; }
 
-.main { margin-left: var(--sidebar-w); padding: calc(var(--header-h) + 8px) 32px 64px; min-height: 100vh; }
+.main { margin-left: var(--sidebar-w); padding: calc(var(--header-h) + 4px) 32px 36px; min-height: 100vh; }
 .container { max-width: 1240px; margin: 0 auto; }
 .container-narrow { max-width: 880px; margin: 0 auto; }
 
-.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 16px 0 28px; }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 6px 0 16px; }
 .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .02em; margin-bottom: 6px; }
 .page-title { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; }
 .page-desc { margin-top: 6px; color: var(--text-2); font-size: 15px; max-width: 640px; }
-.section { margin-top: 48px; }
-.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.section { margin-top: 28px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .section-title { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; }
 .section-sub { font-size: 13px; color: var(--text-2); }
 
@@ -278,7 +278,7 @@ body { background-image: var(--bg-glow); background-attachment: fixed; }
   .main { padding: calc(var(--header-h) + 4px) 16px calc(88px + env(safe-area-inset-bottom)); }
   .page-head { margin: 8px 0 20px; }
   .page-title { font-size: 24px; }
-  .section { margin-top: 36px; }
+  .section { margin-top: 24px; }
   .bottom-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; display: grid; grid-template-columns: repeat(5, 1fr);
     background: color-mix(in srgb, var(--surface) 92%, transparent);

@@ -1,7 +1,7 @@
 /* 홈(대시보드) · 프로필 · 경력 · 설정 페이지 전용 스타일 */
 
 /* ---------- 공통 그리드 ---------- */
-.grid { display: grid; gap: 20px; }
+.grid { display: grid; gap: 12px; }
 .g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .g-hero { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
@@ -91,19 +91,21 @@
 .meta-line { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 14px; color: var(--text-2); }
 .meta-line a, .meta-line span { display: inline-flex; align-items: center; gap: 6px; }
 .meta-line a:hover { color: var(--accent); }
-.prose p { font-size: 16px; line-height: 1.8; color: var(--text); }
+.prose p { font-size: 16px; line-height: 1.65; color: var(--text); }
 .prose p + p { margin-top: 14px; }
 @media (max-width: 640px) { .about-hero { grid-template-columns: 1fr; gap: 18px; } .about-hero h1 { font-size: 26px; } .avatar-xl { width: 72px; height: 72px; font-size: 22px; border-radius: 18px; } .prose p { font-size: 15px; } }
 
-.comp-card h3 { font-size: 16px; font-weight: 700; margin: 14px 0 6px; letter-spacing: -0.01em; }
+.comp-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-content: start; padding: 18px 20px; }
+.comp-card .ibox { grid-row: span 3; }
+.comp-card h3 { font-size: 16px; font-weight: 700; margin: 0 0 2px; letter-spacing: -0.01em; }
 .comp-card p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
-.comp-card .chips { margin-top: 14px; gap: 6px; }
-.strength { display: flex; gap: 14px; }
-.strength h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.comp-card .chips { margin-top: 10px; gap: 6px; }
+.strength { display: flex; gap: 14px; align-items: center; padding: 14px 20px; }
+.strength h3 { font-size: 15px; font-weight: 700; margin-bottom: 0; }
 .strength p { font-size: 14px; color: var(--text-2); }
 
 .career-brief { display: flex; flex-direction: column; }
-.cb-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 4px; }
+.cb-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 11px 4px; }
 .cb-row + .cb-row { border-top: 1px solid var(--border); }
 .cb-row .period { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .cb-row b { font-size: 15px; font-weight: 600; }
@@ -152,17 +154,17 @@
 .tl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .tl-org { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
 .tl-role { font-size: 14px; color: var(--text-2); margin-top: 2px; }
-.tl-sum { font-size: 15px; margin-top: 12px; }
-.tl-duties { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.tl-sum { font-size: 15px; margin-top: 8px; }
+.tl-duties { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
 .tl-duties li { position: relative; padding-left: 16px; font-size: 14.5px; color: var(--text); line-height: 1.6; }
 .tl-duties li::before { content: ''; position: absolute; left: 2px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-2); }
 .tl-duties li b { font-weight: 600; }
-.tl-hl { margin-top: 18px; display: grid; gap: 10px; }
-.hl { padding: 14px 16px; border-radius: var(--radius); background: var(--surface-2); }
+.tl-hl { margin-top: 12px; display: grid; gap: 6px; }
+.hl { padding: 9px 14px; border-radius: var(--radius); background: var(--surface-2); }
 .hl b { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; }
 .hl b .ico { color: var(--accent); width: 16px; height: 16px; }
-.hl p { font-size: 14px; color: var(--text-2); margin-top: 4px; line-height: 1.65; }
-.tl-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.hl p { font-size: 14px; color: var(--text-2); margin-top: 2px; line-height: 1.55; }
+.tl-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
 .tl-more { margin-top: 4px; }
 .tl-item.collapsed .tl-hl, .tl-item.collapsed .tl-duties { display: none; }
 @media (max-width: 760px) {
@@ -231,8 +233,8 @@
 
 /* ---------- 자기소개 핵심 ---------- */
 .in-lead { font-size: 18px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; word-break: keep-all; }
-.in-points { margin: 16px 0; border-top: 1px solid var(--border); }
-.in-points div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.in-points { margin: 12px 0; border-top: 1px solid var(--border); }
+.in-points div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .in-points dt { font-weight: 700; color: var(--accent); }
 .in-points dd { word-break: keep-all; }
 @media (max-width: 640px) { .in-points div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
