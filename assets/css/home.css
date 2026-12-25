@@ -30,7 +30,18 @@
 .home-contact div a { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
 .home-contact div a:hover { color: var(--accent); }
 
+/* 핵심 업무 */
+.home-works { padding: 24px 28px; margin-bottom: 16px; }
+.home-works h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+.work-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.work-list b { display: block; margin: 12px 0 4px; font-size: 15.5px; font-weight: 700; }
+.work-list p { font-size: 14px; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
+@media (max-width: 1100px) { .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .home-works { padding: 20px; } }
+@media (max-width: 480px) { .work-list { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+
 /* 병원 인증평가 강조 */
+.ac-apply { grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid var(--border); font-size: 15px; font-weight: 600; line-height: 1.6; word-break: keep-all; }
 .accr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; padding: 26px 28px; margin-bottom: 16px; border-color: var(--mint); }
 .ac-kind { font-size: 13px; font-weight: 600; color: var(--mint); }
 .ac-head h2 { margin: 6px 0 8px; font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: -0.03em; word-break: keep-all; }

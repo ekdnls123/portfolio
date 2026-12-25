@@ -437,7 +437,7 @@
       { id: 'career', href: 'career.html', label: '경력', icon: 'briefcase' },
       { id: 'resume', href: 'resume.html', label: '이력서', icon: 'fileText' }
     ] },
-    { group: '개인 도구', items: [
+    { group: '직접 만든 도구', items: [
       { id: 'memo', href: 'memo.html', label: '메모', icon: 'note' },
       { id: 'tasks', href: 'tasks.html', label: '할 일', icon: 'tasks' },
       { id: 'calendar', href: 'calendar.html', label: '캘린더', icon: 'calendar' }
