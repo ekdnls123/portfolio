@@ -202,7 +202,7 @@ window.PROFILE = {
 
   /* 학력: 기본 이력으로만 간략히 */
   education: [
-    { school: '학점은행제', major: '사회복지학', degree: '학점 인정', period: '2024.07 – 2026.02' },
+    { school: '학점은행제', major: '사회복지학 전공', degree: '행정학사 (타전공)', period: '2024.07 – 2026.02' },
     { school: '청주대학교', major: '음악교육과', degree: '학사 졸업 (4년제)', period: '2011.03 – 2017.02' },
     { school: '광양고등학교', major: '문과계열', degree: '졸업', period: '2008.03 – 2011.02' }
   ]
