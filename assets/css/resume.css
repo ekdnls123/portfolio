@@ -114,6 +114,7 @@ ul { list-style: none; }
 @media print {
   .paper { font-size: 9.7pt; line-height: 1.52; }
   .rs-head { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end; }
+  .rs-contact { align-self: flex-end; }
   .rs-job-h { flex-direction: row; gap: 12px; }
   .rs-sec { margin-top: 12px; }
   .rs-sec h2 { padding-bottom: 3px; margin-bottom: 6px; }

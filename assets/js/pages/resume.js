@@ -38,7 +38,7 @@
       ${main.map(c => `
         <article class="rs-job${c.duties.length <= 2 ? ' short' : ''}">
           <div class="rs-keep"><div class="rs-job-h">
-            <div><b>${esc(c.org)}</b><span>${esc(c.dept)} · ${esc(c.title)}</span></div>
+            <div><b>${esc(c.org)}</b><span>${c.org.endsWith(c.dept) ? '' : esc(c.dept) + ' · '}${esc(c.title)}</span></div>
             <time>${c.start} – ${c.end}<small>${esc(c.duration)}</small></time>
           </div>
           <ul class="rs-duty">${c.duties.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
