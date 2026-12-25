@@ -10,7 +10,7 @@ window.PROFILE = {
   location: '전남 순천',
   email: 'ekdnls1234@naver.com',
   github: 'https://github.com/ekdnls123',
-  totalCareer: '8년 8개월',
+  totalCareer: '8년 6개월', // 겹치는 달(2019.03, 2026.04)은 한 번만 계산
 
   headline: '규정 정비부터 외부 심사 대응까지 경험한 인사·총무 실무자',
   /* 홈 '핵심 업무': 이력서에 있는 내용만 짧게 */
@@ -47,7 +47,7 @@ window.PROFILE = {
 
   /* 메인·프로필 상단 요약 수치 (이력서 기재 사실) */
   stats: [
-    { value: '8년 8개월', label: '총 경력' },
+    { value: '8년 6개월', label: '총 경력' },
     { value: '2년 11개월', label: '공립병원 총무과 과장' },
     { value: '6개', label: '취득 자격' }
   ],
