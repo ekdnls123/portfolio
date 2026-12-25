@@ -181,8 +181,8 @@ window.PROFILE = {
   projects: [
     {
       title: '우리 집 에너지', featured: true, kind: '청년도약부트캠프 팀 프로젝트 (3인) · 2026.12',
-      desc: '전기·수도·가스 고지서를 한 화면에 모으고, 공식 요금표로 요금을 계산하는 가정용 에너지 대시보드',
-      role: '팀원의 아이디어 샘플을 바탕으로 기획 · 화면 · 서버 구축 · 데이터 검증 · 배포 담당. 코드는 AI(Claude)와 협업해 작성',
+      desc: '전기·수도·가스 고지서를 한 화면에 모은 가정용 에너지 대시보드. 공식 요금표 계산은 수도 14곳·가스 18곳 지원',
+      role: '팀원의 초기 시안을 바탕으로 기획 · 디자인 · 기능 개발 · 서버 구축 · 데이터 검증 · 배포를 모두 맡아 2026년 12월 24일까지 개발. 코드는 AI(Claude)와 협업해 작성',
       facts: [['256곳', '선택할 수 있는 시·군·구'], ['14건', '공시 예시와 금액 일치'], ['119개', '자동 점검 항목']],
       tags: ['바이브 코딩', '네이버 클라우드', 'CLOVA OCR', 'Python', 'GitHub Actions'],
       img: 'assets/img/project-home-energy.webp', pdf: 'assets/portfolio-home-energy.pdf',
